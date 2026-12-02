@@ -1,5 +1,7 @@
 # SpookyQubits playground
 
+Play free quantum computing games in [Ghosts and Gates](https://spookyqubits.com/ghosts-and-gates.html), explore the [full SpookyQubits catalog](https://spookyqubits.com/game-catalog.html), or find [classroom lessons and printables](https://spookyqubits.com/educators.html).
+
 The Ghosts and Gates collection contains five game families, seven browser versions, five facilitator guides, and classroom printables. Its homepage links to three independent collections: Spooky Signals (`spooky-signals-playground`), Spooky Utilities (`spooky-utilities-playground`), and Spooky Action.
 
 Spooky Utilities groups Bloch Sphere and Ghost Numbers (complex-number arithmetic) in the separate `spookyqubits/Spooky-Utilities` repository, alongside `Ghosts_and_Gates` and `SpookySignals`.
@@ -24,7 +26,7 @@ Deploy the **contents of `dist/`**, with `index.html` at the hosting root. `spoo
 - For a repository-based static site, commit the contents of `dist` to the configured publishing directory or branch. `.nojekyll` is included.
 - For ordinary web hosting, upload everything inside `dist` to the desired public directory.
 
-The first collection is hosted at https://spookyqubits.github.io/Ghosts_and_Gates/. The migration build points to the separate Spooky Signals repository/site at https://spookyqubits.github.io/SpookySignals/. Its old nested URLs become compatibility redirects. Publish the new collection before this migration build, so those redirects never point to an empty site.
+The playground is hosted at [spookyqubits.com](https://spookyqubits.com/). The old nested Spooky Signals pages redirect to the [Spooky Signals collection](https://spookyqubits.github.io/SpookySignals/).
 
 ## Update games, descriptions, or branding
 

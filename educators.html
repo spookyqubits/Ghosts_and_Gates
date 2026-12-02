@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7f1">
-  <meta name="description" content="Bring SpookyQubits into your classroom with facilitator guides, printable materials, and offline games.">
-  <title>For educators — SpookyQubits</title>
+  <meta name="description" content="Find free quantum computing activities for grades 6–8. Compare topics, class time, and materials for each browser game, teacher guide, and printable lesson.">
+  <title>Free Quantum Computing Lessons for Grades 6–8 | SpookyQubits</title>
+  <link rel="canonical" href="https://spookyqubits.com/educators.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assets/educators.css">
@@ -86,7 +87,6 @@
   .sq-document-page { background: white; }
 }
 </style>
-  <link rel="stylesheet" href="assets/challenges.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,31 +103,144 @@
     </nav>
   </header>
   <main class="educators wrap" id="main">
-    <div class="classroom-intro">
-      <h1>For educators<span class="red-period">.</span></h1>
-      <p>Pick one game and play a turn together. Ask students what they think will happen, then let them test their guess. You can start with one round and save the quantum vocabulary for the discussion.</p>
+    <header class="classroom-intro">
+      <h1>Free quantum games for the classroom<span class="red-period">.</span></h1>
+      <p>Use a short browser game or printable activity to explore quantum computing in grades 6–8. Choose a lesson by topic, time, and the materials you have.</p>
       <a class="button dark" href="downloads/spookyqubits-classroom-kit.zip" download>Get the Ghosts and Gates kit <span aria-hidden="true">↓</span></a>
       <p class="download-caption">ZIP · Games, facilitator guides, and printables</p>
-    </div>
-    <section class="challenge-index-links" aria-labelledby="classroom-challenges">
-      <h2 id="classroom-challenges">Classroom challenges</h2>
-      <ul><li><a href="challenges/ghost-coin.html">Ghost Coin – Quantum Coin Flip Game</a></li><li><a href="challenges/catch-the-photon.html">Catch the Photon – Wave Interference Game</a></li><li><a href="challenges/ghost-hunt.html">Ghost Hunt – Grover’s Algorithm Game</a></li></ul>
-      <p><a href="resources/catch-the-photon/guide.html">Catch the Photon classroom guide</a> · <a href="resources/ghost-guard/diagnosis.html">Ghost Guard diagnosis exercise</a></p>
+    </header>
+    <section class="classroom-lessons" aria-labelledby="classroom-lessons-title">
+      <h2 id="classroom-lessons-title">Classroom lessons</h2>
+      <ul class="lesson-list">
+        <li class="lesson-card">
+          <article aria-labelledby="lesson-ghost-coin">
+            <header class="lesson-heading">
+              <div>
+                <p class="lesson-game">Ghost Coin</p>
+                <h3 id="lesson-ghost-coin"><a href="challenges/ghost-coin.html">Quantum Coin Flip Puzzle</a></h3>
+              </div>
+              <img src="assets/challenge-ghost-coin.svg" width="800" height="500" alt="" loading="lazy">
+            </header>
+            <p>Use positive and negative chips to explore superposition, phase, interference, and measurement.</p>
+            <dl class="lesson-facts">
+              <div><dt>Grades</dt><dd>6–8</dd></div>
+              <div><dt>Topic</dt><dd>Interference</dd></div>
+              <div><dt>Class time</dt><dd>10 min</dd></div>
+              <div class="lesson-materials"><dt>Materials</dt><dd>One device per pair</dd></div>
+            </dl>
+            <div class="lesson-links">
+              <a class="button primary" href="play.html?game=ghost-coin&amp;solo=1">Play Ghost Coin</a>
+              <a href="resources/ghost-coin/guide.pdf">Facilitator guide (PDF)<span class="sr-only"> for Ghost Coin</span></a>
+              <a href="resources/ghost-coin/classroom-activity.pdf">Activity sheet (PDF)</a>
+              <a href="watch/ghost-coin.html">Watch the Ghost Coin walkthrough</a>
+            </div>
+          </article>
+        </li>
+        <li class="lesson-card">
+          <article aria-labelledby="lesson-catch-the-photon">
+            <header class="lesson-heading">
+              <div>
+                <p class="lesson-game">Catch the Photon</p>
+                <h3 id="lesson-catch-the-photon"><a href="challenges/catch-the-photon.html">Destructive Interference Activity</a></h3>
+              </div>
+              <img src="assets/challenge-catch-the-photon.svg" width="800" height="500" alt="" loading="lazy">
+            </header>
+            <p>Predict how waves add or cancel, then connect amplitude to the probability of detecting a photon.</p>
+            <dl class="lesson-facts">
+              <div><dt>Grades</dt><dd>6–8</dd></div>
+              <div><dt>Topic</dt><dd>Interference</dd></div>
+              <div><dt>Class time</dt><dd>10 min</dd></div>
+              <div class="lesson-materials"><dt>Materials</dt><dd>Browser, or wave cards, board, tokens, cup, and detection slips</dd></div>
+            </dl>
+            <div class="lesson-links">
+              <a class="button primary" href="play.html?game=catch-the-photon&amp;solo=1">Play Catch the Photon</a>
+              <a href="resources/catch-the-photon/guide.html">Facilitator guide<span class="sr-only"> for Catch the Photon</span></a>
+              <a href="resources/catch-the-photon/wave-cards.pdf">Wave cards (PDF)</a>
+              <a href="watch/catch-the-photon.html">Watch the Catch the Photon walkthrough</a>
+            </div>
+          </article>
+        </li>
+        <li class="lesson-card">
+          <article aria-labelledby="lesson-ghost-hunt">
+            <header class="lesson-heading">
+              <div>
+                <p class="lesson-game">Ghost Hunt</p>
+                <h3 id="lesson-ghost-hunt"><a href="challenges/ghost-hunt.html">Grover’s Algorithm With Eight Rooms</a></h3>
+              </div>
+              <img src="assets/challenge-ghost-hunt.svg" width="800" height="500" alt="" loading="lazy">
+            </header>
+            <p>Explore Grover’s search using signed numbers, averages, and probability, including why extra rounds can hurt.</p>
+            <dl class="lesson-facts">
+              <div><dt>Grades</dt><dd>6–8</dd></div>
+              <div><dt>Topic</dt><dd>Quantum search</dd></div>
+              <div><dt>Class time</dt><dd>45 min</dd></div>
+              <div class="lesson-materials"><dt>Materials</dt><dd>Browser, or Wave Tracker, seven coins per pair, pencils, and paper</dd></div>
+            </dl>
+            <div class="lesson-links">
+              <a class="button primary" href="play.html?game=ghost-hunt">Play Ghost Hunt</a>
+              <a href="resources/ghost-hunt/guide.pdf">Facilitator guide (PDF)<span class="sr-only"> for Ghost Hunt</span></a>
+              <a href="resources/ghost-hunt/printables.pdf">Wave Tracker (PDF)</a>
+              <a href="watch/ghost-hunt.html">Watch the Ghost Hunt walkthrough</a>
+            </div>
+          </article>
+        </li>
+        <li class="lesson-card">
+          <article aria-labelledby="lesson-ghost-grid">
+            <header class="lesson-heading">
+              <div>
+                <p class="lesson-game">Ghost Grid</p>
+                <h3 id="lesson-ghost-grid"><a href="challenges/ghost-grid.html">Quantum Tic-Tac-Toe and Superposition</a></h3>
+              </div>
+              <img src="assets/challenge-ghost-grid.svg" width="800" height="500" alt="" loading="lazy">
+            </header>
+            <p>Explore superposition and linked outcomes through a tic-tac-toe metaphor, with three browser versions to try.</p>
+            <dl class="lesson-facts">
+              <div><dt>Grades</dt><dd>6–8</dd></div>
+              <div><dt>Topic</dt><dd>Superposition</dd></div>
+              <div><dt>Class time</dt><dd>15 min / game</dd></div>
+              <div class="lesson-materials"><dt>Materials</dt><dd>Browser, or a tic-tac-toe grid, two pencil colors, and a die</dd></div>
+            </dl>
+            <div class="lesson-links">
+              <a class="button primary" href="play.html?game=ghost-grid">Play Ghost Grid</a>
+              <a href="resources/ghost-grid/guide.pdf">Facilitator guide (PDF)<span class="sr-only"> for Ghost Grid</span></a>
+              <a href="resources/ghost-grid/goff-handout.docx">Full-game handout (DOCX)</a>
+            </div>
+          </article>
+        </li>
+        <li class="lesson-card">
+          <article aria-labelledby="lesson-ghost-guard">
+            <header class="lesson-heading">
+              <div>
+                <p class="lesson-game">Ghost Guard</p>
+                <h3 id="lesson-ghost-guard"><a href="challenges/ghost-guard.html">Quantum Error Correction Activity</a></h3>
+              </div>
+              <img src="assets/challenge-ghost-guard.svg" width="800" height="500" alt="" loading="lazy">
+            </header>
+            <p>Explore parity checks, bit-flip errors, and why measuring a secret differs from checking for an error.</p>
+            <dl class="lesson-facts">
+              <div><dt>Grades</dt><dd>6–8</dd></div>
+              <div><dt>Topic</dt><dd>Error correction</dd></div>
+              <div><dt>Class time</dt><dd>45 min</dd></div>
+              <div class="lesson-materials"><dt>Materials</dt><dd>Browser, or printed kit, six coins, chips, a ten-sided die, and a folder</dd></div>
+            </dl>
+            <div class="lesson-links">
+              <a class="button primary" href="play.html?game=ghost-guard">Play Ghost Guard</a>
+              <a href="resources/ghost-guard/guide.pdf">Facilitator guide (PDF)<span class="sr-only"> for Ghost Guard</span></a>
+              <a href="resources/ghost-guard/printables.pdf">Mats and cards (PDF)</a>
+            </div>
+          </article>
+        </li>
+      </ul>
     </section>
-    <div class="teacher-steps">
-      <section>
-        <h2>Pick a game</h2>
-        <p>In <a href="play.html?game=ghost-coin">Ghost Coin</a>, ask which chips will cancel. In <a href="play.html?game=catch-the-photon">Catch the Photon</a>, try to send a detector back to zero. For a class that knows tic-tac-toe, try <a href="play.html?game=ghost-grid">Ghost Grid</a> and ask what happens when two pairs share a square.</p>
-      </section>
-      <section>
-        <h2>Show the first move together</h2>
-        <p>Project one turn before students play in pairs. Open <strong>Guide &amp; downloads</strong> on the game’s card for the materials, timing, and printables.</p>
-      </section>
-      <section>
-        <h2>Talk about what changed</h2>
-        <p>Ask, “What did you expect? What happened?” Then pick one part of the game, such as chips canceling, and discuss what it helps explain about quantum behavior.</p>
-      </section>
-    </div>
+    <section class="teacher-steps" aria-labelledby="teacher-steps-title">
+      <h2 id="teacher-steps-title">Run your first activity</h2>
+      <ol>
+        <li>Project one turn and ask students to predict what will happen.</li>
+        <li>Let students test their predictions in pairs or small groups.</li>
+        <li>Compare results, then introduce the quantum idea behind the game.</li>
+      </ol>
+      <p>For a follow-up on the limits of a bit-flip code, try the <a href="resources/ghost-guard/diagnosis.html">Ghost Guard diagnosis exercise</a>.</p>
+    </section>
   </main>
   <footer class="site-footer wrap"><a href="index.html">SpookyQubits home</a><a href="#main">Back to top</a></footer>
 </body>

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://spookyqubits.com/watch/catch-the-photon.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://spookyqubits.com/assets/walkthroughs/catch-the-photon.jpg</video:thumbnail_loc>
+      <video:title>Destructive Interference Activity for Middle School | Catch the Photon</video:title>
+      <video:description>Watch equal waves cancel in Catch the Photon’s Wave Lab. Compare destructive interference, partial cancellation, and constructive interference with three detector predictions.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/2DlxA706Zx4</video:player_loc>
+      <video:duration>112</video:duration>
+      <video:publication_date>2026-12-02T12:51:04-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://spookyqubits.com/watch/ghost-hunt.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://spookyqubits.com/assets/walkthroughs/ghost-hunt.jpg</video:thumbnail_loc>
+      <video:title>Grover’s Algorithm Explained With Eight Rooms | Ghost Hunt</video:title>
+      <video:description>Follow one round of Grover’s search in Ghost Hunt’s eight-room Wave Lab. See how flipping, reflecting, and squaring amplitudes change the odds of finding the ghost.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/G8IPGeq0ydw</video:player_loc>
+      <video:duration>113</video:duration>
+      <video:publication_date>2026-12-02T12:51:16-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://spookyqubits.com/watch/ghost-coin.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://spookyqubits.com/assets/walkthroughs/ghost-coin.jpg</video:thumbnail_loc>
+      <video:title>Quantum Coin Flip Puzzle | Ghost Coin</video:title>
+      <video:description>Walk through the Level 2 quantum coin puzzle in Ghost Coin. Follow the positive and negative chips in Chip Lab to see how the Ghost move cancels tails.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/8KEj_wELJfU</video:player_loc>
+      <video:duration>110</video:duration>
+      <video:publication_date>2026-12-02T12:50:40-08:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>
