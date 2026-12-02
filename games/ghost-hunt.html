@@ -509,7 +509,16 @@ function buildRef() {
 /* ----- wave lab ----- */
 let L, labTimer = null;
 function cancelLabRound() { clearTimeout(labTimer); labTimer = null; }
-function labNew() { cancelLabRound(); const N = +$('#lab-n').value, M = Math.min(+$('#lab-m').value, N - 1), s = GH.START[N]; const rooms = [...Array(N).keys()], g = []; while (g.length < M) g.push(rooms.splice(randInt(rooms.length), 1)[0]); L = { N, M, s, ghosts: g, vals: Array(N).fill(s), k: 0, flipped: false, avg: null, looked: null }; $('#lab-event').textContent = `${N} rooms, ${M} ghost${M > 1 ? 's' : ''} (shown in red, so you can watch). Every room starts at ${s}.`; renderLab(); }
+function labNew(markedRoom = null) {
+  cancelLabRound();
+  const N = +$('#lab-n').value, M = Math.min(+$('#lab-m').value, N - 1), s = GH.START[N];
+  const rooms = [...Array(N).keys()];
+  const ghosts = markedRoom === null ? [] : rooms.splice(markedRoom, 1);
+  while (ghosts.length < M) ghosts.push(rooms.splice(randInt(rooms.length), 1)[0]);
+  L = { N, M, s, ghosts, vals: Array(N).fill(s), k: 0, flipped: false, avg: null, looked: null };
+  $('#lab-event').textContent = `${N} rooms, ${M} ghost${M > 1 ? 's' : ''} (shown in red, so you can watch). Every room starts at ${s}.`;
+  renderLab();
+}
 function labFlip() { if (L.flipped || L.looked !== null) return; L.ghosts.forEach(i => L.vals[i] = -L.vals[i]); L.flipped = true; L.avg = L.vals.reduce((a, b) => a + b, 0) / L.N; $('#lab-event').textContent = `FLIP: the ghost room${L.M > 1 ? 's turn' : ' turns'} negative. The average of all ${L.N} rooms is now ${fmt(L.avg)} (gold line).`; renderLab(); }
 function labReflect() { if (!L.flipped || L.looked !== null) return; cancelLabRound(); const a = L.avg; L.vals = L.vals.map(v => 2 * a - v); L.flipped = false; L.avg = null; L.k++; $('#lab-event').textContent = `REFLECT: every bar is mirrored across the average ${fmt(a)} (new = 2 × ${fmt(a)} − old). Round ${L.k} done.`; renderLab(); }
 function labRound() { if (L.looked !== null || labTimer !== null) return; if (!L.flipped) labFlip(); const hotel = L; labTimer = setTimeout(() => { if (L !== hotel) return; labTimer = null; labReflect(); }, 650); }
@@ -565,7 +574,7 @@ $('#practice').addEventListener('click', e => { if (e.target.id === 'pr-check') 
 $('#lock').onclick = lockGhosts; $('#go').onclick = lockRounds; $('#step').onclick = nextStep; $('#flip-coins').onclick = flipCoins; $('#next-night').onclick = nextNight;
 $('#new-duel').onclick = newDuel; $('#vs-cpu').onchange = newDuel; $('#practice-on').onchange = () => { D.practiceOk = !$('#practice-on').checked; render(); }; $('#show-ref').onchange = () => render();
 $('#solo').onclick = () => { $('#vs-cpu').checked = true; $('#quick-play').checked = true; $('#practice-on').checked = false; setTab('duel'); newDuel(); };
-$('#lab-new').onclick = labNew; $('#lab-n').onchange = labNew; $('#lab-m').onchange = labNew;
+$('#lab-new').onclick = () => labNew(); $('#lab-n').onchange = () => labNew(); $('#lab-m').onchange = () => labNew();
 $('#lab-flip').onclick = labFlip; $('#lab-reflect').onclick = labReflect; $('#lab-round').onclick = labRound; $('#lab-look').onclick = labLook; $('#lab-reset').onclick = labReset;
 $('#big-go').onclick = bigGo; $('#big-n').addEventListener('keydown', e => { if (e.key === 'Enter') bigGo(); });
 $('#fullscreen').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
@@ -573,8 +582,17 @@ document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
   if (document.body.dataset.tab === 'duel') { if (D.phase === 'rounds' && '0123'.includes(e.key) && e.key.length === 1) chooseRounds(+e.key); else if (e.key === 'ArrowRight' && (D.phase === 'reveal' || D.phase === 'compute')) { e.preventDefault(); nextStep(); } }
 });
-buildRef(); buildBigTable(); newDuel(); labNew();
-if (new URLSearchParams(location.search).get('solo') === '1') $('#solo').onclick();
+const launch = new URLSearchParams(location.search);
+buildRef(); buildBigTable(); newDuel();
+if (launch.get('puzzle') === '1') {
+  $('#lab-n').value = '8';
+  $('#lab-m').value = '1';
+  labNew(0b101);
+  setTab('lab');
+} else {
+  labNew();
+  if (launch.get('solo') === '1') $('#solo').onclick();
+}
 </script>
 </body>
 </html>

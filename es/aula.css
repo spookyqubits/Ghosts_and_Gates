@@ -1,0 +1,68 @@
+.bilingual-nav {
+  align-items: center;
+  border-bottom: 1px solid #dedbd1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  justify-content: space-between;
+  padding-block: .75rem;
+}
+
+.bilingual-nav a {
+  align-items: center;
+  display: inline-flex;
+  font-weight: 700;
+  gap: .6rem;
+  min-height: 44px;
+}
+
+.challenge-experiment p {
+  max-width: 68ch;
+}
+
+.worksheet {
+  margin: 1.5rem auto;
+  max-width: 48rem;
+  padding: 0 1rem;
+}
+
+.worksheet h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.worksheet-fields {
+  align-items: baseline;
+  display: grid;
+  gap: .5rem;
+  grid-template-columns: auto 2fr auto 1fr;
+}
+
+.worksheet-fields span[aria-hidden] {
+  border-bottom: 1px solid #807b71;
+  min-width: 0;
+}
+
+.worksheet ol {
+  padding-left: 1.4rem;
+}
+
+.worksheet li {
+  break-inside: avoid;
+  margin-block: .9rem;
+}
+
+.worksheet .answer-line {
+  border-bottom: 1px solid #807b71;
+  display: block;
+  height: 1.5rem;
+}
+
+@page { size: letter; margin: .55in; }
+
+@media print {
+  .worksheet-page { background: #fff; color: #111; }
+  .worksheet-page .no-print { display: none; }
+  .worksheet { margin: 0; max-width: none; padding: 0; }
+  .worksheet h1 { font-size: 23pt; }
+  .worksheet h2 { font-size: 15pt; }
+}

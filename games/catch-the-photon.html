@@ -882,7 +882,7 @@ function renderChallenge() {
   else if (c.kind === 'build') $('#challenge-prompt').textContent = `Build the tune: reach brightness 9 or more with exactly 2 cards. Cards used: ${c.moves}/2.`;
   else $('#challenge-prompt').textContent = `Predict: ${cardName(c.probe)} will join ${cardName(c.initial[0])}. The arrows show their phases. What will the combined tune do?`;
 }
-function startChallenge(kind, initial = null, probe = null) {
+function startChallenge(kind, initial = null, probe = null, {sound = true} = {}) {
   if (!['silence', 'build', 'predict'].includes(kind)) return;
   stopSound();
   const directions = ['U', 'D', 'R', 'L'];
@@ -890,7 +890,8 @@ function startChallenge(kind, initial = null, probe = null) {
   CHALLENGE = {kind, initial: seed.map(c => ({...c})), probe: probe || wave(directions[Math.floor(rand() * 4)], 1 + Math.floor(rand() * 2)), moves: 0, done: false};
   LAB = seed.map(c => ({...c})); $('#challenge-feedback').textContent = '';
   $('#sound-challenge').open = true;
-  renderLab(); renderChallenge(); hear(LAB, 'lab', 'Starting wave');
+  renderLab(); renderChallenge();
+  if (sound) hear(LAB, 'lab', 'Starting wave');
 }
 function leaveChallenge() {
   CHALLENGE = null; clearSoundView('lab'); $('#challenge-feedback').textContent = ''; renderChallenge();
@@ -972,7 +973,11 @@ document.addEventListener('keydown', e => {
   else if (G.phase === 'resolve' && e.key === 'ArrowRight') { e.preventDefault(); next(); }
 });
 newGame(); renderLab();
-if (new URLSearchParams(location.search).get('solo') === '1') $('#solo').onclick();
+const launch = new URLSearchParams(location.search);
+if (launch.get('puzzle') === '1') {
+  setTab('lab');
+  startChallenge('silence', [wave('D', 2)], null, {sound: false});
+} else if (launch.get('solo') === '1') $('#solo').onclick();
 </script>
 </body>
 </html>

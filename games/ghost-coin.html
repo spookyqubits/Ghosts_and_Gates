@@ -658,7 +658,9 @@ document.addEventListener('keydown', e => {
   } else { const m = ALL.find(x => CARDS[x].key === k); if (m) { e.preventDefault(); labRun([m]); } }
 });
 labReset(); render();
-if (new URLSearchParams(location.search).get('solo') === '1') $('#solo').onclick();
+const launch = new URLSearchParams(location.search);
+if (launch.get('puzzle') === '1') setTab('lab');
+else if (launch.get('solo') === '1') $('#solo').onclick();
 </script>
 </body>
 </html>

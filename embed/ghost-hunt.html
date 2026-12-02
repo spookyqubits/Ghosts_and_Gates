@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Ghost Hunt Classroom Challenge | SpookyQubits</title>
+  <style>
+    :root { color-scheme: light; color: #282338; background: #faf7f1; font: 1rem/1.55 system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 60rem; margin: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+    h1, h2 { line-height: 1.15; font-family: Georgia, serif; }
+    h1 { font-size: clamp(1.9rem, 6vw, 3rem); margin: .15rem 0 .7rem; }
+    h2 { margin: 0 0 .5rem; font-size: 1.5rem; }
+    p { margin: .5rem 0; }
+    a { color: #7e171c; text-underline-offset: .16em; }
+    :focus-visible { outline: 3px solid #154c9c; outline-offset: 3px; }
+    .intro, .teachers { padding: clamp(.9rem, 3vw, 1.4rem); border: 1px solid #d9cde2; border-radius: 1rem; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(7rem, 30%); gap: 1rem; align-items: center; background: #f0e7f8; }
+    .intro img { display: block; width: 100%; height: auto; border-radius: .7rem; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1rem; margin: 1rem 0 0; }
+    .play, button { display: inline-flex; align-items: center; min-height: 44px; border-radius: .5rem; padding: .5rem .8rem; font: inherit; font-weight: 700; }
+    .play { background: #cc0000; color: #fff; text-decoration: none; }
+    .play:hover { background: #a60000; }
+    .lab { margin: 1.5rem 0; }
+    iframe { display: block; width: 100%; height: 46rem; margin-top: .7rem; border: 1px solid #d9cde2; border-radius: .8rem; background: #fff; }
+    .teachers { background: #fff; }
+    details { border-top: 1px solid #ded6e5; margin-top: 1rem; padding-top: .75rem; }
+    summary { min-height: 44px; padding-block: .5rem; cursor: pointer; font-weight: 700; }
+    label { display: block; font-weight: 600; }
+    textarea { display: block; width: 100%; margin: .25rem 0 .5rem; padding: .6rem; border: 1px solid #aa9cb1; border-radius: .4rem; color: inherit; background: #faf7f1; font: .875rem/1.4 ui-monospace, monospace; }
+    button { border: 1px solid #aa9cb1; color: inherit; background: #f0e7f8; cursor: pointer; }
+    button[hidden] { display: none; }
+    #copy-status { font-size: .875rem; }
+    @media (max-width: 32rem) {
+      .intro { grid-template-columns: 1fr; }
+      .intro img { width: min(55%, 12rem); grid-row: 1; }
+      iframe { height: 54rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div>
+        <p>SpookyQubits · Grades 6–8 · 10 minutes</p>
+        <h1>Ghost Hunt</h1>
+        <p>One ghost is hiding in eight rooms. <strong>Predict whether one, two, or three rounds</strong> will give you the best chance to catch it. Explain your guess before you run the first round.</p>
+        <div class="actions">
+          <a class="play" href="#wave-lab">Play in Wave Lab</a>
+          <a href="../games/ghost-hunt.html?puzzle=1" target="_blank" rel="noopener">Open the game in a new tab</a>
+        </div>
+      </div>
+      <img src="../assets/challenge-ghost-hunt.svg" alt="" width="800" height="500">
+    </header>
+
+    <section class="lab" id="wave-lab" aria-labelledby="lab-heading">
+      <h2 id="lab-heading">Test your prediction</h2>
+      <p>Use <strong>Flip + reflect (1 round)</strong> three times and record the chance to catch after each round. Which round would you choose before pressing <strong>Look</strong>?</p>
+      <iframe src="../games/ghost-hunt.html?puzzle=1#sq-embedded-header" title="Ghost Hunt Wave Lab" loading="lazy"></iframe>
+    </section>
+
+    <section class="teachers" aria-labelledby="teachers-heading">
+      <h2 id="teachers-heading">For teachers</h2>
+      <p><a href="../challenges/ghost-hunt.html#grovers-algorithm" target="_blank" rel="noopener">Read the worked example and full lesson</a> or <a href="ghost-hunt-assignment.imscc" download>download the Canvas assignment (.imscc)</a>.</p>
+      <details>
+        <summary>Embed this challenge on your site</summary>
+        <p>Paste this into a custom HTML block. If your platform filters iframes, <a href="https://spookyqubits.com/embed/ghost-hunt.html" target="_blank" rel="noopener">share the challenge link</a>.</p>
+        <label for="embed-code">Embed code</label>
+        <textarea id="embed-code" rows="4" readonly spellcheck="false">&lt;iframe src="https://spookyqubits.com/embed/ghost-hunt.html" title="Ghost Hunt classroom challenge" width="800" height="1100" style="max-width:100%;border:0" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+        <button id="copy-embed" type="button" hidden>Copy embed code</button>
+        <p id="copy-status" role="status"></p>
+      </details>
+    </section>
+  </main>
+  <script>
+    const copyButton = document.querySelector('#copy-embed');
+    const code = document.querySelector('#embed-code');
+    const status = document.querySelector('#copy-status');
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.value);
+        status.textContent = 'Embed code copied.';
+      } catch {
+        code.focus();
+        code.select();
+        status.textContent = 'The embed code is selected. Use your device’s Copy command.';
+      }
+    });
+  </script>
+</body>
+</html>
