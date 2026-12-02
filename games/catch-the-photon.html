@@ -11,7 +11,7 @@
   --paper: #faf7f1; --brand: #cc0000; --a: #154c9c; --b: #6c2f9e; --gold: #8c6000; --ink: #1f2a44; --red: #c0182a; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); }
-.app { max-width: 1600px; min-width: 650px; margin: auto; padding: 16px 20px 30px; }
+.app { max-width: 1600px; margin: auto; padding: 16px 20px 30px; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 h1 { margin: 0; color: var(--brand); font-size: clamp(26px, 2.7vw, 32px); }
 .ghost-icon { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: .28em; }
@@ -188,6 +188,15 @@ details td, details th { border: 1px solid #d9dce4; padding: 5px 10px; text-alig
   .play-area .side { grid-column: 2; grid-row: 2; }
 }
 @media (max-width: 820px) { .play-area, .lab-area { grid-template-columns: 1fr; } }
+@media (max-width: 650px) {
+  .app { padding-inline: 12px; }
+  .app > header, .tabs, .section-heading, .det-head, .det-row { flex-wrap: wrap; }
+  .play-area, .lab-area { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .dets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .placed { flex-wrap: wrap; }
+  .wave-buttons, .challenge-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wave-buttons button { font-size: 30px; }
+}
 </style>
 <style>
 .sq-game-header {

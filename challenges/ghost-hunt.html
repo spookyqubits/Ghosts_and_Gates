@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7f1">
   <title>Ghost Hunt – Grover’s Algorithm Game | SpookyQubits</title>
-  <meta name="description" content="Find a ghost in eight rooms in this free Grover’s algorithm game. Compare how amplitude amplification changes your odds and get the quantum search classroom guide.">
+  <meta name="description" content="Learn Grover’s algorithm with eight rooms and one ghost. Work through a search round, test the odds in Ghost Hunt, and download the teacher guide.">
   <link rel="canonical" href="https://spookyqubits.com/challenges/ghost-hunt.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ghost Hunt – Grover’s Algorithm Game">
-  <meta property="og:description" content="Find a ghost in eight rooms in this free Grover’s algorithm game. Compare how amplitude amplification changes your odds and get the quantum search classroom guide.">
+  <meta property="og:description" content="Learn Grover’s algorithm with eight rooms and one ghost. Work through a search round, test the odds in Ghost Hunt, and download the teacher guide.">
   <meta property="og:url" content="https://spookyqubits.com/challenges/ghost-hunt.html">
   <meta property="og:image" content="https://spookyqubits.com/assets/promotion/ghost-hunt.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -114,10 +114,10 @@
       <div class="challenge-copy">
         <p class="challenge-game">Ghost Hunt</p>
         <h1 id="challenge-title">When should you open the ghost’s door?</h1>
-        <p class="challenge-description">Find a ghost in eight rooms in this free Grover’s algorithm game. Compare how amplitude amplification changes your odds and get the quantum search classroom guide.</p>
+        <p class="challenge-description">Learn Grover’s algorithm with eight rooms and one ghost. Work through a search round, test the odds in Ghost Hunt, and download the teacher guide.</p>
         <div class="challenge-actions">
           <a class="button primary" href="../play.html?game=ghost-hunt">Open Ghost Hunt</a>
-          <a class="button secondary" href="../play.html?game=ghost-hunt&amp;resources=1">See guides and printables</a>
+          <a class="button secondary" href="../resources/ghost-hunt/guide.pdf">Download the teacher guide (PDF)</a>
         </div>
         <div class="challenge-share">
           <button type="button" id="share-challenge" class="challenge-share-button" hidden>Share this challenge</button>
@@ -139,6 +139,18 @@
         <summary>Which of the first three rounds is best?</summary>
         <p>Of the first three rounds, round two gives the highest catch chance at 94.5%. Round three drops it to 33.0%. Each round rotates the state, so continuing can lower the chance.</p>
       </details>
+    </section>
+    <section class="challenge-lesson" id="grovers-algorithm" aria-labelledby="lesson-title">
+      <h2 id="lesson-title">Grover’s Algorithm Explained With Eight Rooms</h2>
+      <p>One of eight rooms hides a ghost. In Ghost Hunt’s Wave Lab, all eight rooms start with the same teaching amplitude, 4. A guess has a <strong>1 in 8 chance (12.5%)</strong> of finding the ghost.</p>
+      <ol>
+        <li><strong>Mark the room.</strong> The search oracle changes the ghost room’s amplitude from 4 to −4. The other seven amplitudes stay at 4.</li>
+        <li><strong>Find the mean.</strong> The new mean amplitude is (−4 + 7 × 4) ÷ 8 = 3.</li>
+        <li><strong>Reflect about the mean.</strong> Reflect each amplitude across 3. The ghost room moves from −4 to 10, and the other rooms move from 4 to 2.</li>
+        <li><strong>Square the amplitudes.</strong> The ghost room has weight 10² = 100. The total weight is 100 + 7 × 2² = 128, so the catch chance is <strong>100 ÷ 128 ≈ 78.1%</strong> after one round.</li>
+      </ol>
+      <p><a href="../play.html?game=ghost-hunt">Open Ghost Hunt and try Wave Lab</a>. Compare round two (94.5%) with round three (33.0%). Ask students when they would open a door and what the numbers tell them.</p>
+      <p><a href="../resources/ghost-hunt/guide.pdf">Download the teacher guide (PDF)</a> or <a href="../resources/ghost-hunt/printables.pdf">print the classroom game (PDF)</a>.</p>
     </section>
     <section class="challenge-next" aria-labelledby="next-title">
       <h2 id="next-title">Try another challenge</h2>

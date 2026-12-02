@@ -11,7 +11,7 @@
   --brand: #cc0000; --a: #154c9c; --b: #6c2f9e; --gold: #8c6000; --ink: #1f2a44; --empty: #154c9c; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.app { max-width: 1600px; min-width: 650px; margin: auto; padding: 16px 20px 30px; }
+.app { max-width: 1600px; margin: auto; padding: 16px 20px 30px; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 h1 { margin: 0; color: var(--brand); font-size: clamp(26px, 3vw, 40px); }
 .ghost-icon { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: .28em; }
@@ -86,7 +86,7 @@ table.ref th, table.ref td { border: 1px solid #e3d6a8; padding: 3px; text-align
 .readout b { display: block; font-size: 24px; color: #202435; }
 .ctrl { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 17px; margin-bottom: 10px; }
 .ctrl select, .ctrl input { font: inherit; padding: 5px 8px; border: 2px solid #9aa0ad; border-radius: 8px; }
-.bigtable { border-collapse: collapse; width: 100%; font-size: 16px; margin-top: 10px; }
+.bigtable { border-collapse: collapse; width: 100%; font-size: 16px; margin-top: 10px; overflow-wrap: anywhere; }
 .bigtable th, .bigtable td { border: 1px solid #d0d4dc; padding: 6px; text-align: right; }
 .bigtable th { background: #f0f3f8; text-align: center; }
 details { margin-top: 22px; font-size: 17px; line-height: 1.5; border-top: 1px solid #d9dce4; padding-top: 10px; }
@@ -96,6 +96,21 @@ details td, details th { border: 1px solid #d9dce4; padding: 5px 10px; text-alig
 .credit { font-size: 13px; color: #6b7080; margin-top: 18px; }
 @media (max-width: 1150px) { .grid3 { grid-template-columns: 1fr 1fr; } .side { grid-column: 1 / -1; border-left: none; border-top: 2px solid #d7bd68; border-radius: 0 0 12px 12px; } }
 @media (max-width: 820px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 650px) {
+  .app { padding-inline: 12px; }
+  .app > header { flex-wrap: wrap; gap: 10px; }
+  .grid3, .grid2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hotel { gap: 6px; padding: 9px; }
+  .readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .readout div { padding-inline: 4px; }
+  .readout b { font-size: 20px; overflow-wrap: anywhere; }
+  table.track, .bigtable { font-size: 14px; overflow-wrap: anywhere; }
+  table.track th, table.track td, .bigtable th, .bigtable td { padding: 4px; }
+}
+@media (max-width: 400px) {
+  #big-view .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #big-view .readout div:last-child { grid-column: 1 / -1; }
+}
 </style>
 <style>
 .sq-game-header {

@@ -97,6 +97,10 @@
 .challenge-reveal { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--challenge-border); }
 .challenge-reveal summary { cursor: pointer; font-weight: 750; min-height: 36px; }
 .challenge-reveal p { max-width: 68ch; margin-bottom: 0; line-height: 1.6; }
+.challenge-lesson { margin-top: 2.75rem; }
+.challenge-lesson p, .challenge-lesson ol { max-width: 68ch; line-height: 1.6; }
+.challenge-lesson li + li { margin-top: .4rem; }
+.challenge-lesson a { font-weight: 700; text-underline-offset: .24em; }
 .challenge-next { margin-top: 2.45rem; }
 .challenge-next ul { display: flex; flex-wrap: wrap; gap: .75rem 1.3rem; margin: 0; padding: 0; list-style: none; }
 .challenge-next a { font-weight: 700; text-underline-offset: .24em; }
