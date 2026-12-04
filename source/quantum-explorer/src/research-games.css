@@ -1,0 +1,68 @@
+.experiment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: .6rem;
+  align-items: end;
+  margin-top: 1.15rem;
+}
+.experiment-form label { display: grid; gap: .2rem; }
+.experiment-form input, .experiment-form select { min-width: 0; }
+.experiment-form button { white-space: nowrap; }
+.experiment-meter {
+  display: block;
+  width: 100%;
+  height: .65rem;
+  margin: .35rem 0 1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #3e4764;
+  accent-color: var(--gold);
+}
+.experiment-meter::-webkit-progress-bar { background: #3e4764; border-radius: 1rem; }
+.experiment-meter::-webkit-progress-value { background: var(--gold); border-radius: 1rem; }
+.experiment-meter::-moz-progress-bar { background: var(--gold); border-radius: 1rem; }
+.experiment-route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.experiment-route li { display: grid; place-content: center; min-height: 4.2rem; overflow-wrap: anywhere; }
+.experiment-route span { font-size: .78rem; }
+.experiment-choices { display: grid; gap: .5rem; margin: .55rem 0 1rem; }
+.experiment-choices button { justify-content: space-between; gap: .55rem; text-align: left; }
+.experiment-choices button span:last-child { white-space: nowrap; font-size: .82em; }
+.experiment-table { overflow-x: auto; margin: .75rem 0 1rem; }
+.experiment-table th, .experiment-table td { padding: .45rem .4rem; vertical-align: middle; }
+.board .experiment-table th, .board .experiment-table td { border-color: #59607b; }
+.experiment-table .short-cell { white-space: nowrap; }
+.experiment-vote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .18rem;
+  min-width: 3.7rem;
+  margin-right: .2rem;
+  font-variant-numeric: tabular-nums;
+}
+.experiment-vote span { padding: 0 .22rem; border-radius: .2rem; background: #f1e7f6; color: var(--ink); }
+.experiment-vote span + span { background: #dcece2; }
+.experiment-actions { margin-bottom: 0; }
+.experiment-review { margin: 1rem 0; }
+.experiment-review .note { background: #e5efe5; }
+.experiment-ledger { margin: .45rem 0 0; padding-left: 1.25rem; }
+.experiment-ledger li + li { margin-top: .35rem; }
+.experiment-card-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.experiment-card-header h3 { margin: 0; }
+.experiment-label { color: var(--muted); font-weight: 650; }
+.experiment-model { border-top: 1px solid var(--rule); padding: .7rem 0 .2rem; }
+.experiment-model .row { margin: .45rem 0; }
+.experiment-test th[scope=row] { white-space: nowrap; }
+.experiment-test button { padding-inline: .55rem; white-space: nowrap; }
+.board .experiment-test tr[data-outcome="correct"] th { color: #bde7c9; }
+.board .experiment-test tr[data-outcome="incorrect"] th { color: #ffd4dc; }
+.board .experiment-test button:disabled { color: #5a5662; border-color: #d3c8c9; }
+.experiment-status { min-height: 1.5em; }
+.experiment-control-row { justify-content: space-between; }
+@media (max-width: 36rem) {
+  .experiment-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .experiment-form label:first-child { grid-column: 1 / -1; }
+  .experiment-route li { padding: .3rem .12rem; font-size: .88rem; }
+  .experiment-route span { font-size: .72rem; }
+  .experiment-test th, .experiment-test td { padding-inline: .18rem; }
+}

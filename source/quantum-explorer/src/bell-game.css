@@ -1,0 +1,724 @@
+/* Bell's two players each get their own signal room and instrument colors. */
+.bg-app,
+#bd-delft {
+  --bg-paper: #fffdf8;
+  --bg-rule: #d5cfc6;
+  --bg-ink: #292a40;
+  --bg-muted: #565766;
+  color: var(--bg-ink);
+}
+
+.bg-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(17rem, .85fr);
+  align-items: start;
+  gap: clamp(.7rem, 1.6vw, 1.1rem);
+}
+
+.bg-stage,
+.bg-controls,
+.bg-landscape,
+.bg-evidence {
+  min-width: 0;
+  padding: clamp(.82rem, 1.65vw, 1.25rem);
+  border: 1px solid var(--bg-rule);
+  border-radius: 1rem;
+  background: var(--bg-paper);
+}
+
+.bg-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 .8rem;
+}
+
+.bg-app h2,
+.bg-app h3,
+.bg-app h4 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -.032em;
+}
+
+.bg-app h2 {
+  font-size: clamp(1.32rem, 2.2vw, 1.7rem);
+}
+
+.bg-round-label,
+.bg-score strong,
+.bg-case strong,
+.bg-setting output,
+.bg-signal strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-round-label {
+  font-size: .91rem;
+  font-weight: 660;
+  color: var(--bg-muted);
+}
+
+.bg-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .6rem;
+}
+
+.bg-player {
+  --room: #dceee6;
+  --room-line: #a5c9bb;
+  --room-ink: #245750;
+  --room-light: #f5fcf6;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: clamp(.6rem, 1.4vw, 1rem);
+  border: 1px solid var(--room-line);
+  border-radius: .8rem;
+  background: var(--room);
+  color: var(--room-ink);
+}
+
+.bg-alice {
+  --room: #ece3f2;
+  --room-line: #c8b7d7;
+  --room-ink: #564269;
+  --room-light: #fcf7ff;
+}
+
+/* The soft circles frame the ghosts; the readouts stay on a plain surface. */
+.bg-player::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 13% 32%, var(--room-line) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 85% 41%, var(--room-line) 0 2px, transparent 2.7px),
+    radial-gradient(circle at 21% 60%, var(--room-line) 0 2px, transparent 2.6px),
+    radial-gradient(ellipse 44% 57% at 50% 44%, var(--room-light) 0 62%, transparent 63%);
+  content: '';
+}
+
+.bg-player h3 {
+  justify-self: start;
+  font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+}
+
+.bg-ghost {
+  display: block;
+  align-self: center;
+  max-width: 100%;
+  width: auto;
+  height: clamp(5.6rem, 10vw, 8.75rem);
+}
+
+.bg-signals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: end;
+  gap: .3rem;
+  width: 100%;
+  margin-top: .15rem;
+}
+
+.bg-signal {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .15rem .38rem;
+  min-height: 2.2rem;
+  padding: .18rem .3rem;
+  border: 1px solid var(--room-line);
+  border-radius: .45rem;
+  background: var(--room-light);
+}
+
+.bg-signal span {
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.bg-signal strong {
+  font-size: 1.22rem;
+  line-height: 1;
+}
+
+.bg-verdict {
+  margin: .72rem 0;
+  padding: .6rem .78rem;
+  border-inline-start: 3px solid #aaa4bf;
+  background: #f0edf5;
+  color: #3e3a50;
+  border-radius: .16rem .48rem .48rem .16rem;
+  font-size: .93rem;
+}
+
+.bg-verdict[data-outcome="win"] {
+  border-color: #44806b;
+  background: #e4f2e7;
+  color: #245245;
+}
+
+.bg-verdict[data-outcome="loss"] {
+  border-color: #bc7952;
+  background: #fbebdf;
+  color: #703d30;
+}
+
+.bg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
+.bg-app button {
+  min-height: 44px;
+  padding: .4rem .78rem;
+  border: 1px solid #b9b2ab;
+  border-radius: .52rem;
+  background: var(--bg-paper);
+  color: var(--bg-ink);
+  font-size: .93rem;
+  line-height: 1.18;
+  font-weight: 680;
+}
+
+.bg-app .bg-primary {
+  border-color: var(--red);
+  background: var(--red);
+  color: white;
+}
+
+.bg-app .bg-secondary {
+  background: #f5f1eb;
+}
+
+.bg-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .3rem;
+}
+
+.bg-app .bg-mode[aria-pressed="true"],
+.bg-app .bg-bit[aria-pressed="true"] {
+  border-color: #303247;
+  background: #303247;
+  color: white;
+}
+
+.bg-instruction {
+  margin: .58rem 0 .78rem;
+  color: var(--bg-muted);
+  font-size: .91rem;
+  line-height: 1.4;
+}
+
+.bg-strategy {
+  display: grid;
+  gap: .67rem;
+}
+
+.bg-player-plan {
+  min-width: 0;
+  padding-top: .65rem;
+  border-top: 1px solid var(--bg-rule);
+}
+
+.bg-player-plan h4 {
+  margin-bottom: .35rem;
+  font-size: .98rem;
+}
+
+.bg-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .35rem .55rem;
+}
+
+.bg-setting {
+  min-width: 0;
+  font-size: .84rem;
+}
+
+.bg-setting > label,
+.bg-setting > span {
+  display: block;
+  margin-bottom: .12rem;
+}
+
+.bg-setting .bg-bit {
+  width: 100%;
+}
+
+.bg-setting input[type="range"] {
+  min-height: 44px;
+  margin: .05rem 0;
+  accent-color: #456e75;
+  cursor: pointer;
+}
+
+.bg-example {
+  margin-top: .7rem;
+}
+
+.bg-app details {
+  padding: .12rem 0;
+  max-width: none;
+  font-size: .92rem;
+}
+
+.bg-app summary {
+  line-height: 1.35;
+}
+
+.bg-evidence {
+  margin-top: .9rem;
+}
+
+.bg-scores,
+.bg-cases {
+  display: grid;
+  gap: .5rem;
+}
+
+.bg-scores {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  gap: .12rem .6rem;
+  margin: .7rem 0;
+}
+
+.bg-score {
+  min-width: 0;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+  justify-items: start;
+  line-height: 1.25;
+}
+
+.bg-score strong {
+  font-size: clamp(1.26rem, 2.35vw, 1.8rem);
+  letter-spacing: -.035em;
+}
+
+.bg-score span,
+.bg-score small,
+.bg-case small {
+  color: var(--bg-muted);
+  font-size: .85rem;
+}
+
+.bg-cases {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bg-app .bg-case {
+  display: grid;
+  align-content: start;
+  justify-content: start;
+  justify-items: start;
+  min-width: 0;
+  padding: .45rem;
+  text-align: left;
+}
+
+.bg-case span {
+  font-size: .8rem;
+}
+
+.bg-app .bg-case[data-result="win"] {
+  background: #e6f2e9;
+  border-color: #afceba;
+}
+
+.bg-app .bg-case[data-result="loss"] {
+  background: #fae8dc;
+  border-color: #ddc1ad;
+}
+
+.bg-app .bg-case[data-result="mixed"] {
+  background: #eeeaf6;
+  border-color: #cfc5de;
+}
+
+.bg-meter {
+  display: block;
+  width: min(6.5rem, 100%);
+  height: .47rem;
+  margin-top: .32rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e6e2d9;
+}
+
+.bg-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #486e64;
+}
+
+.bg-rule {
+  max-width: 65ch;
+  margin: 0 0 .85rem;
+  color: #464555;
+  line-height: 1.42;
+}
+
+.bg-app .bg-case[aria-pressed="true"] {
+  border-color: #41465a;
+  outline: 1px solid #41465a;
+  outline-offset: -2px;
+}
+
+.bg-app .bg-cases .bg-case:focus-visible {
+  outline: 3px solid #386f9d;
+  outline-offset: 3px;
+}
+
+.bg-note {
+  margin: .65rem 0 0;
+  color: var(--bg-muted);
+  font-size: .86rem;
+}
+
+#bg-map {
+  min-width: 0;
+}
+
+#bg-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bg-visibility {
+  padding: .85rem;
+  border: 1px solid #d0cadd;
+  border-radius: .55rem;
+  background: #f2edf7;
+}
+
+.bg-visibility label {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.bg-visibility p {
+  margin: 0;
+}
+
+.bg-footnotes {
+  margin-top: .9rem;
+}
+
+.bg-footnotes details {
+  border-top: 1px solid var(--bg-rule);
+}
+
+.bg-footnotes details p {
+  max-width: 76ch;
+}
+
+#bd-delft {
+  max-width: none;
+  padding-block: .12rem;
+}
+
+#bd-delft summary {
+  display: list-item;
+  align-content: center;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+#bd-delft p {
+  max-width: 74ch;
+}
+
+#bd-delft[open] {
+  padding-bottom: .6rem;
+}
+
+.bd-figure {
+  max-width: 34rem;
+  margin: .8rem 0;
+  padding: .65rem clamp(.45rem, 1.5vw, .85rem);
+  border: 1px solid #dbd2be;
+  border-radius: .58rem;
+  background: #fff9e9;
+}
+
+.bd-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bd-figure text {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.bd-figure figcaption {
+  margin: .45rem .25rem .12rem;
+  color: #3e4850;
+  font-size: .92rem;
+}
+
+.bg-status:empty {
+  display: none;
+}
+
+.bg-status {
+  margin: .65rem 0;
+  color: var(--bg-muted);
+  font-size: .9rem;
+}
+
+.bg-share {
+  margin-top: .6rem;
+  overflow-wrap: anywhere;
+}
+
+.bg-app :focus-visible {
+  outline: 3px solid #386f9d;
+  outline-offset: 3px;
+}
+
+.bg-app .bg-flip {
+  gap: .12rem .4rem;
+  min-height: 44px;
+  padding: .25rem .3rem;
+  border: 1.5px solid var(--room-ink);
+  background: var(--room-light);
+  color: var(--room-ink);
+  box-shadow: 0 2px 0 var(--room-line);
+}
+
+.bg-app .bg-flip[aria-pressed="true"] {
+  background: var(--room-ink);
+  color: #fff;
+}
+
+.bg-app .bg-flip:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.bg-cases-label {
+  margin: .72rem 0 .35rem;
+  font-size: .86rem;
+  color: var(--bg-muted);
+}
+
+.bg-stage > .bg-cases {
+  gap: .38rem;
+  margin-bottom: .72rem;
+}
+
+.bg-case > span,
+.bg-case > small {
+  font-weight: 550;
+}
+
+.bg-controls > .bg-visibility {
+  margin-top: .7rem;
+}
+
+.bg-app > .bg-stage {
+  margin-top: .9rem;
+}
+
+@media (hover: hover) {
+  .bg-app button:hover:enabled {
+    border-color: #696979;
+    box-shadow: 0 1px 2px #3330441c;
+  }
+
+  .bg-app .bg-primary:hover:enabled {
+    background: #ad0000;
+    border-color: #ad0000;
+  }
+}
+
+@media (min-width: 48.01rem) {
+  .bg-app > .bg-stage .bg-player {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .15rem .7rem;
+    justify-items: start;
+    align-items: center;
+    padding: .8rem;
+  }
+
+  .bg-app > .bg-stage .bg-player h3,
+  .bg-app > .bg-stage .bg-player .bg-signals {
+    grid-column: 2;
+  }
+
+  .bg-app > .bg-stage .bg-ghost {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    height: 6.25rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .bg-workspace {
+    grid-template-columns: 1fr;
+    gap: .7rem;
+  }
+
+  .bg-ghost {
+    height: clamp(5.55rem, 17vw, 8rem);
+  }
+}
+
+@media (max-width: 36rem) {
+  .bg-stage,
+  .bg-controls,
+  .bg-evidence,
+  .bg-landscape {
+    border-radius: .82rem;
+  }
+
+  .bg-stage {
+    padding: .72rem;
+  }
+
+  .bg-arena {
+    gap: .4rem;
+  }
+
+  .bg-player {
+    padding: .55rem .4rem .4rem;
+    border-radius: .58rem;
+  }
+
+  .bg-player h3 {
+    margin-left: .2rem;
+  }
+
+  .bg-signals {
+    gap: .2rem;
+  }
+
+  .bg-signal {
+    flex-direction: column;
+    padding: .25rem .1rem;
+  }
+
+  .bg-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bg-score > span {
+    font-size: .8rem;
+  }
+
+  .bg-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bg-actions button {
+    padding-inline: .32rem;
+    font-size: .87rem;
+  }
+
+  .bg-score small {
+    font-size: .77rem;
+  }
+
+  .bg-score strong {
+    font-size: 1.35rem;
+  }
+
+  .bg-stage > .bg-cases .bg-case {
+    grid-template-columns: 1fr auto;
+    column-gap: .14rem;
+  }
+
+  .bg-stage > .bg-cases .bg-case small {
+    grid-column: 1 / -1;
+  }
+
+  .bg-flip span {
+    font-size: .73rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .bg-signals {
+    grid-template-columns: 1fr;
+  }
+
+  .bg-signal,
+  .bg-app .bg-flip {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: .22rem .4rem;
+  }
+
+  .bg-signal {
+    min-height: 1.6rem;
+  }
+
+  .bg-app .bg-flip {
+    min-height: 44px;
+  }
+
+  .bd-figure svg {
+    overflow: visible;
+    margin: .25rem 0;
+  }
+
+  .bd-figure text {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 22rem) {
+  .bg-heading {
+    gap: .15rem .4rem;
+    margin-bottom: .52rem;
+  }
+
+  .bg-round-label {
+    font-size: .76rem;
+  }
+
+  .bg-rule {
+    font-size: .92rem;
+    margin-bottom: .55rem;
+  }
+
+  .bg-verdict {
+    padding: .46rem .56rem;
+    margin: .55rem 0;
+  }
+
+  .bg-stage .bg-case span {
+    grid-column: 1 / -1;
+    font-size: .75rem;
+  }
+
+  .bg-stage .bg-case strong {
+    grid-column: 1 / -1;
+  }
+}

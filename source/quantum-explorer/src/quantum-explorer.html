@@ -1,0 +1,116 @@
+<div class="qe-app">
+  <div class="qe-sources" aria-label="Photon sources">
+    <article class="qe-source qe-a">
+      <span class="qe-source-mark" aria-hidden="true">A</span>
+      <div class="qe-source-copy"><h2>Source A</h2><p id="qe-recipe-a"></p></div>
+      <svg id="qe-glyph-a" class="qe-source-glyph" viewBox="0 0 64 64" aria-hidden="true"></svg>
+    </article>
+    <article class="qe-source qe-b">
+      <span class="qe-source-mark" aria-hidden="true">B</span>
+      <div class="qe-source-copy"><h2>Source B</h2><p id="qe-recipe-b"></p></div>
+      <svg id="qe-glyph-b" class="qe-source-glyph" viewBox="0 0 64 64" aria-hidden="true"></svg>
+    </article>
+  </div>
+  <details class="qe-section qe-editor" id="qe-edit">
+    <summary>Edit sources</summary>
+    <form id="qe-edit-form">
+      <div class="qe-fields" id="qe-recipe-fields"></div>
+      <div class="qe-actions"><button type="submit">Apply recipes</button><button type="button" class="secondary" id="qe-cancel-edit">Cancel</button></div>
+    </form>
+  </details>
+  <div class="qe-workbench">
+    <section class="qe-controls" aria-labelledby="qe-analyzer-title">
+      <div class="qe-panel-head"><h2 id="qe-analyzer-title">Analyzer</h2><output id="qe-angle" class="qe-angle" for="qe-slider">0°</output></div>
+      <svg class="qe-dial" id="qe-dial" viewBox="0 0 176 110" aria-hidden="true">
+        <path d="M 14 87 A 74 74 0 0 1 162 87 L 14 87 Z" fill="#eef2ee" stroke="#afbdb7"/>
+        <g id="qe-dial-ticks"></g>
+        <g id="qe-needle"><path d="M 63 87 L 148 87" stroke="#252e3a" stroke-width="4" stroke-linecap="round"/><path d="M 149 87 l -10 -5 v 10 z" fill="#252e3a"/></g>
+        <circle cx="88" cy="87" r="6" fill="#cc0000" stroke="#fffdf8" stroke-width="2"/>
+        <g fill="#475457" font-size="11" font-weight="650" text-anchor="middle"><text x="17" y="104">180°</text><text x="88" y="27">90°</text><text x="158" y="104">0°</text></g>
+      </svg>
+      <label for="qe-slider">Analyzer angle</label>
+      <input id="qe-slider" type="range" min="0" max="180" step="0.5" value="0">
+      <div id="qe-quick" class="qe-actions qe-presets" aria-label="Quick angles">
+        <button type="button" class="secondary" data-angle="0">0°</button>
+        <button type="button" class="secondary" data-angle="45">45°</button>
+        <button type="button" class="secondary" data-angle="90">90°</button>
+        <button type="button" class="secondary" data-angle="135">135°</button>
+      </div>
+      <div id="qe-prediction-panel" hidden>
+        <label for="qe-prediction">Which source will click detector 1 more often?</label>
+        <select id="qe-prediction">
+          <option value="">Choose a prediction</option><option>Source A more often</option>
+          <option>Both equally often</option><option>Source B more often</option>
+        </select>
+      </div>
+      <div class="qe-actions qe-send">
+        <button type="button" id="qe-one" class="secondary">Send one</button>
+        <button type="button" id="qe-fifty">Send 50</button>
+      </div>
+      <p class="hint">Each source sends that many fresh photons.</p>
+    </section>
+    <section class="qe-plot" aria-labelledby="qe-plot-title">
+      <div class="qe-panel-head">
+        <h2 id="qe-plot-title">Detector 1 response</h2>
+        <label class="qe-toggle"><input type="checkbox" id="qe-predict-first"> Predict first</label>
+      </div>
+      <div class="qe-legend" aria-label="Graph legend">
+        <span class="qe-legend-item qe-a">Source A</span><span class="qe-legend-item qe-b">Source B</span>
+      </div>
+      <svg id="qe-graph" class="qe-graph" role="img" aria-label="Probability of detector 1 against analyzer angle"></svg>
+      <p class="hint" id="qe-graph-key">Lines show model predictions. Sampling adds points with 95% uncertainty intervals.</p>
+      <div class="qe-readouts">
+        <div class="qe-readout qe-a">
+          <h3>Source A <strong id="qe-odds-a"></strong></h3>
+          <p id="qe-count-a"></p>
+        </div>
+        <div class="qe-readout qe-b">
+          <h3>Source B <strong id="qe-odds-b"></strong></h3>
+          <p id="qe-count-b"></p>
+        </div>
+      </div>
+      <p id="qe-status" role="status" class="hint"></p>
+    </section>
+  </div>
+
+  <details class="qe-section" id="qe-notebook">
+    <summary>Experiment notebook <span id="qe-batch-count"></span></summary>
+    <label for="qe-claim">What do you think these two sources will do?</label>
+    <textarea id="qe-claim" rows="2" maxlength="280" placeholder="Write a claim someone else can test."></textarea>
+    <div class="qe-actions">
+      <button class="secondary" type="button" id="qe-agree">Mark agreement</button>
+      <button class="secondary" type="button" id="qe-differ">Mark disagreement</button>
+    </div>
+    <p class="hint" id="qe-marks"></p>
+    <div id="qe-log" class="qe-table-wrap" hidden>
+      <table><caption>Recorded batches, newest first</caption><thead><tr>
+        <th scope="col">Test</th><th scope="col">A · detector 1</th><th scope="col">B · detector 1</th><th scope="col">Prediction</th>
+      </tr></thead><tbody id="qe-history-body"></tbody></table>
+    </div>
+    <div class="qe-actions">
+      <button id="qe-save" type="button">Save comparison</button>
+      <button id="qe-new" type="button" class="secondary">New notebook</button>
+    </div>
+    <div id="qe-share-panel" hidden>
+      <label for="qe-share-text" id="qe-share-label">Comparison link</label>
+      <input id="qe-share-text" type="text" readonly spellcheck="false">
+      <div class="qe-actions"><button type="button" class="secondary" id="qe-copy">Copy link</button><button type="button" class="secondary" id="qe-download">Download experiment HTML</button></div>
+      <p class="hint" id="qe-share-help"></p>
+    </div>
+    <details class="qe-import"><summary>Open a saved comparison</summary>
+      <form id="qe-import-form">
+        <label for="qe-import">Comparison link or code</label>
+        <input id="qe-import" type="text" required spellcheck="false" autocomplete="off">
+        <button type="submit" class="secondary">Open comparison</button>
+      </form>
+    </details>
+    <p class="hint" id="qe-notebook-status" role="status"></p>
+  </details>
+  <details class="qe-section">
+    <summary>How the measurement works</summary>
+    <p>The dial sets the polarization that detector 1 accepts. Its partner, detector 2, accepts the perpendicular polarization. Each photon reaches exactly one detector in this ideal simulation.</p>
+    <p>For a photon prepared at angle <em>α</em> and an analyzer at <em>θ</em>, the chance of detector 1 is cos²(<em>α</em> − <em>θ</em>). For a coin-flip recipe, average the two probabilities. The dots show observed fractions from repeated preparations at each setting. Their bars are 95% Wilson intervals.</p>
+    <p><strong>Try another pair.</strong> Set source A to a fair mix of 0° and 90°, and B to a fair mix of 45° and 135°. Predict a setting that might separate them. What do the two curves tell you about your claim?</p>
+    <p><a href="https://www2.oberlin.edu/physics/dstyer/QM/Assignments/PhotonPolarization.pdf">Explore the polarization model</a></p>
+  </details>
+</div>

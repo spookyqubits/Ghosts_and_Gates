@@ -1,0 +1,679 @@
+/* The two source colors are also used by the graph and the apparatus. */
+:root {
+  --qe-a: #176b64;
+  --qe-b: #7752a1;
+  --qe-a-paper: #e8f3ec;
+  --qe-b-paper: #f2ebf7;
+  --qe-border: #d8d2c8;
+  --qe-surface: #fffdf8;
+  --qe-small: .85rem;
+}
+
+main {
+  max-width: 74rem;
+  padding-top: clamp(.7rem, 2vw, 1.45rem);
+}
+
+main > nav {
+  margin-bottom: .45rem;
+}
+
+main > header {
+  margin-bottom: clamp(1rem, 2.2vw, 1.6rem);
+}
+
+main > header h1 {
+  margin: .2rem 0 .35rem;
+  font-size: clamp(2.1rem, 6vw, 4.15rem);
+  font-weight: 700;
+}
+
+main > header > p:last-child {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.qe-app {
+  display: grid;
+  gap: .8rem;
+}
+
+.qe-app :where(h2, h3, p, figure) {
+  margin: 0;
+}
+
+.qe-app h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.62rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+.qe-app h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+
+.qe-app :where(label, summary) {
+  line-height: 1.35;
+}
+
+.qe-a {
+  --qe-series: var(--qe-a);
+  --qe-tint: var(--qe-a-paper);
+}
+
+.qe-b {
+  --qe-series: var(--qe-b);
+  --qe-tint: var(--qe-b-paper);
+}
+
+.qe-sources,
+.qe-readouts,
+.qe-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.3vw, .95rem);
+}
+
+.qe-source {
+  display: flex;
+  min-width: 0;
+  min-height: 5.25rem;
+  align-items: center;
+  gap: clamp(.6rem, 1.3vw, 1rem);
+  padding: .7rem clamp(.75rem, 1.6vw, 1.1rem);
+  background: var(--qe-tint);
+  border: 1px solid color-mix(in srgb, var(--qe-series) 28%, var(--qe-tint));
+  border-radius: .8rem;
+}
+
+.qe-source-mark {
+  display: inline-grid;
+  flex: none;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--qe-tint);
+  color: var(--qe-series);
+  font-weight: 800;
+  font-size: var(--qe-small);
+  line-height: 1;
+}
+
+.qe-b .qe-source-mark {
+  border-radius: .25rem;
+  border-style: dashed;
+}
+
+.qe-source-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.qe-source-copy p {
+  margin-top: .18rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.qe-source-glyph {
+  display: block;
+  width: clamp(2.8rem, 5vw, 4rem);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  color: var(--qe-series);
+}
+
+.qe-workbench {
+  display: grid;
+  grid-template-columns: minmax(15.75rem, .67fr) minmax(0, 1.65fr);
+  gap: clamp(.65rem, 1.6vw, 1rem);
+}
+
+.qe-controls,
+.qe-plot,
+.qe-section {
+  min-width: 0;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  border: 1px solid var(--qe-border);
+  border-radius: .85rem;
+  background: var(--qe-surface);
+}
+
+.qe-controls,
+.qe-plot {
+  display: flex;
+  flex-direction: column;
+  gap: .72rem;
+}
+
+.qe-panel-head,
+.qe-actions,
+.qe-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .65rem;
+}
+
+.qe-panel-head {
+  justify-content: space-between;
+}
+
+.qe-panel-head h2 {
+  margin: 0;
+}
+
+.qe-angle {
+  color: var(--ink);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 780;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-dial {
+  display: block;
+  width: min(100%, 10rem);
+  height: auto;
+  margin-inline: auto;
+  touch-action: none;
+}
+
+.qe-app :where(input[type=range]) {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.qe-actions {
+  gap: .45rem;
+}
+
+.qe-actions > button {
+  flex: 0 1 auto;
+}
+
+.qe-app button {
+  border-radius: .45rem;
+  padding-inline: .85rem;
+  line-height: 1.25;
+}
+
+.qe-app button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.qe-app button.secondary {
+  background: var(--qe-surface);
+}
+
+.qe-app button.secondary[aria-pressed=true] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.qe-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .12rem;
+  padding: .15rem;
+  border-radius: .55rem;
+  background: #efede5;
+}
+
+.qe-presets button.secondary {
+  min-width: 0;
+  padding-inline: .18rem;
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-send > button {
+  flex: 1;
+  padding-inline: .45rem;
+}
+
+.qe-toggle {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .45rem;
+  padding-inline: .16rem;
+  font-size: var(--qe-small);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.qe-toggle input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--red);
+}
+
+.qe-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  overflow: visible;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-legend {
+  gap: .35rem 1rem;
+  font-size: var(--qe-small);
+  color: var(--muted);
+}
+
+.qe-legend-item {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  font-weight: 680;
+}
+
+.qe-legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 1.3rem;
+  border-top: 3px solid var(--qe-series, currentColor);
+}
+
+.qe-legend-item.qe-b::before {
+  border-top-style: dashed;
+}
+
+.qe-readout {
+  min-width: 0;
+  padding: .65rem .7rem;
+  border-radius: .5rem;
+  background: var(--qe-tint, var(--paper));
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-readout h3,
+.qe-readout strong {
+  color: var(--qe-series);
+}
+
+.qe-readout h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .5rem;
+  margin-bottom: .28rem;
+}
+
+.qe-readout strong {
+  font-size: .92em;
+}
+
+.qe-readout p + p {
+  margin-top: .15rem;
+}
+
+.qe-readout .qe-hit {
+  border-radius: .2rem;
+  background: var(--qe-series);
+  color: white;
+  padding: .02rem .22rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qe-readout .qe-hit {
+    animation: qe-detection .5s ease-out;
+  }
+
+  @keyframes qe-detection {
+    from { box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--qe-series) 35%, transparent); }
+    to { box-shadow: 0 0 0 0 transparent; }
+  }
+}
+
+.qe-plot > .hint:empty,
+.qe-section .hint:empty {
+  display: none;
+}
+
+.qe-section {
+  max-width: none;
+}
+
+details.qe-section {
+  padding-block: 0;
+}
+
+details.qe-section > summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.8rem;
+  padding: .72rem 0;
+  list-style: none;
+}
+
+details.qe-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.qe-section > summary::before {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  flex: none;
+  margin-left: .1rem;
+  margin-right: .1rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+details.qe-section[open] > summary::before {
+  transform: rotate(45deg) translateY(-.1rem);
+}
+
+details.qe-section[open] {
+  padding-bottom: 1rem;
+}
+
+.qe-section > :not(summary) + :not(summary) {
+  margin-top: .7rem;
+}
+
+.qe-section form,
+#qe-share-panel {
+  display: grid;
+  align-items: start;
+  justify-items: stretch;
+  gap: .65rem;
+}
+
+.qe-import form > button {
+  justify-self: start;
+}
+
+.qe-table-wrap caption {
+  padding-bottom: .35rem;
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+}
+
+#qe-batch-count {
+  flex: none;
+  color: var(--muted);
+  font-size: var(--qe-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.qe-section .hint,
+.qe-controls .hint,
+.qe-plot .hint {
+  color: var(--muted);
+  font-size: var(--qe-small);
+  line-height: 1.45;
+}
+
+.qe-field {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  min-width: 0;
+}
+
+.qe-fields :where(fieldset, .qe-field) {
+  min-width: 0;
+}
+
+.qe-app fieldset {
+  margin: 0;
+  padding: .65rem .8rem .8rem;
+  border: 1px solid var(--qe-border);
+  border-radius: .5rem;
+}
+
+.qe-app fieldset > .qe-field {
+  margin-top: .65rem;
+}
+
+.qe-app legend {
+  padding-inline: .3rem;
+  font-weight: 750;
+}
+
+.qe-app textarea {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  padding: .55rem .65rem;
+  border: 1px solid #776f82;
+  border-radius: .4rem;
+  background: var(--qe-surface);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.qe-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.qe-table-wrap :where(td, th) {
+  padding: .45rem .35rem;
+  vertical-align: top;
+}
+
+.qe-table-wrap tbody th small {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .qe-app button:not(.secondary):not(:disabled):hover {
+    filter: brightness(.9);
+  }
+
+  .qe-app button.secondary:not(:disabled):hover {
+    background: #fbefed;
+  }
+
+  .qe-section summary:hover {
+    color: var(--red);
+  }
+}
+
+@media (max-width: 50rem) {
+  .qe-workbench {
+    grid-template-columns: minmax(13.35rem, .65fr) minmax(0, 1.35fr);
+  }
+
+  .qe-readout {
+    padding: .55rem;
+  }
+}
+
+@media (max-width: 42rem) {
+  .qe-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qe-dial {
+    grid-area: dial;
+    width: 100%;
+    max-width: 6.5rem;
+    align-self: center;
+  }
+
+  .qe-dial text {
+    display: none;
+  }
+
+  .qe-plot,
+  .qe-controls {
+    gap: .55rem;
+  }
+
+  .qe-controls {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, .45fr) minmax(0, 1.55fr);
+    grid-template-areas:
+      "dial heading"
+      "dial slider"
+      "presets presets"
+      "send send"
+      "hint hint";
+    align-items: start;
+    column-gap: .85rem;
+    row-gap: .4rem;
+  }
+
+  .qe-controls:has(#qe-prediction-panel:not([hidden])) {
+    grid-template-areas:
+      "dial heading"
+      "dial slider"
+      "presets presets"
+      "prediction prediction"
+      "send send"
+      "hint hint";
+  }
+
+  .qe-controls > .qe-panel-head { grid-area: heading; }
+  .qe-controls > input[type=range] { grid-area: slider; }
+  .qe-controls > .qe-presets { grid-area: presets; }
+  .qe-controls > #qe-prediction-panel { grid-area: prediction; }
+  .qe-controls > .qe-send { grid-area: send; }
+  .qe-controls > .hint { grid-area: hint; }
+
+  /* The nearby heading labels the dial visually. Keep the range label
+     available to assistive technology in this compact layout. */
+  .qe-controls > label[for=qe-slider] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 32rem) {
+  main {
+    padding-inline: .8rem;
+  }
+
+  main > nav {
+    margin-bottom: .15rem;
+  }
+
+  main > header .brand {
+    font-size: .68rem;
+    letter-spacing: .055em;
+  }
+
+  .qe-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qe-source {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.3rem;
+    align-content: start;
+    min-height: 0;
+    gap: .05rem .2rem;
+    padding: .5rem .65rem .55rem;
+  }
+
+  .qe-source-mark {
+    display: none;
+  }
+
+  .qe-source-copy {
+    display: contents;
+  }
+
+  .qe-source-copy h2 {
+    grid-area: 1 / 1;
+    font-size: 1.13rem;
+  }
+
+  .qe-source-glyph {
+    grid-area: 1 / 2;
+    width: 2.3rem;
+  }
+
+  .qe-source-copy p {
+    grid-area: 2 / 1 / 3 / -1;
+    font-size: var(--qe-small);
+    line-height: 1.35;
+  }
+
+  .qe-table-wrap table,
+  .qe-table-wrap tbody,
+  .qe-table-wrap caption {
+    display: block;
+  }
+
+  .qe-table-wrap thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .qe-table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem;
+    padding: .5rem 0;
+    border-top: 1px solid var(--qe-border);
+  }
+
+  .qe-table-wrap tbody :where(th, td) {
+    min-width: 0;
+    padding: .1rem 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .qe-table-wrap tbody th {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: .55rem;
+  }
+
+  .qe-table-wrap tbody th small {
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .qe-table-wrap tbody td::before {
+    display: block;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 680;
+  }
+
+  .qe-table-wrap tbody td:nth-of-type(1)::before { content: "A · detector 1" / ""; }
+  .qe-table-wrap tbody td:nth-of-type(2)::before { content: "B · detector 1" / ""; }
+  .qe-table-wrap tbody td:nth-of-type(3)::before { content: "Prediction" / ""; }
+  .qe-table-wrap tbody td:nth-of-type(3) { grid-column: 1 / -1; }
+}
