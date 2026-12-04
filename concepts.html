@@ -108,11 +108,11 @@
         <header class="concept-intro">
           <div><h1 id="concepts-title">Quantum Concept Map<span class="red-period">.</span></h1>
             <p>Find a concept, then pick a game that puts it to work.</p></div>
-          <p class="concept-total">30 concepts <span aria-hidden="true">·</span> 25 games and activities</p>
+          <p class="concept-total">32 concepts <span aria-hidden="true">·</span> 27 games and activities</p>
         </header>
         <div id="concept-map-controls" hidden>
           <div class="concept-toolbar">
-            <div class="concept-filters" role="group" aria-label="Filter by topic"><button type="button" data-concept-filter="all" aria-pressed="false">All topics</button><button type="button" data-concept-filter="foundations" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">ψ</span>States &amp; measurement</button><button type="button" data-concept-filter="computing" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">H</span>Gates &amp; algorithms</button><button type="button" data-concept-filter="entanglement" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">⟷</span>Entanglement &amp; Bell tests</button><button type="button" data-concept-filter="communication" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">⇄</span>Quantum communication</button><button type="button" data-concept-filter="noise" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">±</span>Noise &amp; error control</button><button type="button" data-concept-filter="nuclear" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">λ</span>Nuclear physics</button><button type="button" data-concept-filter="materials" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">◇</span>Quantum materials</button></div>
+            <div class="concept-filters" role="group" aria-label="Filter by topic"><button type="button" data-concept-filter="all" aria-pressed="false">All topics</button><button type="button" data-concept-filter="foundations" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">ψ</span>States &amp; measurement</button><button type="button" data-concept-filter="computing" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">H</span>Gates &amp; algorithms</button><button type="button" data-concept-filter="entanglement" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">⟷</span>Entanglement &amp; Bell tests</button><button type="button" data-concept-filter="communication" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">⇄</span>Quantum communication</button><button type="button" data-concept-filter="noise" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">±</span>Noise &amp; error control</button><button type="button" data-concept-filter="post-quantum-cryptography" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">⌑</span>Post-quantum cryptography</button><button type="button" data-concept-filter="quantum-machine-learning" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">∿</span>Quantum machine learning</button><button type="button" data-concept-filter="nuclear" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">λ</span>Nuclear physics</button><button type="button" data-concept-filter="materials" aria-pressed="false"><span class="concept-symbol" aria-hidden="true">◇</span>Quantum materials</button></div>
             <label class="concept-search">Find a concept or game <input id="concept-search" type="search" placeholder="e.g. Born rule"></label>
           </div>
           <p id="concept-status" class="concept-status" role="status"></p>
@@ -585,6 +585,11 @@
                     <img src="labs/assets/energy-valley.svg" width="48" height="38" alt="" loading="lazy">
                     <strong>Energy Valley</strong><span>Compare estimated energy with the exact value at three shot counts.</span>
                   </a>
+                </li><li class="concept-game-item" data-concept-game="ghost-trainer">
+                  <a class="concept-game" href="labs/ghost-trainer/">
+                    <img src="labs/assets/ghost-trainer.svg" width="48" height="38" alt="" loading="lazy">
+                    <strong>Ghost Trainer</strong><span>Spend extra shots on an unseen card whose vote is close.</span>
+                  </a>
                 </li><li class="concept-game-item" data-concept-game="ghost-copy-shop">
                   <a class="concept-game" href="labs/ghost-copy-shop/">
                     <img src="labs/assets/ghost-copy-shop.svg" width="48" height="38" alt="" loading="lazy">
@@ -612,6 +617,28 @@
                   <a class="concept-game" href="labs/quantum-drift/">
                     <img src="labs/assets/quantum-drift.svg" width="48" height="38" alt="" loading="lazy">
                     <strong>Quantum Drift</strong><span>Record directions in the Observer lab and compare the resulting spread.</span>
+                  </a>
+                </li></ul>
+            </article>
+        </section><section class="concept-group" data-concept-group="post-quantum-cryptography" aria-labelledby="concept-group-post-quantum-cryptography">
+          <h2 id="concept-group-post-quantum-cryptography"><span class="concept-symbol" aria-hidden="true">⌑</span>Post-quantum cryptography</h2>
+          <article class="concept-row" id="concept-secure-key-establishment" aria-labelledby="concept-secure-key-establishment-title">
+              <div class="concept-node"><h3 id="concept-secure-key-establishment-title">Key establishment &amp; authentication</h3><p>A secure delivery depends on compatible key exchange, verified identity, and a link that can carry the handshake.</p></div>
+              <ul class="concept-games"><li class="concept-game-item" data-concept-game="ghost-lock">
+                  <a class="concept-game" href="labs/ghost-lock/">
+                    <img src="labs/assets/ghost-lock.svg" width="48" height="38" alt="" loading="lazy">
+                    <strong>Ghost Lock</strong><span>Diagnose what stopped a post-quantum-protected delivery and choose a repair before time runs out.</span>
+                  </a>
+                </li></ul>
+            </article>
+        </section><section class="concept-group" data-concept-group="quantum-machine-learning" aria-labelledby="concept-group-quantum-machine-learning">
+          <h2 id="concept-group-quantum-machine-learning"><span class="concept-symbol" aria-hidden="true">∿</span>Quantum machine learning</h2>
+          <article class="concept-row" id="concept-held-out-classification" aria-labelledby="concept-held-out-classification-title">
+              <div class="concept-node"><h3 id="concept-held-out-classification-title">Held-out classification</h3><p>Use labeled training examples to choose a model, then evaluate it on new examples whose labels were withheld.</p></div>
+              <ul class="concept-games"><li class="concept-game-item" data-concept-game="ghost-trainer">
+                  <a class="concept-game" href="labs/ghost-trainer/">
+                    <img src="labs/assets/ghost-trainer.svg" width="48" height="38" alt="" loading="lazy">
+                    <strong>Ghost Trainer</strong><span>Share a finite measurement budget between choosing a circuit and evaluating unseen cards.</span>
                   </a>
                 </li></ul>
             </article>
