@@ -1,0 +1,90 @@
+<div class="bg-app">
+  <div class="bg-workspace">
+    <section class="bg-stage" aria-labelledby="bg-arena-title">
+      <div class="bg-heading"><h2 id="bg-arena-title">The Bell game</h2><span class="bg-round-label" id="bg-round-label">Strategy preview</span></div>
+      <p class="bg-rule">Two rooms. Each ghost sees only its own switch. Give matching answers unless <strong>both switches are 1</strong>. Then give opposite answers.</p>
+      <div class="bg-arena">
+        <article class="bg-player bg-alice">
+          <h3>Alice</h3>
+          <svg class="bg-ghost" viewBox="0 0 166 114" aria-hidden="true">
+            <ellipse cx="80" cy="103" rx="40" ry="5" fill="#af9ab9" opacity=".35"/>
+            <g stroke="#594b68" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M34 87q9-15 9-31V47a35 35 0 0 1 70 0q0 23 12 37-9 7-21-2-9 15-21 2-9 15-20 1-11 11-18 1-6 5-11 1Z" fill="#fff9ff"/>
+              <path d="M48 46C45 15 81-1 103 19" fill="none" stroke="#73578d" stroke-width="5"/>
+              <path d="M46 35q-7 0-7 9v8q1 7 9 6l3-1-1-21Z" fill="#c49bd9"/>
+              <path d="M98 48q5 5 9 2" fill="none"/><ellipse cx="78" cy="39" rx="2" ry="3.2" fill="#594b68"/><ellipse cx="98" cy="38" rx="2" ry="3.2" fill="#594b68"/>
+              <path d="M55 61q-8-1-12-7m54 12q10-1 15-8" fill="none"/>
+            </g>
+            <ellipse cx="72" cy="47" rx="5" ry="2.5" fill="#ecb4c4"/>
+            <path d="M22 47v10m-5-5h10m103-27v8m-4-4h8" stroke="#a78bae" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="bg-signals"><div class="bg-signal"><span>Switch</span><strong id="bg-x">1</strong></div><button type="button" class="bg-signal bg-flip"><span>Flip answer ↻</span><strong id="bg-a">0</strong></button></div>
+        </article>
+        <article class="bg-player bg-bob">
+          <h3>Bob</h3>
+          <svg class="bg-ghost" viewBox="0 0 166 114" aria-hidden="true">
+            <ellipse cx="86" cy="103" rx="40" ry="5" fill="#83a599" opacity=".36"/>
+            <g stroke="#435952" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M40 83q9-12 10-32 0-36 35-37 33-1 36 36 1 21 11 35-13 3-21-3-7 14-19 2-9 15-20 1-8 11-17-1-6 7-15-1Z" fill="#f4fff6"/>
+              <path d="M71 18q33-19 47 16l2 14" fill="none" stroke="#51917f" stroke-width="5"/>
+              <path d="M118 34q8-1 9 7l1 9q0 7-8 8l-4-1-1-22Z" fill="#97cbb8"/>
+              <ellipse cx="66" cy="39" rx="2" ry="3.2" fill="#435952"/><ellipse cx="85" cy="40" rx="2" ry="3.2" fill="#435952"/>
+              <path d="M69 49q5 6 10 0m-23 13q-9-6-14-2m64 5q7-3 9-7" fill="none"/>
+              <path d="m78 65 7 5-7 5Zm14 0-7 5 7 5Z" fill="#73a995" stroke-width="1.8"/>
+            </g>
+            <ellipse cx="91" cy="48" rx="5" ry="2.5" fill="#edb7b7"/>
+            <path d="M24 33v9m-4-5h8m108 16v10m-5-5h10" stroke="#82aa96" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="bg-signals"><div class="bg-signal"><span>Switch</span><strong id="bg-y">1</strong></div><button type="button" class="bg-signal bg-flip"><span>Flip answer ↻</span><strong id="bg-b">0</strong></button></div>
+        </article>
+      </div>
+      <p class="bg-verdict" id="bg-verdict" data-outcome="loss"></p>
+      <p class="bg-cases-label">Inspect a switch pair</p>
+      <div class="bg-cases" id="bg-cases" role="group" aria-label="Inspect a switch pair"></div>
+      <div class="bg-actions"><button class="bg-primary" id="bg-one" type="button">Play one round</button><button class="bg-secondary" id="bg-batch" type="button">Play 100 rounds</button></div>
+    </section>
+    <section class="bg-controls" aria-labelledby="bg-strategy-title">
+      <div class="bg-heading"><h2 id="bg-strategy-title">Your strategy</h2></div>
+      <div class="bg-modes" role="group" aria-label="Choose a strategy">
+        <button class="bg-mode" data-bg-mode="classical" type="button" aria-pressed="true">Answer cards</button>
+        <button class="bg-mode" data-bg-mode="entangled" type="button" aria-pressed="false">Entangled pair</button>
+      </div>
+      <p class="bg-instruction" id="bg-instruction"></p>
+      <div class="bg-strategy" id="bg-strategy"></div>
+      <div class="bg-setting bg-visibility" id="bg-visibility-setting" hidden>
+        <label for="bg-visibility">Pair visibility <output id="bg-visibility-value" for="bg-visibility">100%</output></label>
+        <input type="range" min="0" max="100" step="1" value="100" id="bg-visibility">
+        <p>At 100%, every round uses an ideal entangled pair. The remaining fraction gives independent, random answers. How much noise can you add and still beat 75%?</p>
+      </div>
+      <details class="bg-example" id="bg-example" hidden><summary>Get a hint</summary>
+        <p>Keep Alice at 0° and 45°. Try Bob’s first angle halfway between Alice’s two angles, then turn his second angle the same distance below zero.</p>
+        <button class="bg-secondary" id="bg-preset" type="button">Try those angles</button>
+      </details>
+    </section>
+  </div>
+  <section class="bg-landscape" id="bg-landscape" aria-labelledby="bg-map-title" hidden>
+    <div class="bg-heading"><h2 id="bg-map-title">Strategy map</h2></div>
+    <p>Drag the dot to turn both ghosts’ switch 1 analyzers. Can you find a spot above 75%?</p>
+    <div class="bg-map-layout"><div id="bg-map"></div></div>
+  </section>
+  <section class="bg-evidence" aria-labelledby="bg-score-title">
+    <div class="bg-heading"><h2 id="bg-score-title">Scoreboard</h2></div>
+    <div class="bg-scores">
+      <div class="bg-score"><span>Expected wins</span><strong id="bg-expected">75%</strong><div class="bg-meter" aria-hidden="true"><i id="bg-meter-fill"></i></div></div>
+      <div class="bg-score"><span>Observed wins</span><strong id="bg-observed">—</strong><small id="bg-count">0 rounds played</small></div>
+      <div class="bg-score"><span id="bg-other-label">Other strategy</span><strong id="bg-other">75%</strong><small>Expected wins</small></div>
+    </div>
+    <p class="bg-note">Each switch pair is equally likely. Expected wins average all four cases. Scores from random rounds can land above or below that rate.</p>
+  </section>
+  <div class="bg-footnotes">
+    <details><summary>Why is 75% the classical limit?</summary>
+      <p>To win when the switches are 00, 01 and 10, Alice’s first answer must equal both of Bob’s answers, and Alice’s second answer must equal Bob’s first. That makes all four answers equal. But switches 11 need opposite answers. Every set of answer cards loses at least one case. Randomly choosing cards before a round only mixes those strategies.</p>
+    </details>
+    <details><summary>What is being simulated?</summary>
+      <p>This is the CHSH game, named after Clauser, Horne, Shimony and Holt. Each ghost measures one photon from the same polarization-entangled pair, in the state |Φ+⟩ = (|HH⟩ + |VV⟩)/√2. Each local detector gives 0 or 1 with equal probability. When the analyzers are at angles <em>a</em> and <em>b</em>, an ideal pair gives matching answers with probability cos²(<em>a</em> − <em>b</em>). The switches are chosen independently for every round.</p>
+      <p><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game">Read IBM Quantum’s derivation of the CHSH game</a></p>
+    </details>
+    <div class="bg-share"><button type="button" class="bg-secondary" id="bg-share">Share this setup</button><label id="bg-link-label" hidden>Setup link <input id="bg-link" type="text" readonly></label></div>
+  </div>
+  <p id="bg-status" class="bg-status" role="status" aria-live="polite"></p>
+</div>

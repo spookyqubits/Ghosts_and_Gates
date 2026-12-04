@@ -1,0 +1,41 @@
+<div class="fb-app">
+  <div class="fb-workspace">
+    <section class="fb-stage" aria-labelledby="fb-title">
+      <div class="fb-heading"><h2 id="fb-title">Light the ghost</h2><span class="fb-readout" id="fb-lamp">Screen dark</span></div>
+      <svg id="fb-scene" class="fb-scene" aria-label="Photon path through the filters to the ghost screen"></svg>
+      <p id="fb-prompt">Two crossed filters block the light. Can you light the ghost while both end filters stay put?</p>
+      <div class="fb-actions">
+        <button class="fb-secondary" id="fb-one" type="button">Send one photon</button>
+        <button class="fb-secondary" id="fb-batch" type="button">Send 100</button>
+      </div>
+      <p class="fb-readout" id="fb-count" role="status">No photons sent.</p>
+    </section>
+    <section class="fb-controls" aria-labelledby="fb-build">
+      <div class="fb-control-group">
+        <div class="fb-heading"><h2 id="fb-build">Build the path</h2></div>
+        <p>Insert up to three filters between the fixed ends.</p>
+        <button class="fb-primary" id="fb-add" type="button">+ Add a filter</button>
+      </div>
+      <div id="fb-editor" class="fb-control-group" hidden>
+        <div class="fb-parts" id="fb-parts" role="group" aria-label="Choose a middle filter"></div>
+        <div class="fb-heading"><label for="fb-rotation" id="fb-angle-label">Rotate filter</label><output class="fb-angle" id="fb-angle" for="fb-rotation"></output></div>
+        <input type="range" id="fb-rotation" min="0" max="180" step="0.5" value="0">
+        <div class="fb-actions">
+          <button class="fb-secondary" id="fb-left" type="button">Move left</button>
+          <button class="fb-secondary" id="fb-right" type="button">Move right</button>
+          <button class="fb-secondary" id="fb-remove" type="button">Remove</button>
+        </div>
+      </div>
+      <div class="fb-control-group">
+        <div class="fb-actions"><button class="fb-secondary" id="fb-pin" type="button">Pin this setup</button><button class="fb-secondary" id="fb-share" type="button">Share setup</button></div>
+        <p class="fb-readout" id="fb-pinned" role="status" hidden></p>
+        <label id="fb-share-box" hidden>Link to these filters <input id="fb-url" type="text" readonly></label>
+      </div>
+    </section>
+  </div>
+  <details class="fb-guidance"><summary>What sets the screen brightness?</summary>
+    <p id="fb-model"></p>
+    <p>The lamp emits horizontally polarized photons. A photon that passes a filter takes on that filter’s polarization. If the next filter is turned by Δ relative to that direction, its chance of passing is cos²(Δ). Multiply the chances along the path to predict the fraction reaching the screen.</p>
+    <p>The beam shows this average. The buttons send simulated individual photons. A tabletop experiment with polarized light shows the same change in brightness. <a href="https://sciencedemonstrations.fas.harvard.edu/presentations/malus-law">See Harvard’s three-filter demonstration.</a></p>
+  </details>
+</div>
