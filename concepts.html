@@ -108,7 +108,7 @@
         <header class="concept-intro">
           <div><h1 id="concepts-title">Quantum Concept Map<span class="red-period">.</span></h1>
             <p>Find a concept, then pick a game that puts it to work.</p></div>
-          <p class="concept-total">33 concepts <span aria-hidden="true">·</span> 29 games and activities</p>
+          <p class="concept-total">34 concepts <span aria-hidden="true">·</span> 29 games and activities</p>
         </header>
         <div id="concept-map-controls" hidden>
           <div class="concept-toolbar">
@@ -122,7 +122,7 @@
           <article class="concept-row" id="concept-born-rule" aria-labelledby="concept-born-rule-title">
               <div class="concept-node"><h3 id="concept-born-rule-title">Born rule</h3><p>With a normalized state, square the magnitude of a basis outcome’s amplitude to find its probability.</p></div>
               <ul class="concept-games"><li class="concept-game-item" data-concept-game="quantum-explorer">
-                  <a class="concept-game" href="quantum-explorer/">
+                  <a class="concept-game" href="quantum-explorer/#sources">
                     <img src="assets/quantum-explorer.svg" width="48" height="38" alt="" loading="lazy">
                     <strong>Quantum Explorer</strong><span>Rotate the analyzer and compare detector counts with the predicted probability for each photon source.</span>
                   </a>
@@ -188,7 +188,7 @@
             </article><article class="concept-row" id="concept-measurement-bases" aria-labelledby="concept-measurement-bases-title">
               <div class="concept-node"><h3 id="concept-measurement-bases-title">Measurement bases</h3><p>The basis specifies which set of outcomes a measurement can distinguish.</p></div>
               <ul class="concept-games"><li class="concept-game-item" data-concept-game="quantum-explorer">
-                  <a class="concept-game" href="quantum-explorer/">
+                  <a class="concept-game" href="quantum-explorer/#sources">
                     <img src="assets/quantum-explorer.svg" width="48" height="38" alt="" loading="lazy">
                     <strong>Quantum Explorer</strong><span>Find an analyzer angle where two polarization recipes give different detector probabilities.</span>
                   </a>
@@ -216,6 +216,14 @@
                   <a class="concept-game" href="https://spookyqubits.github.io/Spooky-Utilities/games/bloch-sphere/">
                     <img src="assets/map-bloch.svg" width="48" height="38" alt="" loading="lazy">
                     <strong>Bloch Sphere</strong><span>Relate the direction of a state to Z measurement odds.</span>
+                  </a>
+                </li></ul>
+            </article><article class="concept-row" id="concept-malus-law" aria-labelledby="concept-malus-law-title">
+              <div class="concept-node"><h3 id="concept-malus-law-title">Malus’s law</h3><p>For linearly polarized light, an ideal polarizer transmits a fraction equal to the cosine squared of the angle between the light’s polarization and the filter’s axis.</p></div>
+              <ul class="concept-games"><li class="concept-game-item" data-concept-game="quantum-explorer">
+                  <a class="concept-game" href="quantum-explorer/#filters">
+                    <img src="assets/quantum-explorer.svg" width="48" height="38" alt="" loading="lazy">
+                    <strong>Quantum Explorer</strong><span>Put a third filter between two crossed filters. See if you can turn the light back on.</span>
                   </a>
                 </li></ul>
             </article><article class="concept-row" id="concept-measurement-update" aria-labelledby="concept-measurement-update-title">
@@ -451,7 +459,12 @@
                 </li></ul>
             </article><article class="concept-row" id="concept-chsh" aria-labelledby="concept-chsh-title">
               <div class="concept-node"><h3 id="concept-chsh-title">CHSH game</h3><p>With equally likely questions, shared entanglement can raise the win rate above the classical 3-in-4 bound.</p></div>
-              <ul class="concept-games"><li class="concept-game-item" data-concept-game="ghost-twins">
+              <ul class="concept-games"><li class="concept-game-item" data-concept-game="quantum-explorer">
+                  <a class="concept-game" href="quantum-explorer/#map">
+                    <img src="assets/quantum-explorer.svg" width="48" height="38" alt="" loading="lazy">
+                    <strong>Quantum Explorer</strong><span>Use the strategy map to find detector angles that beat the 75% classical limit.</span>
+                  </a>
+                </li><li class="concept-game-item" data-concept-game="ghost-twins">
                   <a class="concept-game" href="https://spookyqubits.github.io/SpookyAction/games/ghost-twins/">
                     <img src="assets/map-twins.svg" width="48" height="38" alt="" loading="lazy">
                     <strong>Ghost Twins</strong><span>Compare a fixed plan with the ideal entangled strategy over many rounds.</span>
@@ -581,7 +594,7 @@
             </article><article class="concept-row" id="concept-shot-noise" aria-labelledby="concept-shot-noise-title">
               <div class="concept-node"><h3 id="concept-shot-noise-title">Shot noise</h3><p>An estimate from finitely many measurements varies from batch to batch.</p></div>
               <ul class="concept-games"><li class="concept-game-item" data-concept-game="quantum-explorer">
-                  <a class="concept-game" href="quantum-explorer/">
+                  <a class="concept-game" href="quantum-explorer/#sources">
                     <img src="assets/quantum-explorer.svg" width="48" height="38" alt="" loading="lazy">
                     <strong>Quantum Explorer</strong><span>Send fresh photons at the same angle and compare the observed fractions with the two source predictions.</span>
                   </a>
@@ -635,18 +648,17 @@
                   </a>
                 </li></ul>
             </article>
-        </section><section class="concept-group" data-concept-group="post-quantum-cryptography" aria-labelledby="concept-group-post-quantum-cryptography">
+        </section><section class="concept-group" data-concept-group="post-quantum-cryptography" data-search-terms="PQC" aria-labelledby="concept-group-post-quantum-cryptography">
           <h2 id="concept-group-post-quantum-cryptography"><span class="concept-symbol" aria-hidden="true">⌑</span>Post-quantum cryptography</h2>
           <article class="concept-row" id="concept-ciphertext-compression" aria-labelledby="concept-ciphertext-compression-title">
               <div class="concept-node"><h3 id="concept-ciphertext-compression-title">Ciphertext compression</h3><p>Rounding a ciphertext saves bits. The receiver can still recover the message if the combined arithmetic and rounding error stays within its decoding region.</p></div>
               <ul class="concept-games"><li class="concept-game-item" data-concept-game="ghost-telegraph">
                   <a class="concept-game" href="post-quantum-cryptography/ghost-telegraph/">
                     <img src="assets/ghost-telegraph.svg" width="48" height="38" alt="" loading="lazy">
-                    <strong>Ghost Telegraph</strong><span>Repair a flipped bit, then test how much precision you can discard across a deck of 100 transmissions.</span>
+                    <strong>Ghost Telegraph</strong><span>Repair a flipped bit, test rounding across 100 transmissions, then calculate the size of a real ML-KEM ciphertext.</span>
                   </a>
                 </li></ul>
-            </article>
-          <article class="concept-row" id="concept-secure-key-establishment" aria-labelledby="concept-secure-key-establishment-title">
+            </article><article class="concept-row" id="concept-secure-key-establishment" aria-labelledby="concept-secure-key-establishment-title">
               <div class="concept-node"><h3 id="concept-secure-key-establishment-title">Key establishment &amp; authentication</h3><p>A secure delivery depends on compatible key exchange, verified identity, and a link that can carry the handshake.</p></div>
               <ul class="concept-games"><li class="concept-game-item" data-concept-game="ghost-lock">
                   <a class="concept-game" href="post-quantum-cryptography/ghost-lock/">
@@ -655,7 +667,7 @@
                   </a>
                 </li></ul>
             </article>
-        </section><section class="concept-group" data-concept-group="quantum-machine-learning" aria-labelledby="concept-group-quantum-machine-learning">
+        </section><section class="concept-group" data-concept-group="quantum-machine-learning" data-search-terms="QML quantum ML" aria-labelledby="concept-group-quantum-machine-learning">
           <h2 id="concept-group-quantum-machine-learning"><span class="concept-symbol" aria-hidden="true">∿</span>Quantum machine learning</h2>
           <article class="concept-row" id="concept-held-out-classification" aria-labelledby="concept-held-out-classification-title">
               <div class="concept-node"><h3 id="concept-held-out-classification-title">Held-out classification</h3><p>Use labeled training examples to choose a model, then evaluate it on new examples whose labels were withheld.</p></div>
@@ -708,6 +720,6 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><a href="index.html">SpookyQubits home</a><a href="#main">Back to top</a></footer>
+  <footer class="site-footer wrap"><a href="index.html">SpookyQubits home</a><a href="sitemap.html">Site Map</a><a href="#main">Back to top</a></footer>
 </body>
 </html>

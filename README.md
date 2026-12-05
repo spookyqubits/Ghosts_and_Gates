@@ -4,6 +4,8 @@ Play free quantum computing games in [Ghosts and Gates](https://spookyqubits.com
 
 The main site also hosts [Quantum Explorer](https://spookyqubits.com/quantum-explorer/), [Post-Quantum Cryptography](https://spookyqubits.com/post-quantum-cryptography/), and [Quantum Machine Learning](https://spookyqubits.com/quantum-machine-learning/) as separate playgrounds.
 
+The [Site Map](https://spookyqubits.com/sitemap.html) groups games by collection. The [Quantum Concept Map](https://spookyqubits.com/concepts.html) links to the game or experiment that demonstrates each topic.
+
 The Ghosts and Gates collection contains five game families, seven browser versions, five facilitator guides, and classroom printables. Its homepage links to three independent collections: Spooky Signals (`spooky-signals-playground`), Spooky Utilities (`spooky-utilities-playground`), and Spooky Action.
 
 Spooky Utilities groups Bloch Sphere and Ghost Numbers (complex-number arithmetic) in the separate `spookyqubits/Spooky-Utilities` repository, alongside `Ghosts_and_Gates` and `SpookySignals`.

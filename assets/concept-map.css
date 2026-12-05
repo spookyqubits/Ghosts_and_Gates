@@ -102,6 +102,8 @@
 :is([data-concept-group="entanglement"], [data-concept-filter="entanglement"]) { --map-tone: #f3e0e9; --route: #8a536b; }
 :is([data-concept-group="communication"], [data-concept-filter="communication"]) { --map-tone: #dcece6; --route: #4d745f; }
 :is([data-concept-group="noise"], [data-concept-filter="noise"]) { --map-tone: #f8e4d9; --route: #8b5b50; }
+:is([data-concept-group="post-quantum-cryptography"], [data-concept-filter="post-quantum-cryptography"]) { --map-tone: #dce8ed; --route: #4b6972; }
+:is([data-concept-group="quantum-machine-learning"], [data-concept-filter="quantum-machine-learning"]) { --map-tone: #e7eed6; --route: #566e39; }
 :is([data-concept-group="materials"], [data-concept-filter="materials"]) { --map-tone: #f6ebce; --route: #82643d; }
 
 .concept-search {
