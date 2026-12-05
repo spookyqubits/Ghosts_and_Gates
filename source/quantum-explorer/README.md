@@ -1,5 +1,5 @@
 # Quantum Explorer
-Run the [public playground](https://spookyqubits.com/labs/quantum-explorer/) or build your own offline copy. The optics and Bell games use local browser simulations. The Delft comparison uses a published experimental total.
+Run the [public playground](https://spookyqubits.com/quantum-explorer/) or build your own offline copy. The optics and Bell games use local browser simulations. The Delft comparison uses a published experimental total.
 
 From this directory, build and test with Python 3 and Node.js:
 

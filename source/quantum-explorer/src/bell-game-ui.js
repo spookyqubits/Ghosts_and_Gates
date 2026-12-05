@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
     text('status', 'Applied the suggested angles. Expected wins ' + get('expected').textContent + '.');
   });
   get('share').addEventListener('click', async () => {
-    const url = new URL(location.protocol === 'file:' ? 'https://spookyqubits.com/labs/quantum-explorer/' : location.href);
+    const url = new URL(location.protocol === 'file:' ? 'https://spookyqubits.com/quantum-explorer/' : location.href);
     url.hash = 'bell=' + BellGame.encode(setup);
     get('link').value = url.href;
     get('link-label').hidden = false;

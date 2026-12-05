@@ -42,6 +42,9 @@
 
 .collection-heading h3 { margin: 0; }
 .collection-heading img { width: clamp(3.5rem, 7vw, 5rem); height: auto; }
+.playground-heading { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.playground-heading > div { flex: 1 1 11rem; }
+.playground-heading img { width: clamp(7rem, 11vw, 9rem); border-radius: 8px; }
 .demo-card { display: block; }
 .demo-card h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
 .demo-card p:not(.eyebrow) { font-size: 1rem; }

@@ -1,0 +1,4145 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Explorer | Spooky Qubits</title><meta name="description" content="Can two ghosts in separate rooms beat the odds? Build their strategy and test it with entangled photons.">
+<style>:root{color-scheme:light;--paper:#faf7f1;--white:#fffdf7;--ink:#23263a;--muted:#51576a;--rule:#dcd2ca;--red:#cc0000;--navy:#232941;--light:#e7e7f5;--gold:#ffe5a1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif}main{max-width:74rem;margin:auto;padding:clamp(1rem,4vw,3rem);padding-bottom:max(2.5rem,env(safe-area-inset-bottom))}
+h1,h2,h3{font-family: inherit; font-weight: 800;line-height:1.08}h1{font-size:clamp(2.8rem,8vw,5.8rem);letter-spacing:-.052em;margin:.15rem 0 .65rem}h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 .65rem}h3{font-size:1.3rem;margin:.1rem 0 .5rem}p{margin:0 0 .7rem}header>p:last-child{max-width:61ch}nav{margin:0 0 1.2rem}nav a{display:inline-block;padding:.25rem 0}.brand{font-size:.8rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:start;margin:1.15rem 0}.panel,.board{min-width:0;padding:clamp(.85rem,2.4vw,1.3rem);border:1px solid var(--rule);border-radius:.8rem;background:var(--white)}.board{background:var(--navy);color:#fff8ed;border-color:var(--navy)}.board .hint{color:#deecf6}.stack>*+*{margin-top:.8rem}.hint{font-size:.9rem;color:var(--muted)}.value{font-variant-numeric:tabular-nums}.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.7rem 0}.row>*{min-width:0}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.split>label{min-width:0}
+input,select,button{font:inherit}input:not([type=range]):not([type=checkbox]),select{max-width:100%;width:100%;min-height:44px;padding:.38rem .55rem;background:var(--white);color:var(--ink);border:1px solid #776f82;border-radius:.32rem}input[type=range]{display:block;width:100%;accent-color:var(--red);margin:.6rem 0}label{font-weight:680}output{font-variant-numeric:tabular-nums;font-weight:680}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:1px solid var(--red);border-radius:.35rem;padding:.38rem .63rem;background:var(--red);color:white;font-weight:680;text-align:center;cursor:pointer;text-decoration:none}button.secondary,.button.secondary{color:var(--red);background:transparent}button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{background:#efe9e7;color:#5a5662;border-color:#d3c8c9;cursor:default}.board .secondary{color:#fff8ed;border-color:#d6c7dd}:focus-visible{outline:3px solid #95601b;outline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin:.65rem 0}.stats span{font-size:.9rem}.stats strong{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}.note{margin:.65rem 0;padding:.66rem .78rem;border-radius:.4rem;background:#efe7f3;color:#282539}.note:empty{display:none}.note > :last-child{margin-bottom:0}
+canvas{display:block;width:100%;height:190px;margin:.25rem 0}table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}th,td{padding:.32rem .2rem;border-bottom:1px solid var(--rule);text-align:left}th.num,td.num{text-align:right}details{padding:.65rem 0;border-top:1px solid var(--rule);max-width:77ch}details p{margin:.55rem 0}summary{cursor:pointer;font-weight:730}a{color:var(--red);text-underline-offset:.15em}.group{margin:1.75rem 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}.cards .panel{display:flex;flex-direction:column;align-items:start}.cards .button{margin-top:auto}.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:.32rem;list-style:none;padding:0;margin:.7rem 0}.chips li{border:1px solid #8389a1;border-radius:.35rem;text-align:center;padding:.35rem;color:#fff8ed;font-variant-numeric:tabular-nums}.chips strong{display:block}.chips .done{background:#405f57;border-color:#adcfac}.chips .current{background:var(--gold);color:var(--ink);border-color:var(--gold)}[hidden]{display:none!important}
+@media(max-width:720px){.layout{grid-template-columns:1fr;gap:.8rem}canvas{height:160px}}
+
+summary{min-height:44px;padding:.5rem 0}nav a{min-height:44px;padding:.55rem 0}
+[id$="-history"]{max-width:100%;overflow:auto}[id$="-history"] table{margin-bottom:.55rem}
+.experiment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: .6rem;
+  align-items: end;
+  margin-top: 1.15rem;
+}
+.experiment-form label { display: grid; gap: .2rem; }
+.experiment-form input, .experiment-form select { min-width: 0; }
+.experiment-form button { white-space: nowrap; }
+.experiment-meter {
+  display: block;
+  width: 100%;
+  height: .65rem;
+  margin: .35rem 0 1rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #3e4764;
+  accent-color: var(--gold);
+}
+.experiment-meter::-webkit-progress-bar { background: #3e4764; border-radius: 1rem; }
+.experiment-meter::-webkit-progress-value { background: var(--gold); border-radius: 1rem; }
+.experiment-meter::-moz-progress-bar { background: var(--gold); border-radius: 1rem; }
+.experiment-route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.experiment-route li { display: grid; place-content: center; min-height: 4.2rem; overflow-wrap: anywhere; }
+.experiment-route span { font-size: .78rem; }
+.experiment-choices { display: grid; gap: .5rem; margin: .55rem 0 1rem; }
+.experiment-choices button { justify-content: space-between; gap: .55rem; text-align: left; }
+.experiment-choices button span:last-child { white-space: nowrap; font-size: .82em; }
+.experiment-table { overflow-x: auto; margin: .75rem 0 1rem; }
+.experiment-table th, .experiment-table td { padding: .45rem .4rem; vertical-align: middle; }
+.board .experiment-table th, .board .experiment-table td { border-color: #59607b; }
+.experiment-table .short-cell { white-space: nowrap; }
+.experiment-vote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .18rem;
+  min-width: 3.7rem;
+  margin-right: .2rem;
+  font-variant-numeric: tabular-nums;
+}
+.experiment-vote span { padding: 0 .22rem; border-radius: .2rem; background: #f1e7f6; color: var(--ink); }
+.experiment-vote span + span { background: #dcece2; }
+.experiment-actions { margin-bottom: 0; }
+.experiment-review { margin: 1rem 0; }
+.experiment-review .note { background: #e5efe5; }
+.experiment-ledger { margin: .45rem 0 0; padding-left: 1.25rem; }
+.experiment-ledger li + li { margin-top: .35rem; }
+.experiment-card-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.experiment-card-header h3 { margin: 0; }
+.experiment-label { color: var(--muted); font-weight: 650; }
+.experiment-model { border-top: 1px solid var(--rule); padding: .7rem 0 .2rem; }
+.experiment-model .row { margin: .45rem 0; }
+.experiment-test th[scope=row] { white-space: nowrap; }
+.experiment-test button { padding-inline: .55rem; white-space: nowrap; }
+.board .experiment-test tr[data-outcome="correct"] th { color: #bde7c9; }
+.board .experiment-test tr[data-outcome="incorrect"] th { color: #ffd4dc; }
+.board .experiment-test button:disabled { color: #5a5662; border-color: #d3c8c9; }
+.experiment-status { min-height: 1.5em; }
+.experiment-control-row { justify-content: space-between; }
+@media (max-width: 36rem) {
+  .experiment-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .experiment-form label:first-child { grid-column: 1 / -1; }
+  .experiment-route li { padding: .3rem .12rem; font-size: .88rem; }
+  .experiment-route span { font-size: .72rem; }
+  .experiment-test th, .experiment-test td { padding-inline: .18rem; }
+}
+/* The two source colors are also used by the graph and the apparatus. */
+:root {
+  --qe-a: #176b64;
+  --qe-b: #7752a1;
+  --qe-a-paper: #e8f3ec;
+  --qe-b-paper: #f2ebf7;
+  --qe-border: #d8d2c8;
+  --qe-surface: #fffdf8;
+  --qe-small: .85rem;
+}
+
+main {
+  max-width: 74rem;
+  padding-top: clamp(.7rem, 2vw, 1.45rem);
+}
+
+main > nav {
+  margin-bottom: .45rem;
+}
+
+main > header {
+  margin-bottom: clamp(1rem, 2.2vw, 1.6rem);
+}
+
+main > header h1 {
+  margin: .2rem 0 .35rem;
+  font-size: clamp(2.1rem, 6vw, 4.15rem);
+  font-weight: 700;
+}
+
+main > header > p:last-child {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.qe-app {
+  display: grid;
+  gap: .8rem;
+}
+
+.qe-app :where(h2, h3, p, figure) {
+  margin: 0;
+}
+
+.qe-app h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.62rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+.qe-app h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+
+.qe-app :where(label, summary) {
+  line-height: 1.35;
+}
+
+.qe-a {
+  --qe-series: var(--qe-a);
+  --qe-tint: var(--qe-a-paper);
+}
+
+.qe-b {
+  --qe-series: var(--qe-b);
+  --qe-tint: var(--qe-b-paper);
+}
+
+.qe-sources,
+.qe-readouts,
+.qe-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.3vw, .95rem);
+}
+
+.qe-source {
+  display: flex;
+  min-width: 0;
+  min-height: 5.25rem;
+  align-items: center;
+  gap: clamp(.6rem, 1.3vw, 1rem);
+  padding: .7rem clamp(.75rem, 1.6vw, 1.1rem);
+  background: var(--qe-tint);
+  border: 1px solid color-mix(in srgb, var(--qe-series) 28%, var(--qe-tint));
+  border-radius: .8rem;
+}
+
+.qe-source-mark {
+  display: inline-grid;
+  flex: none;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--qe-tint);
+  color: var(--qe-series);
+  font-weight: 800;
+  font-size: var(--qe-small);
+  line-height: 1;
+}
+
+.qe-b .qe-source-mark {
+  border-radius: .25rem;
+  border-style: dashed;
+}
+
+.qe-source-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.qe-source-copy p {
+  margin-top: .18rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.qe-source-glyph {
+  display: block;
+  width: clamp(2.8rem, 5vw, 4rem);
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+  color: var(--qe-series);
+}
+
+.qe-workbench {
+  display: grid;
+  grid-template-columns: minmax(15.75rem, .67fr) minmax(0, 1.65fr);
+  gap: clamp(.65rem, 1.6vw, 1rem);
+}
+
+.qe-controls,
+.qe-plot,
+.qe-section {
+  min-width: 0;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  border: 1px solid var(--qe-border);
+  border-radius: .85rem;
+  background: var(--qe-surface);
+}
+
+.qe-controls,
+.qe-plot {
+  display: flex;
+  flex-direction: column;
+  gap: .72rem;
+}
+
+.qe-panel-head,
+.qe-actions,
+.qe-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .65rem;
+}
+
+.qe-panel-head {
+  justify-content: space-between;
+}
+
+.qe-panel-head h2 {
+  margin: 0;
+}
+
+.qe-angle {
+  color: var(--ink);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 780;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-dial {
+  display: block;
+  width: min(100%, 10rem);
+  height: auto;
+  margin-inline: auto;
+  touch-action: none;
+}
+
+.qe-app :where(input[type=range]) {
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.qe-actions {
+  gap: .45rem;
+}
+
+.qe-actions > button {
+  flex: 0 1 auto;
+}
+
+.qe-app button {
+  border-radius: .45rem;
+  padding-inline: .85rem;
+  line-height: 1.25;
+}
+
+.qe-app button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.qe-app button.secondary {
+  background: var(--qe-surface);
+}
+
+.qe-app button.secondary[aria-pressed=true] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.qe-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .12rem;
+  padding: .15rem;
+  border-radius: .55rem;
+  background: #efede5;
+}
+
+.qe-presets button.secondary {
+  min-width: 0;
+  padding-inline: .18rem;
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-send > button {
+  flex: 1;
+  padding-inline: .45rem;
+}
+
+.qe-toggle {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .45rem;
+  padding-inline: .16rem;
+  font-size: var(--qe-small);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.qe-toggle input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--red);
+}
+
+.qe-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  overflow: visible;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-legend {
+  gap: .35rem 1rem;
+  font-size: var(--qe-small);
+  color: var(--muted);
+}
+
+.qe-legend-item {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  font-weight: 680;
+}
+
+.qe-legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 1.3rem;
+  border-top: 3px solid var(--qe-series, currentColor);
+}
+
+.qe-legend-item.qe-b::before {
+  border-top-style: dashed;
+}
+
+.qe-readout {
+  min-width: 0;
+  padding: .65rem .7rem;
+  border-radius: .5rem;
+  background: var(--qe-tint, var(--paper));
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qe-readout h3,
+.qe-readout strong {
+  color: var(--qe-series);
+}
+
+.qe-readout h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .5rem;
+  margin-bottom: .28rem;
+}
+
+.qe-readout strong {
+  font-size: .92em;
+}
+
+.qe-readout p + p {
+  margin-top: .15rem;
+}
+
+.qe-readout .qe-hit {
+  border-radius: .2rem;
+  background: var(--qe-series);
+  color: white;
+  padding: .02rem .22rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qe-readout .qe-hit {
+    animation: qe-detection .5s ease-out;
+  }
+
+  @keyframes qe-detection {
+    from { box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--qe-series) 35%, transparent); }
+    to { box-shadow: 0 0 0 0 transparent; }
+  }
+}
+
+.qe-plot > .hint:empty,
+.qe-section .hint:empty {
+  display: none;
+}
+
+.qe-section {
+  max-width: none;
+}
+
+details.qe-section {
+  padding-block: 0;
+}
+
+details.qe-section > summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.8rem;
+  padding: .72rem 0;
+  list-style: none;
+}
+
+details.qe-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.qe-section > summary::before {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  flex: none;
+  margin-left: .1rem;
+  margin-right: .1rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+details.qe-section[open] > summary::before {
+  transform: rotate(45deg) translateY(-.1rem);
+}
+
+details.qe-section[open] {
+  padding-bottom: 1rem;
+}
+
+.qe-section > :not(summary) + :not(summary) {
+  margin-top: .7rem;
+}
+
+.qe-section form,
+#qe-share-panel {
+  display: grid;
+  align-items: start;
+  justify-items: stretch;
+  gap: .65rem;
+}
+
+.qe-import form > button {
+  justify-self: start;
+}
+
+.qe-table-wrap caption {
+  padding-bottom: .35rem;
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+}
+
+#qe-batch-count {
+  flex: none;
+  color: var(--muted);
+  font-size: var(--qe-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.qe-section .hint,
+.qe-controls .hint,
+.qe-plot .hint {
+  color: var(--muted);
+  font-size: var(--qe-small);
+  line-height: 1.45;
+}
+
+.qe-field {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  min-width: 0;
+}
+
+.qe-fields :where(fieldset, .qe-field) {
+  min-width: 0;
+}
+
+.qe-app fieldset {
+  margin: 0;
+  padding: .65rem .8rem .8rem;
+  border: 1px solid var(--qe-border);
+  border-radius: .5rem;
+}
+
+.qe-app fieldset > .qe-field {
+  margin-top: .65rem;
+}
+
+.qe-app legend {
+  padding-inline: .3rem;
+  font-weight: 750;
+}
+
+.qe-app textarea {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  padding: .55rem .65rem;
+  border: 1px solid #776f82;
+  border-radius: .4rem;
+  background: var(--qe-surface);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.qe-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.qe-table-wrap :where(td, th) {
+  padding: .45rem .35rem;
+  vertical-align: top;
+}
+
+.qe-table-wrap tbody th small {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .qe-app button:not(.secondary):not(:disabled):hover {
+    filter: brightness(.9);
+  }
+
+  .qe-app button.secondary:not(:disabled):hover {
+    background: #fbefed;
+  }
+
+  .qe-section summary:hover {
+    color: var(--red);
+  }
+}
+
+@media (max-width: 50rem) {
+  .qe-workbench {
+    grid-template-columns: minmax(13.35rem, .65fr) minmax(0, 1.35fr);
+  }
+
+  .qe-readout {
+    padding: .55rem;
+  }
+}
+
+@media (max-width: 42rem) {
+  .qe-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qe-dial {
+    grid-area: dial;
+    width: 100%;
+    max-width: 6.5rem;
+    align-self: center;
+  }
+
+  .qe-dial text {
+    display: none;
+  }
+
+  .qe-plot,
+  .qe-controls {
+    gap: .55rem;
+  }
+
+  .qe-controls {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, .45fr) minmax(0, 1.55fr);
+    grid-template-areas:
+      "dial heading"
+      "dial slider"
+      "presets presets"
+      "send send"
+      "hint hint";
+    align-items: start;
+    column-gap: .85rem;
+    row-gap: .4rem;
+  }
+
+  .qe-controls:has(#qe-prediction-panel:not([hidden])) {
+    grid-template-areas:
+      "dial heading"
+      "dial slider"
+      "presets presets"
+      "prediction prediction"
+      "send send"
+      "hint hint";
+  }
+
+  .qe-controls > .qe-panel-head { grid-area: heading; }
+  .qe-controls > input[type=range] { grid-area: slider; }
+  .qe-controls > .qe-presets { grid-area: presets; }
+  .qe-controls > #qe-prediction-panel { grid-area: prediction; }
+  .qe-controls > .qe-send { grid-area: send; }
+  .qe-controls > .hint { grid-area: hint; }
+
+  /* The nearby heading labels the dial visually. Keep the range label
+     available to assistive technology in this compact layout. */
+  .qe-controls > label[for=qe-slider] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 32rem) {
+  main {
+    padding-inline: .8rem;
+  }
+
+  main > nav {
+    margin-bottom: .15rem;
+  }
+
+  main > header .brand {
+    font-size: .68rem;
+    letter-spacing: .055em;
+  }
+
+  .qe-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qe-source {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.3rem;
+    align-content: start;
+    min-height: 0;
+    gap: .05rem .2rem;
+    padding: .5rem .65rem .55rem;
+  }
+
+  .qe-source-mark {
+    display: none;
+  }
+
+  .qe-source-copy {
+    display: contents;
+  }
+
+  .qe-source-copy h2 {
+    grid-area: 1 / 1;
+    font-size: 1.13rem;
+  }
+
+  .qe-source-glyph {
+    grid-area: 1 / 2;
+    width: 2.3rem;
+  }
+
+  .qe-source-copy p {
+    grid-area: 2 / 1 / 3 / -1;
+    font-size: var(--qe-small);
+    line-height: 1.35;
+  }
+
+  .qe-table-wrap table,
+  .qe-table-wrap tbody,
+  .qe-table-wrap caption {
+    display: block;
+  }
+
+  .qe-table-wrap thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .qe-table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem;
+    padding: .5rem 0;
+    border-top: 1px solid var(--qe-border);
+  }
+
+  .qe-table-wrap tbody :where(th, td) {
+    min-width: 0;
+    padding: .1rem 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .qe-table-wrap tbody th {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: .55rem;
+  }
+
+  .qe-table-wrap tbody th small {
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .qe-table-wrap tbody td::before {
+    display: block;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 680;
+  }
+
+  .qe-table-wrap tbody td:nth-of-type(1)::before { content: "A · detector 1" / ""; }
+  .qe-table-wrap tbody td:nth-of-type(2)::before { content: "B · detector 1" / ""; }
+  .qe-table-wrap tbody td:nth-of-type(3)::before { content: "Prediction" / ""; }
+  .qe-table-wrap tbody td:nth-of-type(3) { grid-column: 1 / -1; }
+}
+
+/* The workbench shares the collection's paper, type, and red action color. */
+main {
+  position: relative;
+}
+
+main > nav {
+  position: absolute;
+  inset-block-start: clamp(.55rem, 2vw, 1.2rem);
+  inset-inline-end: clamp(1rem, 4vw, 3rem);
+  margin: 0;
+  font-size: .88rem;
+}
+
+main > header {
+  margin-bottom: .8rem;
+}
+
+main > header h1 {
+  font-size: clamp(2.35rem, 4.8vw, 3.35rem);
+  line-height: 1;
+}
+
+main > header .brand {
+  max-width: calc(100% - 6rem);
+  margin: 0 0 .35rem;
+  padding-top: .5rem;
+}
+
+main > header > p:last-child {
+  max-width: 85ch;
+  margin: 0;
+  font-size: clamp(.98rem, 1.55vw, 1.08rem);
+}
+
+.fb-tabs {
+  display: flex;
+  gap: .2rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 .85rem;
+  padding: .21rem;
+  border: 1px solid #d5cec5;
+  border-radius: .72rem;
+  background: #ece8e1;
+}
+
+.fb-tabs .fb-tab {
+  min-height: 44px;
+  padding: .35rem .95rem;
+  border: 1px solid transparent;
+  border-radius: .52rem;
+  background: transparent;
+  color: #4b4850;
+  font-size: .93rem;
+  line-height: 1.18;
+}
+
+.fb-tabs .fb-tab[aria-selected="true"] {
+  border-color: #c9c1b8;
+  background: #fffdf9;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #34304112;
+}
+
+.fb-app {
+  --fb-line: #d5cfc5;
+  --fb-surface: #fffcf7;
+  --fb-muted: #565865;
+  --fb-teal: #226962;
+  color: var(--ink);
+}
+
+.fb-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16.5rem, .43fr);
+  gap: clamp(.7rem, 1.6vw, 1.1rem);
+  align-items: start;
+}
+
+.fb-stage,
+.fb-controls {
+  min-width: 0;
+  border: 1px solid var(--fb-line);
+  border-radius: 1rem;
+  background: var(--fb-surface);
+}
+
+.fb-stage {
+  padding: clamp(.75rem, 1.55vw, 1.15rem);
+}
+
+.fb-controls {
+  padding: clamp(.85rem, 1.55vw, 1.15rem);
+}
+
+.fb-heading,
+.fb-actions,
+.fb-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
+.fb-heading {
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin-bottom: .8rem;
+}
+
+.fb-app h2 {
+  letter-spacing: -.03em;
+  font-size: clamp(1.26rem, 2.4vw, 1.65rem);
+}
+
+.fb-heading h2 {
+  margin: 0;
+}
+
+.fb-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: .7rem;
+  background: #24243b;
+}
+
+.fb-readout {
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-angle {
+  color: var(--fb-teal);
+  font-variant-numeric: tabular-nums;
+  font-weight: 740;
+  font-size: 1.35rem;
+  letter-spacing: -.035em;
+}
+
+.fb-control-group + .fb-control-group {
+  margin-top: .95rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--fb-line);
+}
+
+.fb-app button {
+  min-height: 44px;
+  border-radius: .55rem;
+  font-size: .94rem;
+  line-height: 1.2;
+}
+
+.fb-app .fb-primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.fb-app .fb-secondary,
+.fb-app .fb-part {
+  background: #fffcf8;
+  border-color: #b9b3af;
+  color: var(--ink);
+}
+
+.fb-app .fb-part[aria-pressed="true"] {
+  background: #dceee9;
+  border-color: var(--fb-teal);
+  color: #194f4c;
+}
+
+.fb-app button:disabled {
+  background: #eeebe5;
+  border-color: #d7d2ca;
+  color: #625e60;
+  cursor: default;
+}
+
+.fb-app input[type="range"] {
+  min-height: 44px;
+  margin: .12rem 0;
+  accent-color: var(--fb-teal);
+  cursor: pointer;
+}
+
+.fb-app :focus-visible,
+.fb-tabs :focus-visible {
+  outline: 3px solid #386f9d;
+  outline-offset: 3px;
+}
+
+#fb-lamp {
+  padding: .2rem .6rem;
+  border: 1px solid #c5d5cf;
+  border-radius: .4rem;
+  background: #eaf3eb;
+  color: #265750;
+  font-size: .84rem;
+  font-weight: 720;
+}
+
+#fb-prompt {
+  margin: .8rem 0 .65rem;
+  max-width: 57ch;
+}
+
+#fb-count,
+#fb-pinned {
+  margin: .6rem 0 0;
+  font-size: .88rem;
+  color: var(--fb-muted);
+}
+
+.fb-control-group > p {
+  margin: .35rem 0 .65rem;
+  color: var(--fb-muted);
+  font-size: .92rem;
+}
+
+.fb-parts {
+  margin-bottom: .6rem;
+}
+
+#fb-editor > .fb-heading {
+  margin-bottom: 0;
+}
+
+#fb-share-box {
+  display: block;
+  margin-top: .65rem;
+  font-size: .9rem;
+}
+
+.fb-guidance {
+  margin-top: .9rem;
+  max-width: none;
+  padding: .25rem clamp(.4rem, 1.6vw, 1.15rem);
+  border-top: 1px solid var(--fb-line);
+  color: var(--fb-muted);
+}
+
+.fb-guidance summary {
+  color: var(--ink);
+}
+
+.fb-guidance p {
+  max-width: 74ch;
+}
+
+@media (hover: hover) {
+  .fb-tabs .fb-tab:hover,
+  .fb-app .fb-secondary:hover:enabled,
+  .fb-app .fb-part:hover:enabled {
+    border-color: #737681;
+  }
+
+  .fb-app .fb-primary:hover:enabled {
+    background: #ad0000;
+    border-color: #ad0000;
+  }
+}
+
+@media (max-width: 48rem) {
+  .fb-workspace {
+    grid-template-columns: 1fr;
+    gap: .7rem;
+  }
+
+  .fb-controls > .fb-control-group:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .25rem .5rem;
+    align-items: center;
+  }
+
+  .fb-controls > .fb-control-group:first-child > .fb-heading {
+    margin: 0;
+  }
+
+  #fb-add {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .fb-controls > .fb-control-group:first-child > p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  main > header h1 {
+    font-size: clamp(2.15rem, 9vw, 3.1rem);
+  }
+
+  .fb-tabs {
+    margin-bottom: .75rem;
+  }
+
+  .fb-stage,
+  .fb-controls {
+    border-radius: .82rem;
+  }
+
+  .fb-stage {
+    padding: .65rem;
+  }
+
+  .fb-scene {
+    border-radius: .5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .fb-tabs {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: .05rem;
+  }
+
+  .fb-tabs .fb-tab {
+    padding: .32rem .35rem;
+    font-size: .85rem;
+  }
+}
+
+/* Bell's two players each get their own signal room and instrument colors. */
+.bg-app,
+#bd-delft {
+  --bg-paper: #fffdf8;
+  --bg-rule: #d5cfc6;
+  --bg-ink: #292a40;
+  --bg-muted: #565766;
+  color: var(--bg-ink);
+}
+
+.bg-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(17rem, .85fr);
+  align-items: start;
+  gap: clamp(.7rem, 1.6vw, 1.1rem);
+}
+
+.bg-stage,
+.bg-controls,
+.bg-landscape,
+.bg-evidence {
+  min-width: 0;
+  padding: clamp(.82rem, 1.65vw, 1.25rem);
+  border: 1px solid var(--bg-rule);
+  border-radius: 1rem;
+  background: var(--bg-paper);
+}
+
+.bg-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 .8rem;
+}
+
+.bg-app h2,
+.bg-app h3,
+.bg-app h4 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -.032em;
+}
+
+.bg-app h2 {
+  font-size: clamp(1.32rem, 2.2vw, 1.7rem);
+}
+
+.bg-round-label,
+.bg-score strong,
+.bg-case strong,
+.bg-setting output,
+.bg-signal strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-round-label {
+  font-size: .91rem;
+  font-weight: 660;
+  color: var(--bg-muted);
+}
+
+.bg-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .6rem;
+}
+
+.bg-player {
+  --room: #dceee6;
+  --room-line: #a5c9bb;
+  --room-ink: #245750;
+  --room-light: #f5fcf6;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: clamp(.6rem, 1.4vw, 1rem);
+  border: 1px solid var(--room-line);
+  border-radius: .8rem;
+  background: var(--room);
+  color: var(--room-ink);
+}
+
+.bg-alice {
+  --room: #ece3f2;
+  --room-line: #c8b7d7;
+  --room-ink: #564269;
+  --room-light: #fcf7ff;
+}
+
+/* The soft circles frame the ghosts; the readouts stay on a plain surface. */
+.bg-player::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 13% 32%, var(--room-line) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 85% 41%, var(--room-line) 0 2px, transparent 2.7px),
+    radial-gradient(circle at 21% 60%, var(--room-line) 0 2px, transparent 2.6px),
+    radial-gradient(ellipse 44% 57% at 50% 44%, var(--room-light) 0 62%, transparent 63%);
+  content: '';
+}
+
+.bg-player h3 {
+  justify-self: start;
+  font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+}
+
+.bg-ghost {
+  display: block;
+  align-self: center;
+  max-width: 100%;
+  width: auto;
+  height: clamp(5.6rem, 10vw, 8.75rem);
+}
+
+.bg-signals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: end;
+  gap: .3rem;
+  width: 100%;
+  margin-top: .15rem;
+}
+
+.bg-signal {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .15rem .38rem;
+  min-height: 2.2rem;
+  padding: .18rem .3rem;
+  border: 1px solid var(--room-line);
+  border-radius: .45rem;
+  background: var(--room-light);
+}
+
+.bg-signal span {
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.bg-signal strong {
+  font-size: 1.22rem;
+  line-height: 1;
+}
+
+.bg-verdict {
+  margin: .72rem 0;
+  padding: .6rem .78rem;
+  border-inline-start: 3px solid #aaa4bf;
+  background: #f0edf5;
+  color: #3e3a50;
+  border-radius: .16rem .48rem .48rem .16rem;
+  font-size: .93rem;
+}
+
+.bg-verdict[data-outcome="win"] {
+  border-color: #44806b;
+  background: #e4f2e7;
+  color: #245245;
+}
+
+.bg-verdict[data-outcome="loss"] {
+  border-color: #bc7952;
+  background: #fbebdf;
+  color: #703d30;
+}
+
+.bg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
+.bg-app button {
+  min-height: 44px;
+  padding: .4rem .78rem;
+  border: 1px solid #b9b2ab;
+  border-radius: .52rem;
+  background: var(--bg-paper);
+  color: var(--bg-ink);
+  font-size: .93rem;
+  line-height: 1.18;
+  font-weight: 680;
+}
+
+.bg-app .bg-primary {
+  border-color: var(--red);
+  background: var(--red);
+  color: white;
+}
+
+.bg-app .bg-secondary {
+  background: #f5f1eb;
+}
+
+.bg-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .3rem;
+}
+
+.bg-app .bg-mode[aria-pressed="true"],
+.bg-app .bg-bit[aria-pressed="true"] {
+  border-color: #303247;
+  background: #303247;
+  color: white;
+}
+
+.bg-instruction {
+  margin: .58rem 0 .78rem;
+  color: var(--bg-muted);
+  font-size: .91rem;
+  line-height: 1.4;
+}
+
+.bg-strategy {
+  display: grid;
+  gap: .67rem;
+}
+
+.bg-player-plan {
+  min-width: 0;
+  padding-top: .65rem;
+  border-top: 1px solid var(--bg-rule);
+}
+
+.bg-player-plan h4 {
+  margin-bottom: .35rem;
+  font-size: .98rem;
+}
+
+.bg-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .35rem .55rem;
+}
+
+.bg-setting {
+  min-width: 0;
+  font-size: .84rem;
+}
+
+.bg-setting > label,
+.bg-setting > span {
+  display: block;
+  margin-bottom: .12rem;
+}
+
+.bg-setting .bg-bit {
+  width: 100%;
+}
+
+.bg-setting input[type="range"] {
+  min-height: 44px;
+  margin: .05rem 0;
+  accent-color: #456e75;
+  cursor: pointer;
+}
+
+.bg-example {
+  margin-top: .7rem;
+}
+
+.bg-app details {
+  padding: .12rem 0;
+  max-width: none;
+  font-size: .92rem;
+}
+
+.bg-app summary {
+  line-height: 1.35;
+}
+
+.bg-evidence {
+  margin-top: .9rem;
+}
+
+.bg-scores,
+.bg-cases {
+  display: grid;
+  gap: .5rem;
+}
+
+.bg-scores {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  gap: .12rem .6rem;
+  margin: .7rem 0;
+}
+
+.bg-score {
+  min-width: 0;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+  justify-items: start;
+  line-height: 1.25;
+}
+
+.bg-score strong {
+  font-size: clamp(1.26rem, 2.35vw, 1.8rem);
+  letter-spacing: -.035em;
+}
+
+.bg-score span,
+.bg-score small,
+.bg-case small {
+  color: var(--bg-muted);
+  font-size: .85rem;
+}
+
+.bg-cases {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bg-app .bg-case {
+  display: grid;
+  align-content: start;
+  justify-content: start;
+  justify-items: start;
+  min-width: 0;
+  padding: .45rem;
+  text-align: left;
+}
+
+.bg-case span {
+  font-size: .8rem;
+}
+
+.bg-app .bg-case[data-result="win"] {
+  background: #e6f2e9;
+  border-color: #afceba;
+}
+
+.bg-app .bg-case[data-result="loss"] {
+  background: #fae8dc;
+  border-color: #ddc1ad;
+}
+
+.bg-app .bg-case[data-result="mixed"] {
+  background: #eeeaf6;
+  border-color: #cfc5de;
+}
+
+.bg-meter {
+  display: block;
+  width: min(6.5rem, 100%);
+  height: .47rem;
+  margin-top: .32rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e6e2d9;
+}
+
+.bg-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #486e64;
+}
+
+.bg-rule {
+  max-width: 65ch;
+  margin: 0 0 .85rem;
+  color: #464555;
+  line-height: 1.42;
+}
+
+.bg-app .bg-case[aria-pressed="true"] {
+  border-color: #41465a;
+  outline: 1px solid #41465a;
+  outline-offset: -2px;
+}
+
+.bg-app .bg-cases .bg-case:focus-visible {
+  outline: 3px solid #386f9d;
+  outline-offset: 3px;
+}
+
+.bg-note {
+  margin: .65rem 0 0;
+  color: var(--bg-muted);
+  font-size: .86rem;
+}
+
+#bg-map {
+  min-width: 0;
+}
+
+#bg-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bg-visibility {
+  padding: .85rem;
+  border: 1px solid #d0cadd;
+  border-radius: .55rem;
+  background: #f2edf7;
+}
+
+.bg-visibility label {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.bg-visibility p {
+  margin: 0;
+}
+
+.bg-footnotes {
+  margin-top: .9rem;
+}
+
+.bg-footnotes details {
+  border-top: 1px solid var(--bg-rule);
+}
+
+.bg-footnotes details p {
+  max-width: 76ch;
+}
+
+#bd-delft {
+  max-width: none;
+  padding-block: .12rem;
+}
+
+#bd-delft summary {
+  display: list-item;
+  align-content: center;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+#bd-delft p {
+  max-width: 74ch;
+}
+
+#bd-delft[open] {
+  padding-bottom: .6rem;
+}
+
+.bd-figure {
+  max-width: 34rem;
+  margin: .8rem 0;
+  padding: .65rem clamp(.45rem, 1.5vw, .85rem);
+  border: 1px solid #dbd2be;
+  border-radius: .58rem;
+  background: #fff9e9;
+}
+
+.bd-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bd-figure text {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.bd-figure figcaption {
+  margin: .45rem .25rem .12rem;
+  color: #3e4850;
+  font-size: .92rem;
+}
+
+.bg-status:empty {
+  display: none;
+}
+
+.bg-status {
+  margin: .65rem 0;
+  color: var(--bg-muted);
+  font-size: .9rem;
+}
+
+.bg-share {
+  margin-top: .6rem;
+  overflow-wrap: anywhere;
+}
+
+.bg-app :focus-visible {
+  outline: 3px solid #386f9d;
+  outline-offset: 3px;
+}
+
+.bg-app .bg-flip {
+  gap: .12rem .4rem;
+  min-height: 44px;
+  padding: .25rem .3rem;
+  border: 1.5px solid var(--room-ink);
+  background: var(--room-light);
+  color: var(--room-ink);
+  box-shadow: 0 2px 0 var(--room-line);
+}
+
+.bg-app .bg-flip[aria-pressed="true"] {
+  background: var(--room-ink);
+  color: #fff;
+}
+
+.bg-app .bg-flip:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.bg-cases-label {
+  margin: .72rem 0 .35rem;
+  font-size: .86rem;
+  color: var(--bg-muted);
+}
+
+.bg-stage > .bg-cases {
+  gap: .38rem;
+  margin-bottom: .72rem;
+}
+
+.bg-case > span,
+.bg-case > small {
+  font-weight: 550;
+}
+
+.bg-controls > .bg-visibility {
+  margin-top: .7rem;
+}
+
+.bg-app > .bg-stage {
+  margin-top: .9rem;
+}
+
+@media (hover: hover) {
+  .bg-app button:hover:enabled {
+    border-color: #696979;
+    box-shadow: 0 1px 2px #3330441c;
+  }
+
+  .bg-app .bg-primary:hover:enabled {
+    background: #ad0000;
+    border-color: #ad0000;
+  }
+}
+
+@media (min-width: 48.01rem) {
+  .bg-app > .bg-stage .bg-player {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .15rem .7rem;
+    justify-items: start;
+    align-items: center;
+    padding: .8rem;
+  }
+
+  .bg-app > .bg-stage .bg-player h3,
+  .bg-app > .bg-stage .bg-player .bg-signals {
+    grid-column: 2;
+  }
+
+  .bg-app > .bg-stage .bg-ghost {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    height: 6.25rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .bg-workspace {
+    grid-template-columns: 1fr;
+    gap: .7rem;
+  }
+
+  .bg-ghost {
+    height: clamp(5.55rem, 17vw, 8rem);
+  }
+}
+
+@media (max-width: 36rem) {
+  .bg-stage,
+  .bg-controls,
+  .bg-evidence,
+  .bg-landscape {
+    border-radius: .82rem;
+  }
+
+  .bg-stage {
+    padding: .72rem;
+  }
+
+  .bg-arena {
+    gap: .4rem;
+  }
+
+  .bg-player {
+    padding: .55rem .4rem .4rem;
+    border-radius: .58rem;
+  }
+
+  .bg-player h3 {
+    margin-left: .2rem;
+  }
+
+  .bg-signals {
+    gap: .2rem;
+  }
+
+  .bg-signal {
+    flex-direction: column;
+    padding: .25rem .1rem;
+  }
+
+  .bg-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bg-score > span {
+    font-size: .8rem;
+  }
+
+  .bg-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bg-actions button {
+    padding-inline: .32rem;
+    font-size: .87rem;
+  }
+
+  .bg-score small {
+    font-size: .77rem;
+  }
+
+  .bg-score strong {
+    font-size: 1.35rem;
+  }
+
+  .bg-stage > .bg-cases .bg-case {
+    grid-template-columns: 1fr auto;
+    column-gap: .14rem;
+  }
+
+  .bg-stage > .bg-cases .bg-case small {
+    grid-column: 1 / -1;
+  }
+
+  .bg-flip span {
+    font-size: .73rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .bg-signals {
+    grid-template-columns: 1fr;
+  }
+
+  .bg-signal,
+  .bg-app .bg-flip {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: .22rem .4rem;
+  }
+
+  .bg-signal {
+    min-height: 1.6rem;
+  }
+
+  .bg-app .bg-flip {
+    min-height: 44px;
+  }
+
+  .bd-figure svg {
+    overflow: visible;
+    margin: .25rem 0;
+  }
+
+  .bd-figure text {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 22rem) {
+  .bg-heading {
+    gap: .15rem .4rem;
+    margin-bottom: .52rem;
+  }
+
+  .bg-round-label {
+    font-size: .76rem;
+  }
+
+  .bg-rule {
+    font-size: .92rem;
+    margin-bottom: .55rem;
+  }
+
+  .bg-verdict {
+    padding: .46rem .56rem;
+    margin: .55rem 0;
+  }
+
+  .bg-stage .bg-case span {
+    grid-column: 1 / -1;
+    font-size: .75rem;
+  }
+
+  .bg-stage .bg-case strong {
+    grid-column: 1 / -1;
+  }
+}
+</style><style>
+.sq-game-header {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(4px, 1vw, 16px);
+  min-height: 60px;
+  margin: 0;
+  padding: 4px clamp(8px, 2.4vw, 28px);
+  border: 0;
+  border-bottom: 1px solid #dfded6;
+  background: #faf7f1;
+  color: #242622;
+  font: 700 14px/1.25 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.sq-game-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.sq-game-header a:focus-visible { outline: 3px solid #1363c4; outline-offset: 2px; }
+.sq-game-header a:hover { color: #a60000; }
+.sq-game-header .sq-game-back { justify-self: start; }
+.sq-game-header .sq-game-brand {
+  justify-self: center;
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.sq-game-brand svg { display: block; flex: none; width: 32px; height: 32px; }
+.sq-game-brand .sq-brand-red { color: #cc0000; }
+.sq-game-header .sq-game-feedback {
+  justify-self: end;
+  color: #a60000;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The launcher already shows this header above the embedded game. */
+.sq-game-header:target { display: none; }
+@media (max-width: 540px) {
+  .sq-game-header { min-height: 54px; font-size: 11px; }
+  .sq-game-header a { gap: 4px; }
+  .sq-game-header .sq-game-brand { font-size: 17px; }
+  .sq-game-brand svg { width: 24px; height: 24px; }
+}
+@media print { .sq-game-header { display: none; } }
+</style>
+<link rel="canonical" href="https://spookyqubits.com/quantum-explorer/">
+</head>
+<body>
+<header class="sq-game-header" id="sq-embedded-header">
+  <a class="sq-game-back" href="../index.html#collections"><span aria-hidden="true">←</span><span>Collections</span></a>
+  <a class="sq-game-brand" href="../index.html" aria-label="SpookyQubits home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M18.5 18C19.5 10.5 25 5.5 31.5 5.5C39 5.5 44.5 11.5 45 19C45.2 22.5 45.5 25 47 26C50 27.5 55.5 25.5 58.5 27.5C62 30 59.5 35.5 55 36C51.5 36.5 48.5 36.5 46.5 38.5C43.5 45.5 36 51.5 26 53.5C19 55 12 55.5 8 54C5.5 53 7.5 50.5 10.5 48.5C12.5 47 13 45.5 13 44C14 40.5 14.3 37 14 34C11 34.2 6.5 33.5 4.2 30.5C2 27.5 3.5 23 8 22.5C12 22 16 21 18.5 18Z" fill="#fff8f4" stroke="#d3061c" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="29" cy="17.5" rx="2.6" ry="3.6" fill="#242622"/><ellipse cx="37.5" cy="19.5" rx="2.3" ry="3.3" fill="#242622"/><path d="M30.2 24.6Q33.4 25.8 36.6 24.9Q36 29.2 33 29Q30.6 28.6 30.2 24.6Z" fill="#242622"/></svg><span>Spooky<span class="sq-brand-red">Qubits</span></span></a>
+  <a class="sq-game-feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSdiWw4IEz4JX5UsgAScpl-tIXpiNDkJQhgm2joPpMu232BCnw/viewform" target="_blank" rel="noopener" aria-label="Give feedback (opens in a new tab)">Give feedback</a>
+</header><main>
+
+<header><p class="brand">Spooky Qubits · High school &amp; college · Quantum measurement</p><h1>Quantum Explorer</h1><p>Can two ghosts in separate rooms beat the odds? Build their strategy and test it with entangled photons.</p></header>
+<script>'use strict';
+const $ = id => document.getElementById(id);
+const on = (id, event, listener) => $(id).addEventListener(event, listener);
+const click = (id, listener) => on(id, 'click', listener);
+const say = (id, message) => { $(id).textContent = message; };
+const show = (id, visible) => { $(id).hidden = !visible; };
+const fmt = (number, places = 2) => (Math.abs(number) < 0.5 * 10 ** -places ? 0 : number).toFixed(places);
+const randomInt = (count, random = Math.random) => Math.floor(random() * count);
+
+function element(tag, text, attrs = {}) {
+  const result = document.createElement(tag);
+  if (text !== undefined) result.textContent = text;
+  for (const [key, value] of Object.entries(attrs)) result.setAttribute(key, value);
+  return result;
+}
+
+function rows(id, data) {
+  $(id).replaceChildren(...data.map(([label, ...values]) => {
+    const row = element('tr');
+    row.append(element('th', label, {scope:'row'}), ...values.map(value => element('td', value)));
+    return row;
+  }));
+}
+
+function percent(probability) { return `${fmt(100 * probability, 1)}%`; }
+
+function bellMessage(random = Math.random) { return [randomInt(2, random), randomInt(2, random)]; }
+
+function bellCorrection([phase, bit]) { return ['I', 'X', 'Z', 'XZ'][phase * 2 + bit]; }
+
+function runLog(id, headings, maxEntries = 30) {
+  const body = element('tbody');
+  const header = element('tr');
+  header.append(...headings.map(label => element('th', label, {scope:'col'})));
+  const table = element('table', undefined, {'aria-label': headings[0] + ' history'});
+  const head = element('thead');
+  head.append(header);
+  table.append(head, body);
+  const download = element('button', 'Download results CSV', {type:'button', class:'secondary'});
+  download.disabled = true;
+  $(id).append(table, download);
+  const entries = [];
+  download.addEventListener('click', () => {
+    const encode = value => '"' + String(value).replaceAll('"', '""') + '"';
+    const csv = [headings, ...entries].map(row => row.map(encode).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+    const link = element('a', undefined, {href:url, download: id + '.csv'});
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  return values => {
+    entries.unshift(values);
+    if (entries.length > maxEntries) entries.pop();
+    const row = element('tr');
+    row.append(...values.map(value => element('td', value)));
+    body.prepend(row);
+    if (body.children.length > maxEntries) body.lastElementChild.remove();
+    download.disabled = false;
+  };
+}
+
+'use strict';
+
+const LabRandom = (() => {
+  function create(seed, stream = 0) {
+    if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+      throw new RangeError('Use a whole-number seed from 0 to 4294967295.');
+    }
+    let state = (seed ^ Math.imul(stream + 1, 0x9e3779b9)) >>> 0;
+    return () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let word = Math.imul(state ^ (state >>> 15), state | 1);
+      word ^= word + Math.imul(word ^ (word >>> 7), word | 61);
+      return ((word ^ (word >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  return Object.freeze({ create });
+})();
+
+if (typeof module === 'object' && module.exports) module.exports = LabRandom;
+
+'use strict';
+
+const QuantumExplorer = ((random) => {
+  const maxRecords = 256;
+  const maxClaimLength = 280;
+  const maxPredictionLength = 160;
+  const maxShots = 1000;
+
+  function defaultRecipes() {
+    return [{ angles: [45] }, { angles: [0, 90] }];
+  }
+
+  function angleDegrees(angle) {
+    if (!Number.isFinite(angle) || angle < 0 || angle > 180) {
+      throw new RangeError('The optical angle must be between 0° and 180°.');
+    }
+    return angle;
+  }
+
+  function recipeAngles(recipe) {
+    if (!Array.isArray(recipe?.angles) || recipe.angles.length < 1 || recipe.angles.length > 2) {
+      throw new RangeError('Choose one preparation angle or a fair mixture of two.');
+    }
+    return Array.from(recipe.angles, angleDegrees);
+  }
+
+  function copyRecipes(recipes) {
+    if (!Array.isArray(recipes) || recipes.length !== 2) throw new RangeError('Choose two sources.');
+    return Array.from(recipes, recipe => ({ angles: recipeAngles(recipe) }));
+  }
+
+  function fixedChance(preparation, analyzer) {
+    // Linear polarization is periodic in 180 physical degrees. Handle the
+    // exact aligned/orthogonal cases before floating-point trigonometry.
+    const difference = Math.abs(preparation - analyzer) % 180;
+    if (difference === 0) return 1;
+    if (difference === 90) return 0;
+    if (difference === 45 || difference === 135) return 0.5;
+    return Math.cos(difference * Math.PI / 180) ** 2;
+  }
+
+  function probability(recipe, angle) {
+    const analyzer = angleDegrees(angle);
+    const angles = recipeAngles(recipe);
+    if (angles.length === 2 && Math.abs(angles[0] - angles[1]) === 90) return 0.5;
+    return angles.reduce((sum, source) => sum + fixedChance(source, analyzer), 0) / angles.length;
+  }
+
+  function checkBatch(shots, seed) {
+    if (!Number.isInteger(shots) || shots < 1 || shots > maxShots) {
+      throw new RangeError(`Send between 1 and ${maxShots} photons per source.`);
+    }
+    if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+      throw new RangeError('A batch needs an unsigned 32-bit seed.');
+    }
+  }
+
+  function sample(recipes, angle, shots, seed) {
+    const snapshot = copyRecipes(recipes);
+    const analyzer = angleDegrees(angle);
+    checkBatch(shots, seed);
+    const hits = snapshot.map((recipe, source) => {
+      const preparationDraw = random.create(seed, source * 2);
+      const detectorDraw = random.create(seed, source * 2 + 1);
+      const chances = recipe.angles.map(setting => fixedChance(setting, analyzer));
+      let detectorOne = 0;
+      for (let photon = 0; photon < shots; photon++) {
+        // Each photon from a mixture gets a fresh, independent preparation.
+        const branch = chances.length === 2 && preparationDraw() >= 0.5 ? 1 : 0;
+        if (detectorDraw() < chances[branch]) detectorOne++;
+      }
+      return detectorOne;
+    });
+    return { recipes: snapshot, angle: analyzer, shots, seed, hits };
+  }
+
+  function limitedText(value, limit) {
+    if (typeof value !== 'string' || value.length > limit) throw new RangeError('Invalid notebook text.');
+    return value;
+  }
+
+  function markedAngle(value) {
+    return value === null ? null : angleDegrees(value);
+  }
+
+  function encodeShare({ recipes, angle, claim, marks, records }) {
+    if (!Array.isArray(records) || records.length > maxRecords) {
+      throw new RangeError(`A notebook holds up to ${maxRecords} batches.`);
+    }
+    // Store each pair of recipes once. The seeds regenerate the evidence, so
+    // a link never has to carry individual clicks or trust imported counts.
+    const pairTable = [];
+    const pairIds = new Map();
+    function pairId(pair) {
+      const packed = copyRecipes(pair).map(recipe => recipe.angles);
+      const key = JSON.stringify(packed);
+      if (!pairIds.has(key)) {
+        pairIds.set(key, pairTable.length);
+        pairTable.push(packed);
+      }
+      return pairIds.get(key);
+    }
+    pairId(recipes);
+    const batches = records.map(record => {
+      checkBatch(record.shots, record.seed);
+      const row = [pairId(record.recipes), angleDegrees(record.angle), record.shots, record.seed];
+      if (record.prediction !== undefined) row.push(limitedText(record.prediction, maxPredictionLength));
+      return row;
+    });
+    const packed = [
+      1, pairTable, angleDegrees(angle), limitedText(claim, maxClaimLength),
+      markedAngle(marks.agree), markedAngle(marks.differ), batches,
+    ];
+    const bytes = new TextEncoder().encode(JSON.stringify(packed));
+    const binary = Array.from(bytes, byte => String.fromCharCode(byte)).join('');
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeShare(token) {
+    // Bound input before decoding. A full notebook can contain non-ASCII text.
+    if (typeof token !== 'string' || token.length > 512000 || !/^[A-Za-z0-9_-]+$/.test(token)) return null;
+    try {
+      const binary = atob(token.replace(/-/g, '+').replace(/_/g, '/'));
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      const packed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+      if (!Array.isArray(packed) || packed.length !== 7 || packed[0] !== 1) return null;
+      const [, pairs, angle, claim, agree, differ, batches] = packed;
+      if (!Array.isArray(batches) || batches.length > maxRecords) return null;
+      if (!Array.isArray(pairs) || pairs.length < 1 || pairs.length > batches.length + 1) return null;
+      angleDegrees(angle);
+      limitedText(claim, maxClaimLength);
+      const marks = { agree: markedAngle(agree), differ: markedAngle(differ) };
+      const table = pairs.map(pair => {
+        if (!Array.isArray(pair) || pair.length !== 2) throw new RangeError('Invalid source pair.');
+        return copyRecipes(pair.map(angles => ({ angles })));
+      });
+      const records = batches.map(row => {
+        if (!Array.isArray(row) || (row.length !== 4 && row.length !== 5)) throw new RangeError('Invalid batch.');
+        const [id, setting, shots, seed, prediction] = row;
+        if (!Number.isInteger(id) || id < 0 || id >= table.length) throw new RangeError('Invalid source index.');
+        const record = sample(table[id], setting, shots, seed);
+        if (row.length === 5) record.prediction = limitedText(prediction, maxPredictionLength);
+        return record;
+      });
+      return { recipes: table[0], angle, claim, marks, records };
+    } catch {
+      return null;
+    }
+  }
+
+  return Object.freeze({
+    defaultRecipes, probability, sample, encodeShare, decodeShare,
+    maxRecords, maxClaimLength, maxPredictionLength,
+  });
+})(typeof module === 'object' && module.exports ? require('./lab-random.js') : LabRandom);
+
+if (typeof module === 'object' && module.exports) module.exports = QuantumExplorer;
+</script>
+<div class="fb-tabs" role="tablist" aria-label="Quantum experiments"><button type="button" class="fb-tab" id="tab-bell" role="tab" aria-controls="view-bell" aria-selected="true" tabindex="0">Bell game</button><button type="button" class="fb-tab" id="tab-filters" role="tab" aria-controls="view-filters" aria-selected="false" tabindex="-1">Filter bench</button><button type="button" class="fb-tab" id="tab-sources" role="tab" aria-controls="view-sources" aria-selected="false" tabindex="-1">Compare sources</button></div>
+<div id="view-bell" role="tabpanel" aria-labelledby="tab-bell"><div class="bg-app">
+  <div class="bg-workspace">
+    <section class="bg-stage" aria-labelledby="bg-arena-title">
+      <div class="bg-heading"><h2 id="bg-arena-title">The Bell game</h2><span class="bg-round-label" id="bg-round-label">Strategy preview</span></div>
+      <p class="bg-rule">Two rooms. Each ghost sees only its own switch. Give matching answers unless <strong>both switches are 1</strong>. Then give opposite answers.</p>
+      <div class="bg-arena">
+        <article class="bg-player bg-alice">
+          <h3>Alice</h3>
+          <svg class="bg-ghost" viewBox="0 0 166 114" aria-hidden="true">
+            <ellipse cx="80" cy="103" rx="40" ry="5" fill="#af9ab9" opacity=".35"/>
+            <g stroke="#594b68" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M34 87q9-15 9-31V47a35 35 0 0 1 70 0q0 23 12 37-9 7-21-2-9 15-21 2-9 15-20 1-11 11-18 1-6 5-11 1Z" fill="#fff9ff"/>
+              <path d="M48 46C45 15 81-1 103 19" fill="none" stroke="#73578d" stroke-width="5"/>
+              <path d="M46 35q-7 0-7 9v8q1 7 9 6l3-1-1-21Z" fill="#c49bd9"/>
+              <path d="M98 48q5 5 9 2" fill="none"/><ellipse cx="78" cy="39" rx="2" ry="3.2" fill="#594b68"/><ellipse cx="98" cy="38" rx="2" ry="3.2" fill="#594b68"/>
+              <path d="M55 61q-8-1-12-7m54 12q10-1 15-8" fill="none"/>
+            </g>
+            <ellipse cx="72" cy="47" rx="5" ry="2.5" fill="#ecb4c4"/>
+            <path d="M22 47v10m-5-5h10m103-27v8m-4-4h8" stroke="#a78bae" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="bg-signals"><div class="bg-signal"><span>Switch</span><strong id="bg-x">1</strong></div><button type="button" class="bg-signal bg-flip"><span>Flip answer ↻</span><strong id="bg-a">0</strong></button></div>
+        </article>
+        <article class="bg-player bg-bob">
+          <h3>Bob</h3>
+          <svg class="bg-ghost" viewBox="0 0 166 114" aria-hidden="true">
+            <ellipse cx="86" cy="103" rx="40" ry="5" fill="#83a599" opacity=".36"/>
+            <g stroke="#435952" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M40 83q9-12 10-32 0-36 35-37 33-1 36 36 1 21 11 35-13 3-21-3-7 14-19 2-9 15-20 1-8 11-17-1-6 7-15-1Z" fill="#f4fff6"/>
+              <path d="M71 18q33-19 47 16l2 14" fill="none" stroke="#51917f" stroke-width="5"/>
+              <path d="M118 34q8-1 9 7l1 9q0 7-8 8l-4-1-1-22Z" fill="#97cbb8"/>
+              <ellipse cx="66" cy="39" rx="2" ry="3.2" fill="#435952"/><ellipse cx="85" cy="40" rx="2" ry="3.2" fill="#435952"/>
+              <path d="M69 49q5 6 10 0m-23 13q-9-6-14-2m64 5q7-3 9-7" fill="none"/>
+              <path d="m78 65 7 5-7 5Zm14 0-7 5 7 5Z" fill="#73a995" stroke-width="1.8"/>
+            </g>
+            <ellipse cx="91" cy="48" rx="5" ry="2.5" fill="#edb7b7"/>
+            <path d="M24 33v9m-4-5h8m108 16v10m-5-5h10" stroke="#82aa96" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="bg-signals"><div class="bg-signal"><span>Switch</span><strong id="bg-y">1</strong></div><button type="button" class="bg-signal bg-flip"><span>Flip answer ↻</span><strong id="bg-b">0</strong></button></div>
+        </article>
+      </div>
+      <p class="bg-verdict" id="bg-verdict" data-outcome="loss"></p>
+      <p class="bg-cases-label">Inspect a switch pair</p>
+      <div class="bg-cases" id="bg-cases" role="group" aria-label="Inspect a switch pair"></div>
+      <div class="bg-actions"><button class="bg-primary" id="bg-one" type="button">Play one round</button><button class="bg-secondary" id="bg-batch" type="button">Play 100 rounds</button></div>
+    </section>
+    <section class="bg-controls" aria-labelledby="bg-strategy-title">
+      <div class="bg-heading"><h2 id="bg-strategy-title">Your strategy</h2></div>
+      <div class="bg-modes" role="group" aria-label="Choose a strategy">
+        <button class="bg-mode" data-bg-mode="classical" type="button" aria-pressed="true">Answer cards</button>
+        <button class="bg-mode" data-bg-mode="entangled" type="button" aria-pressed="false">Entangled pair</button>
+      </div>
+      <p class="bg-instruction" id="bg-instruction"></p>
+      <div class="bg-strategy" id="bg-strategy"></div>
+      <div class="bg-setting bg-visibility" id="bg-visibility-setting" hidden>
+        <label for="bg-visibility">Pair visibility <output id="bg-visibility-value" for="bg-visibility">100%</output></label>
+        <input type="range" min="0" max="100" step="1" value="100" id="bg-visibility">
+        <p>At 100%, every round uses an ideal entangled pair. The remaining fraction gives independent, random answers. How much noise can you add and still beat 75%?</p>
+      </div>
+      <details class="bg-example" id="bg-example" hidden><summary>Get a hint</summary>
+        <p>Keep Alice at 0° and 45°. Try Bob’s first angle halfway between Alice’s two angles, then turn his second angle the same distance below zero.</p>
+        <button class="bg-secondary" id="bg-preset" type="button">Try those angles</button>
+      </details>
+    </section>
+  </div>
+  <section class="bg-landscape" id="bg-landscape" aria-labelledby="bg-map-title" hidden>
+    <div class="bg-heading"><h2 id="bg-map-title">Strategy map</h2></div>
+    <p>Drag the dot to turn both ghosts’ switch 1 analyzers. Can you find a spot above 75%?</p>
+    <div class="bg-map-layout"><div id="bg-map"></div></div>
+  </section>
+  <section class="bg-evidence" aria-labelledby="bg-score-title">
+    <div class="bg-heading"><h2 id="bg-score-title">Scoreboard</h2></div>
+    <div class="bg-scores">
+      <div class="bg-score"><span>Expected wins</span><strong id="bg-expected">75%</strong><div class="bg-meter" aria-hidden="true"><i id="bg-meter-fill"></i></div></div>
+      <div class="bg-score"><span>Observed wins</span><strong id="bg-observed">—</strong><small id="bg-count">0 rounds played</small></div>
+      <div class="bg-score"><span id="bg-other-label">Other strategy</span><strong id="bg-other">75%</strong><small>Expected wins</small></div>
+    </div>
+    <p class="bg-note">Each switch pair is equally likely. Expected wins average all four cases. Scores from random rounds can land above or below that rate.</p>
+  </section>
+  <div class="bg-footnotes">
+    <details><summary>Why is 75% the classical limit?</summary>
+      <p>To win when the switches are 00, 01 and 10, Alice’s first answer must equal both of Bob’s answers, and Alice’s second answer must equal Bob’s first. That makes all four answers equal. But switches 11 need opposite answers. Every set of answer cards loses at least one case. Randomly choosing cards before a round only mixes those strategies.</p>
+    </details>
+    <details><summary>What is being simulated?</summary>
+      <p>This is the CHSH game, named after Clauser, Horne, Shimony and Holt. Each ghost measures one photon from the same polarization-entangled pair, in the state |Φ+⟩ = (|HH⟩ + |VV⟩)/√2. Each local detector gives 0 or 1 with equal probability. When the analyzers are at angles <em>a</em> and <em>b</em>, an ideal pair gives matching answers with probability cos²(<em>a</em> − <em>b</em>). The switches are chosen independently for every round.</p>
+      <p><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game">Read IBM Quantum’s derivation of the CHSH game</a></p>
+    </details>
+    <div class="bg-share"><button type="button" class="bg-secondary" id="bg-share">Share this setup</button><label id="bg-link-label" hidden>Setup link <input id="bg-link" type="text" readonly></label></div>
+  </div>
+  <p id="bg-status" class="bg-status" role="status" aria-live="polite"></p>
+</div>
+<details class="bg-evidence" id="bd-delft">
+  <summary>Could your strategy match a real Bell test?</summary>
+  <p>In Delft in 2015, two labs 1.3 km apart played this game with electron spins in diamonds. They won <strong>196 of 245 rounds</strong>. Where would that score fall for the strategy you built?</p>
+  <figure class="bd-figure">
+    <svg id="bd-distribution" viewBox="0 0 470 106" role="img" aria-label="Distribution of wins across 245 simulated-model rounds, with the Delft result marked"></svg>
+    <figcaption id="bd-probability" aria-live="polite"></figcaption>
+  </figure>
+  <p>The curve gives the calculated distribution for 245 independent rounds with your current strategy and equally likely questions. Even a team averaging 75% can reach 196 wins or more about 4 times in 100 runs. The red line marks the published experimental total.</p>
+  <p><a href="https://doi.org/10.1038/nature15759">Read the Delft experiment</a> · <a href="https://doi.org/10.1038/npjqi.2016.26">See the published game score</a></p>
+</details>
+</div>
+<div id="view-filters" role="tabpanel" aria-labelledby="tab-filters" hidden><div class="fb-app">
+  <div class="fb-workspace">
+    <section class="fb-stage" aria-labelledby="fb-title">
+      <div class="fb-heading"><h2 id="fb-title">Light the ghost</h2><span class="fb-readout" id="fb-lamp">Screen dark</span></div>
+      <svg id="fb-scene" class="fb-scene" aria-label="Photon path through the filters to the ghost screen"></svg>
+      <p id="fb-prompt">Two crossed filters block the light. Can you light the ghost while both end filters stay put?</p>
+      <div class="fb-actions">
+        <button class="fb-secondary" id="fb-one" type="button">Send one photon</button>
+        <button class="fb-secondary" id="fb-batch" type="button">Send 100</button>
+      </div>
+      <p class="fb-readout" id="fb-count" role="status">No photons sent.</p>
+    </section>
+    <section class="fb-controls" aria-labelledby="fb-build">
+      <div class="fb-control-group">
+        <div class="fb-heading"><h2 id="fb-build">Build the path</h2></div>
+        <p>Insert up to three filters between the fixed ends.</p>
+        <button class="fb-primary" id="fb-add" type="button">+ Add a filter</button>
+      </div>
+      <div id="fb-editor" class="fb-control-group" hidden>
+        <div class="fb-parts" id="fb-parts" role="group" aria-label="Choose a middle filter"></div>
+        <div class="fb-heading"><label for="fb-rotation" id="fb-angle-label">Rotate filter</label><output class="fb-angle" id="fb-angle" for="fb-rotation"></output></div>
+        <input type="range" id="fb-rotation" min="0" max="180" step="0.5" value="0">
+        <div class="fb-actions">
+          <button class="fb-secondary" id="fb-left" type="button">Move left</button>
+          <button class="fb-secondary" id="fb-right" type="button">Move right</button>
+          <button class="fb-secondary" id="fb-remove" type="button">Remove</button>
+        </div>
+      </div>
+      <div class="fb-control-group">
+        <div class="fb-actions"><button class="fb-secondary" id="fb-pin" type="button">Pin this setup</button><button class="fb-secondary" id="fb-share" type="button">Share setup</button></div>
+        <p class="fb-readout" id="fb-pinned" role="status" hidden></p>
+        <label id="fb-share-box" hidden>Link to these filters <input id="fb-url" type="text" readonly></label>
+      </div>
+    </section>
+  </div>
+  <details class="fb-guidance"><summary>What sets the screen brightness?</summary>
+    <p id="fb-model"></p>
+    <p>The lamp emits horizontally polarized photons. A photon that passes a filter takes on that filter’s polarization. If the next filter is turned by Δ relative to that direction, its chance of passing is cos²(Δ). Multiply the chances along the path to predict the fraction reaching the screen.</p>
+    <p>The beam shows this average. The buttons send simulated individual photons. A tabletop experiment with polarized light shows the same change in brightness. <a href="https://sciencedemonstrations.fas.harvard.edu/presentations/malus-law">See Harvard’s three-filter demonstration.</a></p>
+  </details>
+</div>
+</div>
+<div id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden><div class="qe-app">
+  <div class="qe-sources" aria-label="Photon sources">
+    <article class="qe-source qe-a">
+      <span class="qe-source-mark" aria-hidden="true">A</span>
+      <div class="qe-source-copy"><h2>Source A</h2><p id="qe-recipe-a"></p></div>
+      <svg id="qe-glyph-a" class="qe-source-glyph" viewBox="0 0 64 64" aria-hidden="true"></svg>
+    </article>
+    <article class="qe-source qe-b">
+      <span class="qe-source-mark" aria-hidden="true">B</span>
+      <div class="qe-source-copy"><h2>Source B</h2><p id="qe-recipe-b"></p></div>
+      <svg id="qe-glyph-b" class="qe-source-glyph" viewBox="0 0 64 64" aria-hidden="true"></svg>
+    </article>
+  </div>
+  <details class="qe-section qe-editor" id="qe-edit">
+    <summary>Edit sources</summary>
+    <form id="qe-edit-form">
+      <div class="qe-fields" id="qe-recipe-fields"></div>
+      <div class="qe-actions"><button type="submit">Apply recipes</button><button type="button" class="secondary" id="qe-cancel-edit">Cancel</button></div>
+    </form>
+  </details>
+  <div class="qe-workbench">
+    <section class="qe-controls" aria-labelledby="qe-analyzer-title">
+      <div class="qe-panel-head"><h2 id="qe-analyzer-title">Analyzer</h2><output id="qe-angle" class="qe-angle" for="qe-slider">0°</output></div>
+      <svg class="qe-dial" id="qe-dial" viewBox="0 0 176 110" aria-hidden="true">
+        <path d="M 14 87 A 74 74 0 0 1 162 87 L 14 87 Z" fill="#eef2ee" stroke="#afbdb7"/>
+        <g id="qe-dial-ticks"></g>
+        <g id="qe-needle"><path d="M 63 87 L 148 87" stroke="#252e3a" stroke-width="4" stroke-linecap="round"/><path d="M 149 87 l -10 -5 v 10 z" fill="#252e3a"/></g>
+        <circle cx="88" cy="87" r="6" fill="#cc0000" stroke="#fffdf8" stroke-width="2"/>
+        <g fill="#475457" font-size="11" font-weight="650" text-anchor="middle"><text x="17" y="104">180°</text><text x="88" y="27">90°</text><text x="158" y="104">0°</text></g>
+      </svg>
+      <label for="qe-slider">Analyzer angle</label>
+      <input id="qe-slider" type="range" min="0" max="180" step="0.5" value="0">
+      <div id="qe-quick" class="qe-actions qe-presets" aria-label="Quick angles">
+        <button type="button" class="secondary" data-angle="0">0°</button>
+        <button type="button" class="secondary" data-angle="45">45°</button>
+        <button type="button" class="secondary" data-angle="90">90°</button>
+        <button type="button" class="secondary" data-angle="135">135°</button>
+      </div>
+      <div id="qe-prediction-panel" hidden>
+        <label for="qe-prediction">Which source will click detector 1 more often?</label>
+        <select id="qe-prediction">
+          <option value="">Choose a prediction</option><option>Source A more often</option>
+          <option>Both equally often</option><option>Source B more often</option>
+        </select>
+      </div>
+      <div class="qe-actions qe-send">
+        <button type="button" id="qe-one" class="secondary">Send one</button>
+        <button type="button" id="qe-fifty">Send 50</button>
+      </div>
+      <p class="hint">Each source sends that many fresh photons.</p>
+    </section>
+    <section class="qe-plot" aria-labelledby="qe-plot-title">
+      <div class="qe-panel-head">
+        <h2 id="qe-plot-title">Detector 1 response</h2>
+        <label class="qe-toggle"><input type="checkbox" id="qe-predict-first"> Predict first</label>
+      </div>
+      <div class="qe-legend" aria-label="Graph legend">
+        <span class="qe-legend-item qe-a">Source A</span><span class="qe-legend-item qe-b">Source B</span>
+      </div>
+      <svg id="qe-graph" class="qe-graph" role="img" aria-label="Probability of detector 1 against analyzer angle"></svg>
+      <p class="hint" id="qe-graph-key">Lines show model predictions. Sampling adds points with 95% uncertainty intervals.</p>
+      <div class="qe-readouts">
+        <div class="qe-readout qe-a">
+          <h3>Source A <strong id="qe-odds-a"></strong></h3>
+          <p id="qe-count-a"></p>
+        </div>
+        <div class="qe-readout qe-b">
+          <h3>Source B <strong id="qe-odds-b"></strong></h3>
+          <p id="qe-count-b"></p>
+        </div>
+      </div>
+      <p id="qe-status" role="status" class="hint"></p>
+    </section>
+  </div>
+
+  <details class="qe-section" id="qe-notebook">
+    <summary>Experiment notebook <span id="qe-batch-count"></span></summary>
+    <label for="qe-claim">What do you think these two sources will do?</label>
+    <textarea id="qe-claim" rows="2" maxlength="280" placeholder="Write a claim someone else can test."></textarea>
+    <div class="qe-actions">
+      <button class="secondary" type="button" id="qe-agree">Mark agreement</button>
+      <button class="secondary" type="button" id="qe-differ">Mark disagreement</button>
+    </div>
+    <p class="hint" id="qe-marks"></p>
+    <div id="qe-log" class="qe-table-wrap" hidden>
+      <table><caption>Recorded batches, newest first</caption><thead><tr>
+        <th scope="col">Test</th><th scope="col">A · detector 1</th><th scope="col">B · detector 1</th><th scope="col">Prediction</th>
+      </tr></thead><tbody id="qe-history-body"></tbody></table>
+    </div>
+    <div class="qe-actions">
+      <button id="qe-save" type="button">Save comparison</button>
+      <button id="qe-new" type="button" class="secondary">New notebook</button>
+    </div>
+    <div id="qe-share-panel" hidden>
+      <label for="qe-share-text" id="qe-share-label">Comparison link</label>
+      <input id="qe-share-text" type="text" readonly spellcheck="false">
+      <div class="qe-actions"><button type="button" class="secondary" id="qe-copy">Copy link</button><button type="button" class="secondary" id="qe-download">Download experiment HTML</button></div>
+      <p class="hint" id="qe-share-help"></p>
+    </div>
+    <details class="qe-import"><summary>Open a saved comparison</summary>
+      <form id="qe-import-form">
+        <label for="qe-import">Comparison link or code</label>
+        <input id="qe-import" type="text" required spellcheck="false" autocomplete="off">
+        <button type="submit" class="secondary">Open comparison</button>
+      </form>
+    </details>
+    <p class="hint" id="qe-notebook-status" role="status"></p>
+  </details>
+  <details class="qe-section">
+    <summary>How the measurement works</summary>
+    <p>The dial sets the polarization that detector 1 accepts. Its partner, detector 2, accepts the perpendicular polarization. Each photon reaches exactly one detector in this ideal simulation.</p>
+    <p>For a photon prepared at angle <em>α</em> and an analyzer at <em>θ</em>, the chance of detector 1 is cos²(<em>α</em> − <em>θ</em>). For a coin-flip recipe, average the two probabilities. The dots show observed fractions from repeated preparations at each setting. Their bars are 95% Wilson intervals.</p>
+    <p><strong>Try another pair.</strong> Set source A to a fair mix of 0° and 90°, and B to a fair mix of 45° and 135°. Predict a setting that might separate them. What do the two curves tell you about your claim?</p>
+    <p><a href="https://www2.oberlin.edu/physics/dstyer/QM/Assignments/PhotonPolarization.pdf">Explore the polarization model</a></p>
+  </details>
+</div>
+</div>
+<script>'use strict';
+
+const QuantumExplorerPlot = (() => {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const colors = ['#176b64', '#7752a1'];
+  const ink = '#524e54';
+  const charts = new WeakMap();
+
+  function element(name, attributes, text) {
+    const node = document.createElementNS(namespace, name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function line(x1, y1, x2, y2, attributes) {
+    return element('line', { x1, y1, x2, y2, ...attributes });
+  }
+
+  function label(x, y, value, anchor = 'middle') {
+    return element('text', {
+      x, y, fill: ink, 'font-size': 12, 'text-anchor': anchor,
+    }, value);
+  }
+
+  function wilsonInterval(hits, shots) {
+    const z = 1.959963984540054;
+    const p = hits / shots;
+    const weight = 1 + z ** 2 / shots;
+    const center = (p + z ** 2 / (2 * shots)) / weight;
+    const half = z * Math.sqrt(p * (1 - p) / shots + z ** 2 / (4 * shots ** 2)) / weight;
+    return [Math.max(0, center - half), Math.min(1, center + half)];
+  }
+
+  function drawPoint(record, source, x, y, select) {
+    const hits = record.hits[source];
+    const rate = hits / record.shots;
+    const [lower, upper] = wilsonInterval(hits, record.shots);
+    const color = colors[source];
+    const fraction = value => (100 * value).toFixed(1) + '%';
+    const title = `Source ${source === 0 ? 'A' : 'B'} at ${record.angle}°. Detector 1: ${hits} of ${record.shots} (${fraction(rate)}). 95% Wilson interval: ${fraction(lower)} to ${fraction(upper)}.`;
+    const point = element('g', { 'data-angle': record.angle });
+    point.append(element('title', {}, title));
+    const bar = element('g', { stroke: color, 'stroke-width': 1.4, opacity: 0.77 });
+    bar.append(
+      line(x, y(lower), x, y(upper)),
+      line(x - 3, y(lower), x + 3, y(lower)),
+      line(x - 3, y(upper), x + 3, y(upper)),
+    );
+    const center = y(rate);
+    const symbol = source === 0
+      ? element('circle', { cx: x, cy: center, r: 4.4 })
+      : element('path', { d: `M ${x} ${center - 5.2} l 5.2 5.2 -5.2 5.2 -5.2 -5.2 Z` });
+    symbol.setAttribute('fill', color);
+    symbol.setAttribute('stroke', '#fffdf8');
+    symbol.setAttribute('stroke-width', '1.3');
+    point.append(bar, symbol);
+    if (select) {
+      point.append(element('circle', { cx: x, cy: center, r: 11, fill: 'transparent' }));
+      point.style.cursor = 'pointer';
+      point.addEventListener('click', () => select(record.angle));
+    }
+    return point;
+  }
+
+  function render(svg, width, { recipes, angle, showModel, observations, marks, onSelectAngle }) {
+    const height = Math.round(Math.min(270, Math.max(202, width * 0.38)));
+    const left = 42, right = width - 18, top = 24, bottom = height - 43;
+    const x = setting => left + (right - left) * setting / 180;
+    const y = fraction => bottom - (bottom - top) * fraction;
+    const content = document.createDocumentFragment();
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Detector 1 fraction by analyzer angle, currently ${angle} degrees. ${showModel ? 'Both model curves are visible.' : 'Model curves are hidden.'} ${observations.length} measured settings.`);
+    content.append(element('title', {}, 'Detector 1 response by analyzer angle'));
+
+    for (const percent of [0, 25, 50, 75, 100]) {
+      const row = y(percent / 100);
+      content.append(line(left, row, right, row, { stroke: '#dedad2' }));
+      content.append(label(left - 7, row + 4, percent + '%', 'end'));
+    }
+    for (const setting of [0, 45, 90, 135, 180]) {
+      const column = x(setting);
+      content.append(line(column, top, column, bottom, { stroke: '#e7e3dc', 'stroke-dasharray': '2 4' }));
+      content.append(label(column, bottom + 17, setting + '°'));
+    }
+    content.append(label((left + right) / 2, height - 4, 'Analyzer angle'));
+
+    if (showModel) {
+      recipes.forEach((recipe, i) => {
+        const coordinates = [];
+        for (let setting = 0; setting <= 180; setting++) {
+          const rate = QuantumExplorer.probability(recipe, setting);
+          coordinates.push(`${x(setting).toFixed(2)},${y(rate).toFixed(2)}`);
+        }
+        content.append(element('polyline', {
+          points: coordinates.join(' '), fill: 'none', stroke: colors[i],
+          'stroke-width': i === 0 ? 3.2 : 2.6, 'stroke-dasharray': i === 0 ? 'none' : '6 4',
+          'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+        }));
+      });
+    }
+
+    const cursor = x(angle);
+    content.append(line(cursor, top - 2, cursor, bottom, { stroke: '#615d66', 'stroke-dasharray': '3 4' }));
+    content.append(element('path', { d: `M ${cursor - 4} ${top - 5} h8 l-4 5 Z`, fill: ink }));
+    content.append(label(cursor, 13, angle + '°'));
+
+    if (marks) {
+      const marked = new Set([marks.agree, marks.differ].filter(Number.isFinite));
+      for (const setting of marked) {
+        const isAgreement = setting === marks.agree;
+        const isDifference = setting === marks.differ;
+        const abbreviation = isAgreement && isDifference ? '= ≠' : isAgreement ? '=' : '≠';
+        const marker = label(x(setting), bottom - 5, abbreviation);
+        marker.setAttribute('paint-order', 'stroke');
+        marker.setAttribute('stroke', '#fffdf8');
+        marker.setAttribute('stroke-width', '3');
+        marker.append(element('title', {}, `Marked ${isAgreement && isDifference ? 'agreement and disagreement' : isAgreement ? 'agreement' : 'disagreement'} at ${setting}°`));
+        content.append(marker);
+      }
+    }
+
+    for (const record of observations) {
+      // Separate the two error bars horizontally by a few display pixels while
+      // preserving their exact analyzer setting in the tooltip and notebook.
+      content.append(drawPoint(record, 0, x(record.angle) - 3, y, onSelectAngle));
+      content.append(drawPoint(record, 1, x(record.angle) + 3, y, onSelectAngle));
+    }
+    svg.replaceChildren(content);
+  }
+
+  function chartWidth(svg) {
+    return Math.max(190, Math.round(svg.getBoundingClientRect().width || 360));
+  }
+
+  const resize = typeof ResizeObserver === 'function' && new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      const chart = charts.get(target);
+      const width = chartWidth(target);
+      if (chart && chart.width !== width) {
+        chart.width = width;
+        render(target, width, chart.options);
+      }
+    }
+  });
+
+  function draw(svg, options) {
+    const width = chartWidth(svg);
+    if (resize && !charts.has(svg)) resize.observe(svg);
+    charts.set(svg, { width, options });
+    render(svg, width, options);
+  }
+
+  return Object.freeze({ draw });
+})();
+</script>
+<script>'use strict';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const engine = QuantumExplorer;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const letters = ['a', 'b'];
+  const pairNotes = new Map();
+  const blank = () => ({ recipes: engine.defaultRecipes(), angle: 0, claim: '', marks: { agree: null, differ: null }, records: [] });
+  let state = blank();
+  let prediction = '';
+  let revealed = false;
+  let savedToken = '';
+  let hasWork = false;
+
+  // Save the original inline application before populating controls. A downloaded
+  // notebook can reopen itself on another computer without its original file path.
+  const original = document.documentElement.cloneNode(true);
+  original.querySelector('meta[name="qe-comparison"]')?.remove();
+  original.querySelector('main > nav a, .sq-game-back')?.setAttribute('href', 'https://spookyqubits.com/#collections');
+  original.querySelector('.sq-game-brand')?.setAttribute('href', 'https://spookyqubits.com/');
+  const template = '<!doctype html>\n' + original.outerHTML;
+  const embedded = document.querySelector('meta[name="qe-comparison"]')?.content;
+
+  function svgElement(name, attrs) {
+    const item = document.createElementNS(svgNS, name);
+    Object.entries(attrs).forEach(([key, value]) => item.setAttribute(key, value));
+    return item;
+  }
+
+  const pairKey = (recipes) => JSON.stringify(recipes.map(source => source.angles));
+  const degrees = angle => angle + '°';
+  function describe(recipe) {
+    const angles = recipe.angles.map(degrees);
+    return angles.length === 1 ? 'Always ' + angles[0] : 'Fair coin · ' + angles.join(' or ');
+  }
+
+  function editField(source) {
+    const letter = source.toUpperCase();
+    const box = element('fieldset');
+    box.append(element('legend', 'Source ' + letter));
+    const kind = element('select', undefined, { id: 'qe-kind-' + source });
+    kind.append(element('option', 'One fixed angle', { value: 'fixed' }), element('option', 'Fair coin, two angles', { value: 'mix' }));
+    box.append(element('label', 'Preparation', { for: kind.id }), kind);
+    const inputs = [0, 1].map(index => {
+      const id = 'qe-' + source + '-angle-' + index;
+      const wrap = element('div', undefined, { class: 'qe-field' });
+      const input = element('input', undefined, { id, type: 'number', min: 0, max: 180, step: 'any', required: '' });
+      wrap.append(element('label', (index ? 'Second' : 'First') + ' angle (degrees)', { for: id }), input);
+      box.append(wrap);
+      return input;
+    });
+    function showSecond() {
+      const hidden = kind.value === 'fixed';
+      inputs[1].disabled = hidden;
+      inputs[1].parentElement.hidden = hidden;
+    }
+    kind.addEventListener('change', showSecond);
+    $('qe-recipe-fields').append(box);
+    return {
+      set(recipe) {
+        kind.value = recipe.angles.length === 1 ? 'fixed' : 'mix';
+        inputs[0].value = recipe.angles[0];
+        inputs[1].value = recipe.angles[1] ?? ((recipe.angles[0] + 90) % 180);
+        showSecond();
+      },
+      get() {
+        return { angles: inputs.filter(input => !input.disabled).map(input => input.valueAsNumber) };
+      },
+    };
+  }
+  const fields = letters.map(editField);
+
+  function paintSources() {
+    state.recipes.forEach((recipe, i) => {
+      const letter = letters[i];
+      say('qe-recipe-' + letter, describe(recipe));
+      fields[i].set(recipe);
+      const glyph = $('qe-glyph-' + letter);
+      glyph.replaceChildren(svgElement('circle', { cx: 32, cy: 32, r: 25, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .35, 'stroke-width': 1.5 }));
+      recipe.angles.forEach((angle, index) => {
+        glyph.append(svgElement('path', {
+          d: 'M 11 32 H 53', fill: 'none', stroke: 'currentColor', 'stroke-width': 3,
+          'stroke-dasharray': index ? '4 3' : 'none', 'stroke-linecap': 'round', transform: 'rotate(' + (-angle) + ' 32 32)',
+        }));
+      });
+      glyph.append(svgElement('circle', { cx: 32, cy: 32, r: 3, fill: 'currentColor' }));
+    });
+  }
+
+  for (let angle = 0; angle <= 180; angle += 15) {
+    const tick = svgElement('line', {
+      x1: angle % 45 === 0 ? 150 : 154, x2: 159, y1: 87, y2: 87,
+      transform: 'rotate(' + (-angle) + ' 88 87)', stroke: '#677b73', 'stroke-width': angle % 45 === 0 ? 2 : 1,
+    });
+    $('qe-dial-ticks').append(tick);
+  }
+
+  function observations() {
+    const grouped = new Map();
+    const wanted = pairKey(state.recipes);
+    for (const record of state.records) {
+      if (pairKey(record.recipes) !== wanted) continue;
+      const combined = grouped.get(record.angle) || { angle: record.angle, shots: 0, hits: [0, 0] };
+      combined.shots += record.shots;
+      combined.hits[0] += record.hits[0];
+      combined.hits[1] += record.hits[1];
+      grouped.set(record.angle, combined);
+    }
+    return grouped;
+  }
+
+  function renderBench() {
+    const grouped = observations();
+    const current = grouped.get(state.angle);
+    const predictFirst = $('qe-predict-first').checked;
+    const modelVisible = !predictFirst || revealed;
+    const full = state.records.length >= engine.maxRecords;
+    $('qe-one').disabled = $('qe-fifty').disabled = full || (predictFirst && !prediction);
+    show('qe-prediction-panel', predictFirst);
+    say('qe-angle', degrees(state.angle));
+    $('qe-slider').value = state.angle;
+    $('qe-slider').setAttribute('aria-valuetext', state.angle + ' degrees');
+    $('qe-needle').setAttribute('transform', 'rotate(' + (-state.angle) + ' 88 87)');
+    for (const button of $('qe-quick').children) button.setAttribute('aria-pressed', String(Number(button.dataset.angle) === state.angle));
+    QuantumExplorerPlot.draw($('qe-graph'), {
+      recipes: state.recipes, angle: state.angle, showModel: modelVisible,
+      observations: [...grouped.values()], marks: state.marks, onSelectAngle: setAngle,
+    });
+    say('qe-graph-key', modelVisible
+      ? 'Lines show model predictions. Sampling adds points with 95% uncertainty intervals.'
+      : 'The model curves are covered. Choose a prediction and send photons to reveal them.');
+    letters.forEach((letter, i) => {
+      const odds = 100 * engine.probability(state.recipes[i], state.angle);
+      say('qe-odds-' + letter, modelVisible ? Number(odds.toFixed(1)) + '% predicted' : 'Prediction hidden');
+      const tally = $('qe-count-' + letter);
+      if (current) {
+        tally.replaceChildren(
+          element('span', 'D1: ' + current.hits[i], { 'data-detector': '1', title: 'Detector 1 count' }), ' · ',
+          element('span', 'D2: ' + (current.shots - current.hits[i]), { 'data-detector': '2', title: 'Detector 2 count' }),
+          ' at ' + degrees(state.angle),
+        );
+      } else {
+        tally.textContent = 'No photons measured at ' + degrees(state.angle);
+      }
+    });
+    showMarks();
+    if (full) say('qe-status', 'This notebook is full. Save your comparison and start a new notebook for more trials.');
+  }
+
+  function invalidateSaved() {
+    hasWork = true;
+    savedToken = '';
+    show('qe-share-panel', false);
+    say('qe-notebook-status', '');
+  }
+
+  function resetPrediction() {
+    prediction = '';
+    revealed = false;
+    $('qe-prediction').value = '';
+  }
+
+  function setAngle(angle) {
+    if (angle === state.angle) return;
+    state.angle = angle;
+    invalidateSaved();
+    resetPrediction();
+    say('qe-status', '');
+    renderBench();
+  }
+
+  function setRecipes(recipes) {
+    const oldKey = pairKey(state.recipes);
+    const newKey = pairKey(recipes);
+    if (oldKey === newKey) return;
+    pairNotes.set(oldKey, { claim: state.claim, marks: { ...state.marks } });
+    const note = pairNotes.get(newKey);
+    state.recipes = recipes;
+    state.claim = note?.claim || '';
+    state.marks = note ? { ...note.marks } : { agree: null, differ: null };
+    $('qe-claim').value = state.claim;
+    invalidateSaved();
+    resetPrediction();
+    paintSources();
+  }
+
+  function showMarks() {
+    const captions = [];
+    for (const [key, name] of [['agree', 'Agreement'], ['differ', 'Disagreement']]) {
+      const at = state.marks[key];
+      const active = at === state.angle;
+      $('qe-' + key).setAttribute('aria-pressed', String(active));
+      say('qe-' + key, (active ? 'Unmark ' : 'Mark ') + name.toLowerCase() + ' at ' + degrees(state.angle));
+      if (at !== null) captions.push(name + ' at ' + degrees(at));
+    }
+    say('qe-marks', captions.length ? captions.join(' · ') : 'Mark the angles where you expect agreement or disagreement.');
+  }
+
+  function renderNotebook() {
+    const count = state.records.length;
+    say('qe-batch-count', '· ' + count + (count === 1 ? ' batch' : ' batches'));
+    show('qe-log', count > 0);
+    const rows = state.records.map((record, i) => {
+      const row = element('tr');
+      const setting = element('button', degrees(record.angle), {
+        type: 'button', class: 'secondary', 'aria-label': 'Revisit batch ' + (i + 1) + ' at ' + degrees(record.angle),
+      });
+      setting.addEventListener('click', () => {
+        setRecipes(record.recipes);
+        setAngle(record.angle);
+        renderBench();
+        say('qe-status', 'Showing the sources and setting from batch ' + (i + 1) + '.');
+        $('qe-slider').focus();
+      });
+      const cell = element('th', undefined, { scope: 'row' });
+      cell.append(setting, element('small', 'A: ' + describe(record.recipes[0]) + ' · B: ' + describe(record.recipes[1])));
+      row.append(cell, ...record.hits.map(hit => element('td', hit + ' / ' + record.shots)), element('td', record.prediction || '—'));
+      return row;
+    });
+    $('qe-history-body').replaceChildren(...rows.reverse());
+  }
+
+  function send(shots) {
+    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    const record = engine.sample(state.recipes, state.angle, shots, seed);
+    if ($('qe-predict-first').checked) record.prediction = prediction;
+    state.records.push(record);
+    revealed = true;
+    invalidateSaved();
+    const message = shots === 1
+      ? 'One photon each. A reached detector ' + (record.hits[0] ? 1 : 2) + ', B reached detector ' + (record.hits[1] ? 1 : 2) + '.'
+      : 'Last 50 at ' + degrees(state.angle) + ' · detector 1 counted ' + record.hits[0] + ' from A and ' + record.hits[1] + ' from B.';
+    say('qe-status', message);
+    renderBench();
+    renderNotebook();
+    if (shots === 1) {
+      letters.forEach((letter, i) => {
+        const detector = record.hits[i] ? '1' : '2';
+        $('qe-count-' + letter).querySelector('[data-detector="' + detector + '"]').classList.add('qe-hit');
+      });
+    }
+  }
+
+  function replaceNotebook(next) {
+    state = next;
+    pairNotes.clear();
+    savedToken = '';
+    hasWork = false;
+    $('qe-claim').value = state.claim;
+    $('qe-predict-first').checked = false;
+    resetPrediction();
+    show('qe-share-panel', false);
+    $('qe-edit').open = false;
+    say('qe-status', '');
+    paintSources();
+    renderBench();
+    renderNotebook();
+  }
+
+  function tokenFrom(text) {
+    const str = text.trim();
+    const at = str.indexOf('#qe=');
+    return at < 0 ? str : str.slice(at + 4);
+  }
+
+  function importComparison(token, opening = false) {
+    const restored = engine.decodeShare(token);
+    if (!restored) {
+      $('qe-notebook').open = true;
+      say('qe-notebook-status', 'This comparison could not be read. Copy the whole link or code and try again.');
+      return;
+    }
+    if (!opening && hasWork && !window.confirm('Replace this open notebook with the saved comparison?')) return;
+    replaceNotebook(restored);
+    $('qe-notebook').open = true;
+    $('qe-import').value = '';
+    say('qe-notebook-status', 'Saved comparison opened. Each new batch uses fresh photons.');
+    if (!opening) updateAddress('#qe=' + token);
+  }
+
+  function updateAddress(hash) {
+    try {
+      const url = new URL(location.href);
+      url.hash = hash;
+      history.replaceState(null, '', url.href);
+    } catch {
+      // Some file viewers do not allow rewriting their address bar.
+    }
+  }
+
+  function saveComparison() {
+    savedToken = engine.encodeShare(state);
+    const fragment = '#qe=' + savedToken;
+    updateAddress(fragment);
+    const isWeb = ['http:', 'https:'].includes(location.protocol);
+    const url = new URL(location.href);
+    url.hash = fragment;
+    $('qe-share-text').value = isWeb ? url.href : savedToken;
+    say('qe-share-label', isWeb ? 'Comparison link' : 'Portable comparison code');
+    say('qe-copy', isWeb ? 'Copy link' : 'Copy code');
+    say('qe-share-help', isWeb
+      ? 'Anyone with access to this site can reopen the link. The downloaded HTML also works offline.'
+      : 'Send the downloaded HTML to open this experiment offline, or paste the code into another copy of Quantum Explorer.');
+    show('qe-share-panel', true);
+    say('qe-notebook-status', 'Comparison saved with your claim, marked angles and recorded batches.');
+    hasWork = false;
+  }
+
+  async function copyShare() {
+    const field = $('qe-share-text');
+    try {
+      await navigator.clipboard.writeText(field.value);
+      say('qe-notebook-status', 'Copied to clipboard.');
+    } catch {
+      field.focus();
+      field.select();
+      say('qe-notebook-status', 'The comparison is selected. Use Copy on your device.');
+    }
+  }
+
+  function download() {
+    const html = template.replace('<head>', '<head><meta name="qe-comparison" content="' + savedToken + '">');
+    const href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    const link = element('a', undefined, { href, download: 'quantum-explorer-experiment.html' });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 2000);
+  }
+
+  on('qe-slider', 'input', e => setAngle(e.target.valueAsNumber));
+  on('qe-quick', 'click', e => {
+    const button = e.target.closest('button[data-angle]');
+    if (button) setAngle(Number(button.dataset.angle));
+  });
+  function turnDial(e) {
+    const dial = $('qe-dial');
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(dial.getScreenCTM().inverse());
+    if (Math.hypot(pt.x - 88, pt.y - 87) < 5) return;
+    const angle = Math.atan2(Math.max(0, 87 - pt.y), pt.x - 88) * 180 / Math.PI;
+    setAngle(Math.round(angle * 2) / 2);
+  }
+  on('qe-dial', 'pointerdown', e => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    turnDial(e);
+  });
+  on('qe-dial', 'pointermove', e => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) turnDial(e);
+  });
+  on('qe-predict-first', 'change', () => {
+    resetPrediction();
+    say('qe-status', '');
+    renderBench();
+  });
+  on('qe-prediction', 'change', e => {
+    prediction = e.target.value;
+    renderBench();
+  });
+  on('qe-edit-form', 'submit', e => {
+    e.preventDefault();
+    setRecipes(fields.map(field => field.get()));
+    $('qe-edit').open = false;
+    say('qe-status', 'Source recipes applied. Earlier batches keep their original recipes in the notebook.');
+    renderBench();
+  });
+  click('qe-cancel-edit', () => { paintSources(); $('qe-edit').open = false; });
+  click('qe-one', () => send(1));
+  click('qe-fifty', () => send(50));
+  on('qe-claim', 'input', e => { state.claim = e.target.value; invalidateSaved(); });
+  for (const key of ['agree', 'differ']) {
+    click('qe-' + key, () => {
+      state.marks[key] = state.marks[key] === state.angle ? null : state.angle;
+      invalidateSaved();
+      renderBench();
+    });
+  }
+  click('qe-save', saveComparison);
+  click('qe-copy', copyShare);
+  click('qe-download', download);
+  on('qe-import-form', 'submit', e => { e.preventDefault(); importComparison(tokenFrom($('qe-import').value)); });
+  click('qe-new', () => {
+    if (hasWork && !window.confirm('Start a new notebook and discard these unsaved changes?')) return;
+    replaceNotebook(blank());
+    updateAddress('');
+    say('qe-notebook-status', 'New notebook started.');
+  });
+  replaceNotebook(state);
+  if (location.hash.startsWith('#qe=')) importComparison(tokenFrom(location.hash), true);
+  else if (embedded) importComparison(embedded, true);
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#qe=')) importComparison(tokenFrom(location.hash));
+  });
+});
+</script>
+<script>'use strict';
+
+const FilterBench = ((explorer, random) => {
+  function model(angles) {
+    if (!Array.isArray(angles) || angles.length < 2 || angles.length > 5) {
+      throw new RangeError('Choose two to five filters.');
+    }
+    const settings = Array.from(angles);
+    // A transmitted photon leaves each ideal polarizer in that filter's state.
+    const conditional = settings.map((angle, i) =>
+      explorer.probability({ angles: [i === 0 ? 0 : settings[i - 1]] }, angle));
+    let transmission = 1;
+    const after = conditional.map(chance => {
+      transmission *= chance;
+      return transmission;
+    });
+    return { angles: settings, conditional, after, transmission };
+  }
+
+  function sample(angles, shots, seed) {
+    if (!Number.isInteger(shots) || shots < 1 || shots > 10000) {
+      throw new RangeError('Send between 1 and 10,000 photons.');
+    }
+    const { after } = model(angles);
+    const draw = random.create(seed);
+    const absorbed = Array(after.length).fill(0);
+    let reached = 0;
+    let firstStop = null;
+    for (let i = 0; i < shots; i++) {
+      // The survival thresholds decrease along the bench. Each random number
+      // picks one terminal outcome, giving filter j probability after[j-1] − after[j].
+      const outcome = draw();
+      const stop = after.findIndex(survival => outcome >= survival);
+      if (stop === -1) {
+        reached++;
+      } else {
+        absorbed[stop]++;
+        if (i === 0) firstStop = stop;
+      }
+    }
+    return { shots, seed, absorbed, reached, firstStop };
+  }
+
+  return Object.freeze({ model, sample });
+})(
+  typeof module === 'object' && module.exports ? require('./quantum-explorer-engine.js') : QuantumExplorer,
+  typeof module === 'object' && module.exports ? require('./lab-random.js') : LabRandom,
+);
+
+if (typeof module === 'object' && module.exports) module.exports = FilterBench;
+</script>
+<script>'use strict';
+
+const FilterBenchScene = (() => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const views = new WeakMap();
+  let nextId = 0;
+
+  function node(tag, attributes = {}, text) {
+    const item = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attributes)) item.setAttribute(key, value);
+    if (text !== undefined) item.textContent = text;
+    return item;
+  }
+
+  function path(d, fill, stroke = 'none', width = 1) {
+    return node('path', { d, fill, stroke, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  }
+
+  function ellipse(cx, cy, rx, ry, fill, stroke = 'none', width = 1) {
+    return node('ellipse', { cx, cy, rx, ry, fill, stroke, 'stroke-width': width });
+  }
+
+  function label(x, y, text, size, fill = '#dbe3de') {
+    return node('text', {
+      x, y, 'text-anchor': 'middle', 'font-size': size, fill,
+      'font-family': '"Avenir Next", Avenir, system-ui, sans-serif', 'font-weight': 650,
+    }, text);
+  }
+
+  function gradient(defs, tag, id, colors, attrs = {}) {
+    const grad = node(tag, { id, ...attrs });
+    colors.forEach(([offset, color, opacity = 1]) => {
+      grad.append(node('stop', { offset, 'stop-color': color, 'stop-opacity': opacity }));
+    });
+    defs.append(grad);
+    return 'url(#' + id + ')';
+  }
+
+  function geometry(svg, angles) {
+    const width = Math.round(Math.max(284, Math.min(1040, svg.getBoundingClientRect().width || 720)));
+    const compact = width < 490;
+    const height = compact ? 174 : Math.min(243, 190 + Math.round((width - 490) * .12));
+    const y = height * .45;
+    const scale = compact ? .72 : Math.min(1.18, width / 595);
+    const source = 40 * scale + 5;
+    const screen = width - source + 1;
+    const start = source + 37 * scale;
+    const end = screen - 17 * scale;
+    const margin = compact ? 28 : width * .055;
+    const first = start + margin;
+    const last = end - margin;
+    const gap = (last - first) / Math.max(1, angles.length - 1);
+    const centers = angles.map((_, i) => angles.length === 1 ? (first + last) / 2 : first + i * gap);
+    const rx = Math.max(8.5, Math.min(compact ? 16 : 25, gap * .33));
+    const ry = (compact ? 27 : 36) * Math.min(1, gap / 32);
+    return { width, height, y, scale, source, screen, start, end, centers, rx, ry, compact, rail: y + 51 * scale };
+  }
+
+  function lamp(x, y, scale, rail) {
+    const group = node('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + scale + ')' });
+    const edge = '#28343e';
+    const foot = (rail - y) / scale;
+    group.append(
+      path('M-12 13 H3 V' + (foot - 4) + ' H-12 Z', '#85999b', edge, 2),
+      path('M-23 ' + (foot - 5) + ' h37 l5 6 h-48 Z', '#c8bcaa', edge, 1.8),
+      path('M-33 0 Q-26 -6 -27 -23 C-28 -38 -21 -48 -8 -47 C5 -47 11 -36 10 -23 Q10 -13 15 -8 Q9 -4 5 -8 Q1 -2 -5 -6 Q-11 0 -16 -4 Q-23 3 -27 -2 Q-29 2 -33 0Z', '#fff3dd', edge, 2.1),
+      ellipse(-9, -29, 2, 2.7, edge), ellipse(3, -28, 2, 2.7, edge),
+      path('M-6 -23 q3 4 6 0', 'none', edge, 1.6),
+      ellipse(-14, -24, 3, 1.8, '#e9a5a4'),
+      path('M-22 -8 H12 V12 H-22 Q-27 12 -27 7 V-3 Q-27 -8 -22 -8Z', '#d67462', edge, 2),
+      path('M-26 6 H12 V12 H-22 Q-26 12 -26 6Z', '#b65e56'),
+      path('M10 -8 H20 L29 -14 H34 V14 H29 L20 8 H10Z', '#e6bb78', edge, 2),
+      ellipse(34, 0, 4, 13, '#ffe6a1', edge, 1.6),
+      ellipse(35, 0, 1.6, 8, '#fff6c2'),
+      path('M-17 -10 q-2 -8 3 -8 q5 0 6 8', '#fff3dd', edge, 1.6),
+      path('M-21 0 h9 m-9 4 h7', 'none', '#843f3e', 1.5),
+    );
+    return group;
+  }
+
+  // Mix radiances in linear RGB; alpha interpolation in sRGB would make
+  // useful intermediate transmissions look almost as dark as a blocked beam.
+  function screenColor(t) {
+    const dark = [50, 63, 72], lit = [255, 235, 151];
+    const components = dark.map((level, i) => Math.round(
+      255 * (((1 - t) * (level / 255) ** 2.2 + t * (lit[i] / 255) ** 2.2) ** (1 / 2.2)),
+    ));
+    return 'rgb(' + components.join(',') + ')';
+  }
+
+  function receiver(x, y, s, rail, transmission, halo) {
+    const g = node('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + s + ')' });
+    const foot = (rail - y) / s;
+    const ghost = 'M-23 17 C-20 11 -23 0 -22 -12 C-22 -28 -13 -37 0 -37 C14 -37 22 -27 22 -13 V5 Q22 14 27 22 Q19 28 12 20 Q6 28 0 21 Q-8 29 -14 21 Q-18 24 -25 22Z';
+    g.append(
+      path('M-4 12 H4 V' + (foot - 3) + ' H-4Z', '#809497', '#24303d', 2),
+      path('M-16 ' + (foot - 5) + ' h31 l4 6 h-40Z', '#b9b3a7', '#29323b', 1.7),
+    );
+    if (transmission > 0) {
+      const glow = ellipse(0, -3, 49, 54, halo);
+      glow.setAttribute('opacity', Math.sqrt(transmission));
+      g.append(glow);
+    }
+    const backing = path(ghost, '#202d38', '#16252c', 3);
+    backing.setAttribute('transform', 'translate(3 2)');
+    g.append(backing, path(ghost, screenColor(transmission), '#adb7a8', 1.6));
+    const face = transmission > .08 ? '#3d403e' : '#93a39e';
+    g.append(ellipse(-8, -13, 2.1, 3, face), ellipse(7, -13, 2.1, 3, face));
+    g.append(path('M-4 -5 q4 4.5 8 -.5', 'none', face, 1.6));
+    if (transmission > 0) {
+      const shine = path('M-16 -17 q1 -9 7 -13', 'none', '#fff5c8', 2.3);
+      shine.setAttribute('opacity', Math.sqrt(transmission));
+      g.append(shine);
+    }
+    return g;
+  }
+
+  function tile(x, index, model, geom) {
+    const { y, rx, ry, rail, compact } = geom;
+    const angle = model.angles[index];
+    const selected = model.selected === index;
+    const entry = index === 0, exit = index === model.angles.length - 1;
+    const hue = entry ? '#9cd8c9' : exit ? '#c8b5dc' : '#f6c28d';
+    const depth = entry ? '#578f8c' : exit ? '#92809d' : '#b58260';
+    const ink = '#283641';
+    const g = node('g', {
+      transform: 'translate(' + x + ' 0)', 'data-filter-index': index,
+    });
+    g.append(node('title', {}, (entry ? 'Fixed entrance' : exit ? 'Fixed exit' : 'Middle') + ' filter at ' + angle + ' degrees'));
+    g.append(
+      path('M-3 ' + (y + ry - 1) + ' H3 V' + (rail - 2) + ' H-3Z', '#a1a9a3', ink, 1.3),
+      path('M-9 ' + (rail - 4) + ' h18 l4 5 h-26Z', depth, ink, 1.3),
+    );
+    if (selected) {
+      g.append(node('ellipse', { cx: 0, cy: y, rx: rx + 5, ry: ry + 5, stroke: '#ffdc99',
+        'stroke-width': 1.35, 'stroke-dasharray': '3 4', fill: 'none' }));
+    }
+    g.append(ellipse(2.6, y + .8, rx + 1, ry + 1, depth, ink, 1.5));
+    g.append(ellipse(0, y, rx, ry, hue, ink, 1.7));
+    g.append(ellipse(0, y, rx * .77, ry * .79, '#304b57', depth, 1));
+    const rad = angle * Math.PI / 180;
+    const ux = Math.cos(rad), uy = -Math.sin(rad);
+    for (const t of [-.68, -.35, 0, .35, .68]) {
+      const reach = Math.sqrt(1 - t * t);
+      const x1 = (-ux * reach - uy * t) * rx * .72;
+      const y1 = (-uy * reach + ux * t) * ry * .73 + y;
+      const x2 = (ux * reach - uy * t) * rx * .72;
+      const y2 = (uy * reach + ux * t) * ry * .73 + y;
+      g.append(path('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, 'none', t === 0 ? '#fff2cf' : hue, t === 0 ? 2.4 : 1.05));
+    }
+    g.append(ellipse(ux * rx * .88, y + uy * ry * .9, 1.8, 1.8, '#8b4946'));
+    g.append(label(0, rail + 19, angle + '°', compact ? 11 : 14, selected ? '#ffdfa3' : '#e2e3df'));
+    if (model.onSelect && !entry && !exit) {
+      g.append(node('rect', { x: -Math.max(13, rx), y: y - ry - 6,
+        width: 2 * Math.max(13, rx), height: rail + 24 - y + ry, fill: 'transparent' }));
+      g.style.cursor = 'pointer';
+      g.addEventListener('click', () => model.onSelect(index));
+    }
+    return g;
+  }
+
+  function drawScene(svg, view) {
+    const model = view.model;
+    const g = view.geom = geometry(svg, model.angles);
+    const { width, height, y, source, screen, start, end, centers, scale, rail, compact } = g;
+    const content = document.createDocumentFragment();
+    const defs = node('defs');
+    content.append(defs);
+    const sky = gradient(defs, 'linearGradient', view.id + '-back', [
+      ['0%', '#2b3445'], ['64%', '#222e3d'], ['100%', '#1c2835'],
+    ], { x1: 0, y1: 0, x2: 1, y2: 1 });
+    const halo = gradient(defs, 'radialGradient', view.id + '-halo', [
+      ['0%', '#ffe79c', .96], ['50%', '#fbd87e', .42], ['100%', '#ffcf88', 0],
+    ]);
+    content.append(node('rect', { width, height, fill: sky }));
+    content.append(path('M0 ' + (rail + 3) + 'H' + width + 'V' + height + 'H0Z', '#273240'));
+    content.append(path('M0 ' + (rail + 4) + 'H' + width, 'none', '#667371', .8));
+    content.append(path('M0 ' + (rail + 7) + 'H' + width, 'none', '#3a4853', 1));
+    const benchEnd = width - 19;
+    for (let x = 21; x <= benchEnd; x += 19) {
+      content.append(path('M' + x + ' ' + (rail + 4) + 'v3', 'none', '#788681', .7));
+    }
+    const stops = [start, ...centers, end];
+    const after = model.after;
+    stops.slice(0, -1).forEach((left, i) => {
+      const power = i === 0 ? 1 : after[i - 1];
+      if (power <= 0) return;
+      const segment = 'M' + left + ' ' + y + ' H' + stops[i + 1];
+      const thickness = compact ? 8 : 13;
+      const soft = path(segment, 'none', '#ffbe63', thickness);
+      soft.setAttribute('opacity', .16 * Math.sqrt(power));
+      const light = path(segment, 'none', '#ffcf7c', 4);
+      light.setAttribute('opacity', Math.sqrt(power) * .72);
+      const core = path(segment, 'none', '#fff5bd', 1.6);
+      core.setAttribute('opacity', Math.sqrt(power));
+      content.append(soft, light, core);
+    });
+    if (centers.length === 2) {
+      const mid = (centers[0] + centers[1]) / 2;
+      const socket = node('g', { 'data-empty-slot': '' });
+      socket.append(ellipse(mid, rail - 1, 11, 3.2, '#17222e', '#69787b', 1));
+      if (model.onInsert) {
+        const placeholder = node('ellipse', { cx: mid, cy: y, rx: g.rx, ry: g.ry, stroke: '#8a9498',
+          fill: '#2d3845', 'fill-opacity': .4, 'stroke-dasharray': '3 5' });
+        socket.append(placeholder, path('M' + (mid - 5) + ' ' + y + 'h10m-5 -5v10', 'none', '#ecdfba', 2));
+        socket.append(node('rect', { x: mid - g.rx - 3, y: y - g.ry, width: g.rx * 2 + 6, height: g.ry * 2, fill: 'transparent' }));
+        socket.prepend(node('title', {}, 'Insert a filter'));
+        socket.style.cursor = 'pointer';
+        socket.addEventListener('click', model.onInsert);
+      }
+      content.append(socket);
+    }
+    content.append(lamp(source, y, scale, rail));
+    centers.forEach((x, i) => content.append(tile(x, i, model, g)));
+    content.append(receiver(screen, y, scale, rail, model.transmission, halo));
+    content.append(label(source, rail + 19, 'Source', compact ? 11 : 13));
+    content.append(label(screen, rail + 19, 'Screen', compact ? 11 : 13));
+    view.overlay = node('g', { 'pointer-events': 'none', 'aria-hidden': 'true' });
+    content.append(view.overlay);
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'A horizontal photon source, filters at ' + model.angles.join(', ') +
+      ' degrees, and a ghost-shaped screen. ' + Number((model.transmission * 100).toFixed(1)) + '% expected to reach the screen.');
+    svg.replaceChildren(content);
+  }
+
+  const observer = typeof ResizeObserver === 'function' && new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      const view = views.get(target);
+      if (view && geometry(target, view.model.angles).width !== view.geom.width) draw(target, view.model);
+    }
+  });
+
+  function draw(svg, model) {
+    let view = views.get(svg);
+    if (!view) {
+      view = { id: 'filter-scene-' + (++nextId), frame: 0 };
+      views.set(svg, view);
+      if (observer) observer.observe(svg);
+    }
+    cancelAnimationFrame(view.frame);
+    view.model = model;
+    drawScene(svg, view);
+  }
+
+  function fire(svg, model, result) {
+    if (!views.has(svg)) draw(svg, model);
+    const view = views.get(svg);
+    cancelAnimationFrame(view.frame);
+    const { start, centers, screen, y } = view.geom;
+    const hitScreen = result.firstStop === null;
+    const target = hitScreen ? screen : centers[result.firstStop];
+    const color = hitScreen ? '#fff3a7' : '#f6ad91';
+    const ring = ellipse(target, y, 8, 8, 'none', color, 2.5);
+    const spot = ellipse(start, y, 4.5, 4.5, '#fff4c0', '#eca245', 2);
+    view.overlay.replaceChildren(spot);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      spot.setAttribute('cx', target);
+      view.overlay.append(ring);
+      return;
+    }
+    const duration = 250 + 450 * (target - start) / (screen - start);
+    const origin = performance.now();
+    function animate(now) {
+      const elapsed = now - origin;
+      const progress = Math.min(1, elapsed / duration);
+      spot.setAttribute('cx', start + (target - start) * progress);
+      if (progress === 1) {
+        if (!ring.parentNode) view.overlay.append(ring);
+        const fade = Math.min(1, (elapsed - duration) / 450);
+        ring.setAttribute('rx', 6 + 13 * fade);
+        ring.setAttribute('ry', 6 + 13 * fade);
+        ring.setAttribute('opacity', 1 - fade);
+        spot.setAttribute('opacity', 1 - fade);
+        if (fade === 1) { view.overlay.replaceChildren(); return; }
+      }
+      view.frame = requestAnimationFrame(animate);
+    }
+    view.frame = requestAnimationFrame(animate);
+  }
+
+  return Object.freeze({ draw, fire });
+})();
+</script>
+<script>'use strict';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const el = name => document.getElementById('fb-' + name);
+  let middle = [];
+  let selection = 0;
+  let pinned = null;
+  const trials = new Map();
+  const angles = () => [0, ...middle, 90];
+  const signature = () => middle.join(',');
+  const percent = value => Number((100 * value).toFixed(2)) + '%';
+  const order = values => values.map(value => value + '°').join(' → ');
+  const counts = () => trials.get(signature()) || { hits: 0, total: 0 };
+
+  function add() {
+    if (middle.length >= 3) return;
+    middle.push(0);
+    selection = middle.length - 1;
+    changed();
+    el('rotation').focus({ preventScroll: true });
+  }
+
+  function select(index) {
+    if (index < 1 || index > middle.length) return;
+    selection = index - 1;
+    render();
+    el('rotation').focus({ preventScroll: true });
+  }
+
+  function sceneModel() {
+    return { ...FilterBench.model(angles()), selected: middle.length ? selection + 1 : null, onSelect: select, onInsert: add };
+  }
+
+  function render() {
+    const model = sceneModel();
+    FilterBenchScene.draw(el('scene'), model);
+    el('lamp').textContent = model.transmission === 0 ? 'Screen dark' : 'Screen lit';
+    el('prompt').textContent = middle.length === 0
+      ? 'Two crossed filters block the light. Can you light the ghost while both end filters stay put?'
+      : model.transmission === 0 ? 'The end filter still blocks the light. Turn a middle filter and watch the screen.'
+      : model.transmission <= .25 ? 'You let light through. Can you make the ghost brighter with another filter?'
+      : 'Pin your setup, then try a different order. Which one lights the ghost more often?';
+    el('add').disabled = middle.length >= 3;
+    el('editor').hidden = !middle.length;
+    el('parts').replaceChildren(...middle.map((angle, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'fb-part';
+      button.textContent = 'Filter ' + (index + 1);
+      button.setAttribute('aria-pressed', String(index === selection));
+      button.addEventListener('click', () => select(index + 1));
+      return button;
+    }));
+    if (middle.length) {
+      el('angle-label').textContent = 'Rotate filter ' + (selection + 1);
+      el('rotation').value = middle[selection];
+      el('rotation').setAttribute('aria-valuetext', middle[selection] + ' degrees');
+      el('angle').textContent = middle[selection] + '°';
+      el('left').disabled = selection === 0;
+      el('right').disabled = selection === middle.length - 1;
+    }
+    const { hits, total } = counts();
+    el('count').textContent = total ? hits + ' of ' + total + ' reached the screen with this setup.' : 'No photons sent with this setup.';
+    el('model').textContent = order(model.angles) + ' gives ' + percent(model.transmission) + ' predicted transmission.';
+    el('pinned').hidden = !pinned;
+    if (pinned) {
+      el('pinned').textContent = 'Pinned ' + order(pinned.angles) + ' · ' + percent(pinned.transmission) + ' predicted. Current setup · ' + percent(model.transmission) + ' predicted.';
+    }
+  }
+
+  function changed() {
+    el('share-box').hidden = true;
+    if (location.hash.startsWith('#filters=')) {
+      try { history.replaceState(null, '', '#filters'); } catch {}
+    }
+    render();
+  }
+
+  function move(by) {
+    const next = selection + by;
+    if (next < 0 || next >= middle.length) return;
+    [middle[selection], middle[next]] = [middle[next], middle[selection]];
+    selection = next;
+    changed();
+    el('rotation').focus({ preventScroll: true });
+  }
+
+  function send(shots) {
+    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    const result = FilterBench.sample(angles(), shots, seed);
+    const { hits, total } = counts();
+    trials.set(signature(), { hits: hits + result.reached, total: total + shots });
+    render();
+    FilterBenchScene.fire(el('scene'), sceneModel(), result);
+  }
+
+  function loadShared() {
+    if (!location.hash.startsWith('#filters=')) return;
+    const value = location.hash.slice(9);
+    const pieces = value ? value.split(',') : [];
+    if (pieces.length > 3 || pieces.some(s => !/^\d{1,3}(?:\.5)?$/.test(s) || Number(s) > 180)) return;
+    middle = pieces.map(Number);
+    selection = 0;
+    el('share-box').hidden = true;
+    render();
+  }
+
+  el('add').addEventListener('click', add);
+  el('one').addEventListener('click', () => send(1));
+  el('batch').addEventListener('click', () => send(100));
+  el('rotation').addEventListener('input', event => { middle[selection] = Number(event.target.value); changed(); });
+  el('remove').addEventListener('click', () => {
+    middle.splice(selection, 1);
+    selection = Math.max(0, Math.min(selection, middle.length - 1));
+    changed();
+    el(middle.length ? 'rotation' : 'add').focus({ preventScroll: true });
+  });
+  el('left').addEventListener('click', () => move(-1));
+  el('right').addEventListener('click', () => move(1));
+  el('pin').addEventListener('click', () => { pinned = FilterBench.model(angles()); render(); });
+  el('share').addEventListener('click', () => {
+    const fragment = '#filters=' + signature();
+    const url = new URL(location.protocol === 'file:' ? 'https://spookyqubits.com/quantum-explorer/' : location.href);
+    url.hash = fragment;
+    try { history.replaceState(null, '', fragment); } catch {}
+    el('url').value = url.href;
+    el('share-box').hidden = false;
+    el('url').select();
+  });
+  window.addEventListener('hashchange', loadShared);
+  window.addEventListener('explorer-panel', event => { if (event.detail === 'filters') render(); });
+  render();
+  loadShared();
+});
+</script>
+<script>'use strict';
+
+const BellGame = ((random) => {
+  function initial() {
+    return { mode: 'classical', bits: [0, 0, 0, 0], angles: [0, 45, 0, 0], visibility: 1 };
+  }
+
+  function checked(setup) {
+    if (!setup || !['classical', 'entangled'].includes(setup.mode) ||
+        !Array.isArray(setup.bits) || setup.bits.length !== 4 ||
+        !Array.from(setup.bits).every(bit => bit === 0 || bit === 1) ||
+        !Array.isArray(setup.angles) || setup.angles.length !== 4 ||
+        !Array.from(setup.angles).every(angle => Number.isFinite(angle) && Math.abs(angle) <= 90) ||
+        !Number.isFinite(setup.visibility) || setup.visibility < 0 || setup.visibility > 1) {
+      throw new RangeError('Choose four answer bits, four angles between −90° and 90°, and a visibility from 0 to 1.');
+    }
+    return setup;
+  }
+
+  function matchChance(alpha, beta, visibility) {
+    // |Φ+⟩ with linear analyzers. White noise has independent, fair answers.
+    const difference = Math.abs(alpha - beta) % 180;
+    if (difference === 45 || difference === 135) return 0.5;
+    return (1 + visibility * Math.cos(difference * Math.PI / 90)) / 2;
+  }
+
+  function model(setup) {
+    const { mode, bits, angles, visibility } = checked(setup);
+    const cases = Array.from({ length: 4 }, (_, i) => {
+      const x = i >> 1;
+      const y = i % 2;
+      const same = mode === 'classical'
+        ? Number(bits[x] === bits[2 + y])
+        : matchChance(angles[x], angles[2 + y], visibility);
+      const win = x && y ? 1 - same : same;
+      return { x, y, same, win };
+    });
+    return { cases, win: cases.reduce((sum, pair) => sum + pair.win, 0) / 4 };
+  }
+
+  function sample(setup, rounds, seed) {
+    if (!Number.isInteger(rounds) || rounds < 1 || rounds > 100000) {
+      throw new RangeError('Play between 1 and 100,000 rounds per batch.');
+    }
+    const { cases } = model(setup);
+    const switchA = random.create(seed, 0);
+    const switchB = random.create(seed, 1);
+    const fairAnswer = random.create(seed, 2);
+    const pairOutcome = random.create(seed, 3);
+    const counts = cases.map(() => ({ played: 0, won: 0 }));
+    let won = 0;
+    let last;
+    for (let i = 0; i < rounds; i++) {
+      const x = Number(switchA() >= 0.5);
+      const y = Number(switchB() >= 0.5);
+      const index = x * 2 + y;
+      let a, b;
+      if (setup.mode === 'classical') {
+        a = setup.bits[x];
+        b = setup.bits[2 + y];
+      } else {
+        // Sample a joint distribution. Both local marginals are unbiased.
+        a = Number(fairAnswer() >= 0.5);
+        b = pairOutcome() < cases[index].same ? a : 1 - a;
+      }
+      const win = (a ^ b) === (x & y);
+      counts[index].played++;
+      counts[index].won += Number(win);
+      won += Number(win);
+      last = { x, y, a, b, win };
+    }
+    return { rounds, won, counts, last };
+  }
+
+  function encode(setup) {
+    const { mode, bits, angles, visibility } = checked(setup);
+    return ['1', mode === 'classical' ? 'c' : 'e', bits.join(''), ...angles, visibility].join(',');
+  }
+
+  function decode(token) {
+    if (typeof token !== 'string' || token.length > 160) return null;
+    const parts = token.split(',');
+    if (parts.length !== 8 || parts[0] !== '1' || !['c', 'e'].includes(parts[1]) ||
+        !/^[01]{4}$/.test(parts[2]) || !parts.slice(3).every(s => /^-?\d+(\.\d+)?(e[+-]?\d+)?$/.test(s))) return null;
+    try {
+      return checked({
+        mode: parts[1] === 'e' ? 'entangled' : 'classical',
+        bits: Array.from(parts[2], Number), angles: parts.slice(3, 7).map(Number),
+        visibility: Number(parts[7]),
+      });
+    } catch { return null; }
+  }
+
+  return Object.freeze({ initial, model, sample, encode, decode, matchChance });
+})(typeof module === 'object' && module.exports ? require('./lab-random.js') : LabRandom);
+
+if (typeof module === 'object' && module.exports) module.exports = BellGame;
+</script>
+<script>'use strict';
+
+const BellMap = (() => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const charts = new WeakMap();
+  const limit = .75;
+  const edge = '#6b354b';
+  const paper = '#fffdf8';
+  const ink = '#353648';
+  const ticks = [-90, -45, 0, 45, 90];
+  const size = 181;
+  const ramp = [
+    [0, [47, 47, 80]], [.3, [121, 140, 183]], [.5, [151, 196, 189]],
+    [.65, [208, 225, 188]], [.75, [254, 229, 156]], [.86, [243, 169, 76]], [1, [186, 91, 55]],
+  ];
+  let sequence = 0;
+
+  function svgNode(name, attrs, text) {
+    const el = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function label(x, y, text, anchor = 'middle', bold = false) {
+    return svgNode('text', { x, y, 'text-anchor': anchor, 'font-size': 12, 'font-weight': bold ? 660 : 480, fill: ink }, text);
+  }
+
+  function line(x1, y1, x2, y2, attrs) {
+    return svgNode('line', { x1, y1, x2, y2, ...attrs });
+  }
+
+  function signed(a) {
+    return (a > 0 ? '+' : a < 0 ? '−' : '') + Math.abs(a) + '°';
+  }
+
+  const palette = Array.from({ length: 1001 }, (_, i) => {
+    const p = i / 1000;
+    let upper = 1;
+    while (upper < ramp.length - 1 && p > ramp[upper][0]) upper++;
+    const [a, from] = ramp[upper - 1], [b, to] = ramp[upper];
+    return [...from.map((v, k) => Math.round(v + (to[k] - v) * (p - a) / (b - a))), 255];
+  });
+
+  // Marching squares locates the 75% line between the sampled angle pairs.
+  function boundary(field) {
+    const paths = [];
+    for (let y = 0; y < size - 1; y++) {
+      for (let x = 0; x < size - 1; x++) {
+        const i = y * size + x;
+        const values = [field[i], field[i + 1], field[i + 1 + size], field[i + size]];
+        const above = values.map(v => v > limit + 1e-12);
+        if (above.every(v => v === above[0])) continue;
+        const vertices = [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]];
+        const cuts = [];
+        for (let j = 0; j < 4; j++) {
+          const k = (j + 1) % 4;
+          if (above[j] === above[k]) continue;
+          const t = (limit - values[j]) / (values[k] - values[j]);
+          cuts.push(vertices[j].map((v, axis) => (v + t * (vertices[k][axis] - v)).toFixed(3)).join(' '));
+        }
+        if (cuts.length === 4 && above[0] !== (values.reduce((a, b) => a + b) / 4 > limit)) {
+          cuts.unshift(cuts.pop());
+        }
+        for (let j = 0; j < cuts.length; j += 2) paths.push('M' + cuts[j] + 'L' + cuts[j + 1]);
+      }
+    }
+    return paths.join('');
+  }
+
+  function landscape(a0, b0, visibility) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.createImageData(size, size);
+    const field = new Float64Array(size * size);
+    const same = (a, b) => BellGame.matchChance(a, b, visibility);
+    const same00 = same(a0, b0);
+    const same10 = Array.from({ length: size }, (_, x) => same(x - 90, b0));
+    const same01 = Array.from({ length: size }, (_, y) => same(a0, 90 - y));
+    // At whole-degree grid points A1 − B1 ranges from −180 to +180.
+    const same11 = Array.from({ length: 361 }, (_, d) => same(d - 180, 0));
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const i = y * size + x;
+        const p = (same00 + same01[y] + same10[x] + 1 - same11[x + y]) / 4;
+        field[i] = p;
+        pixels.data.set(palette[Math.round(p * 1000)], i * 4);
+      }
+    }
+    ctx.putImageData(pixels, 0, 0);
+    return { image: canvas.toDataURL(), contour: boundary(field) };
+  }
+
+  function plot(chart) {
+    const { svg, options, id, field } = chart;
+    const { angles, visibility } = options;
+    const width = chart.width = Math.max(250, Math.min(830, Math.round(svg.getBoundingClientRect().width || 470)));
+    const height = Math.round(Math.min(360, Math.max(254, width * .57)));
+    const left = 57, right = width - 20, top = 11, bottom = height - 83;
+    const w = right - left, h = bottom - top;
+    chart.box = { left, top, right, bottom };
+    const x = a => left + (a + 90) * w / 180;
+    const y = b => bottom - (b + 90) * h / 180;
+    const content = document.createDocumentFragment();
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    content.append(svgNode('image', { href: field.image, x: left, y: top, width: w, height: h, preserveAspectRatio: 'none' }));
+
+    const grid = { stroke: '#414054', opacity: .28, 'stroke-dasharray': '2 4' };
+    for (const value of ticks) {
+      if (Math.abs(value) !== 90) content.append(line(x(value), top, x(value), bottom, grid), line(left, y(value), right, y(value), grid));
+      content.append(label(x(value), bottom + 16, signed(value)), label(left - 6, y(value) + 4, signed(value), 'end'));
+    }
+    content.append(svgNode('rect', { x: left, y: top, width: w, height: h, stroke: '#71747d', fill: 'none' }));
+    if (field.contour) {
+      const contour = { d: field.contour, transform: 'translate(' + left + ' ' + top + ') scale(' + w / 180 + ' ' + h / 180 + ')',
+        'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round', fill: 'none' };
+      content.append(svgNode('path', { ...contour, stroke: paper, 'stroke-width': 3.7 }),
+        svgNode('path', { ...contour, stroke: edge, 'stroke-width': 1.9 }));
+    }
+    const axisY = label(0, 0, 'Bob · switch 1', 'middle', true);
+    axisY.setAttribute('transform', 'translate(11 ' + (top + h / 2) + ') rotate(-90)');
+    content.append(axisY, label(left + w / 2, bottom + 34, 'Alice · switch 1', 'middle', true));
+    const defs = svgNode('defs', {});
+    const grad = svgNode('linearGradient', { id: id + '-colors' });
+    ramp.forEach(([n, rgb]) => grad.append(svgNode('stop', { offset: n, 'stop-color': 'rgb(' + rgb.join(',') + ')' })));
+    defs.append(grad);
+    const barY = bottom + 48;
+    const barLeft = width < 355 ? 13 : left, barRight = width < 355 ? width - 13 : right;
+    const barWidth = barRight - barLeft, cutoff = barLeft + limit * barWidth;
+    content.append(defs, svgNode('rect', { x: barLeft, y: barY, width: barWidth, height: 8, rx: 3, fill: 'url(#' + id + '-colors)' }));
+    content.append(line(cutoff, barY - 3, cutoff, barY + 10, { stroke: edge, 'stroke-width': 2.4 }));
+    content.append(label(barLeft, barY + 23, '0%', 'start'), label(barLeft + barWidth * (width < 320 ? .46 : .5), barY + 23, '50%'),
+      label(cutoff - (width < 320 ? 8 : 0), barY + 23, '75% limit'), label(barRight, barY + 23, '100%', 'end'));
+
+    chart.cursor = svgNode('g', { 'pointer-events': 'none' });
+    const cross = 'M-11 0h6m10 0h6M0-11v6m0 10v6';
+    chart.cursor.append(svgNode('path', { d: cross, stroke: paper, 'stroke-width': 4.4 }),
+      svgNode('path', { d: cross, stroke: ink, 'stroke-width': 2.1 }),
+      svgNode('circle', { r: 5.2, stroke: ink, 'stroke-width': 2.1, fill: paper }),
+      svgNode('circle', { r: 1.6, fill: ink }));
+    content.append(chart.cursor);
+    svg.replaceChildren(content);
+    updateCursor(chart, angles, visibility);
+  }
+
+  function updateCursor(chart, angles, visibility) {
+    const { left, top, bottom, right } = chart.box;
+    const [a0, a, b0, b] = angles;
+    const cx = left + (a + 90) * (right - left) / 180;
+    const cy = bottom - (b + 90) * (bottom - top) / 180;
+    chart.cursor.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
+    const { win } = BellGame.model({ mode: 'entangled', bits: [0, 0, 0, 0], angles, visibility });
+    chart.caption.textContent = 'Alice ' + signed(a) + ' · Bob ' + signed(b) + ' · ' + (100 * win).toFixed(1) + '% expected wins';
+    chart.svg.setAttribute('aria-label', 'Expected win rate by angle. Alice increases from −90° at left to +90° at right. Bob increases from −90° below to +90° above. '
+      + 'The dark outline marks the 75% classical limit. Switch 0 stays at Alice ' + signed(a0) + ', Bob ' + signed(b0)
+      + '. Use the angle sliders or arrow keys to move by half a degree.');
+  }
+
+  function create(host) {
+    const figure = document.createElement('figure');
+    figure.style.margin = '0';
+    const svg = svgNode('svg', { role: 'img', tabindex: 0, width: '100%' });
+    svg.style.cssText = 'display:block;height:auto;cursor:crosshair;font-family:inherit;overflow:visible;touch-action:none;user-select:none';
+    const caption = document.createElement('figcaption');
+    const id = 'bell-landscape-' + (++sequence);
+    caption.id = id + '-value';
+    caption.style.cssText = 'margin:.1rem 0 0;font-size:.9rem;font-weight:650;text-align:center;font-variant-numeric:tabular-nums';
+    svg.setAttribute('aria-describedby', caption.id);
+    figure.append(svg, caption);
+    host.replaceChildren(figure);
+    const chart = { id, svg, caption };
+    let dragging = null;
+    function pick(e, clampToPlot = false) {
+      const matrix = svg.getScreenCTM();
+      if (!chart.options.onPick || !matrix) return false;
+      let { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
+      const { left, top, right, bottom } = chart.box;
+      if (!clampToPlot && (x < left || x > right || y < top || y > bottom)) return false;
+      x = Math.min(right, Math.max(left, x));
+      y = Math.min(bottom, Math.max(top, y));
+      const snap = a => Math.round(2 * a) / 2;
+      const a = snap(-90 + 180 * (x - left) / (right - left));
+      const b = snap(90 - 180 * (y - top) / (bottom - top));
+      if (a !== chart.options.angles[1] || b !== chart.options.angles[3]) chart.options.onPick(a, b);
+      return true;
+    }
+    svg.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || !pick(e)) return;
+      dragging = e.pointerId;
+      svg.setPointerCapture(dragging);
+    });
+    svg.addEventListener('pointermove', e => { if (e.pointerId === dragging) pick(e, true); });
+    svg.addEventListener('pointerup', e => { if (e.pointerId === dragging) { pick(e, true); dragging = null; } });
+    svg.addEventListener('lostpointercapture', () => { dragging = null; });
+    svg.addEventListener('click', e => pick(e));
+    svg.addEventListener('keydown', e => {
+      const arrows = { ArrowLeft: [-.5, 0], ArrowRight: [.5, 0], ArrowDown: [0, -.5], ArrowUp: [0, .5] };
+      if (!chart.options.onPick || !arrows[e.key]) return;
+      e.preventDefault();
+      const [da, db] = arrows[e.key];
+      const clamp = v => Math.min(90, Math.max(-90, v));
+      chart.options.onPick(clamp(chart.options.angles[1] + da), clamp(chart.options.angles[3] + db));
+    });
+    charts.set(host, chart);
+    if (resize) resize.observe(host);
+    return chart;
+  }
+
+  const resize = typeof ResizeObserver === 'function' && new ResizeObserver(entries => {
+    entries.forEach(({ target, contentRect }) => {
+      const chart = charts.get(target);
+      if (chart && contentRect.width > 0 && Math.max(250, Math.min(830, Math.round(contentRect.width))) !== chart.width) plot(chart);
+    });
+  });
+
+  function draw(host, options) {
+    const chart = charts.get(host) || create(host);
+    const [a0, a, b0, b] = options.angles;
+    const key = [a0, b0, options.visibility].join('/');
+    const point = [a, b].join('/');
+    chart.options = options;
+    if (key !== chart.key) {
+      chart.key = key;
+      chart.field = landscape(a0, b0, options.visibility);
+      plot(chart);
+    } else if (point !== chart.point) {
+      updateCursor(chart, options.angles, options.visibility);
+    }
+    chart.point = point;
+  }
+
+  return Object.freeze({ draw });
+})();
+</script>
+<script>'use strict';
+
+(() => {
+  const trials = 245;
+  const observed = 196;
+  const logChoose = [0];
+  for (let k = 1; k <= trials; k++) logChoose[k] = logChoose[k - 1] + Math.log((trials - k + 1) / k);
+  let rate = .75;
+
+  function paint() {
+    if (!document.getElementById('bd-delft').open) return;
+    const masses = logChoose.map((c, k) => {
+      if (rate === 0) return Number(k === 0);
+      if (rate === 1) return Number(k === trials);
+      return Math.exp(c + k * Math.log(rate) + (trials - k) * Math.log1p(-rate));
+    });
+    const peak = Math.max(...masses);
+    const tail = Math.min(1, masses.slice(observed).reduce((sum, p) => sum + p, 0));
+    // Show the full support so moving the local strategy moves the curve on a fixed axis.
+    const x = wins => 18 + 432 * wins / trials;
+    const points = masses.map((p, k) => x(k).toFixed(2) + ',' + (78 - 57 * p / peak).toFixed(2)).join(' ');
+    const svg = document.getElementById('bd-distribution');
+    const ns = 'http://www.w3.org/2000/svg';
+    const shape = (name, attrs, label) => {
+      const item = document.createElementNS(ns, name);
+      Object.entries(attrs).forEach(([key, value]) => item.setAttribute(key, value));
+      if (label) item.textContent = label;
+      return item;
+    };
+    svg.replaceChildren(
+      shape('polygon', {points: '18,78 ' + points + ' 450,78', fill: '#a2d3c9'}),
+      shape('polyline', {points, fill: 'none', stroke: '#2d736b', 'stroke-width': 2}),
+      shape('path', {d: 'M18 79H450', stroke: '#5f6571'}),
+      shape('path', {d: 'M' + x(observed) + ' 20V79', stroke: '#bb151d', 'stroke-width': 2}),
+      shape('text', {x: x(observed), y: 14, 'text-anchor': 'middle', fill: '#9d1218'}, 'Delft · 196'),
+      shape('text', {x: 14, y: 98}, '0 wins'),
+      shape('text', {x: 450, y: 98, 'text-anchor': 'end'}, '245 wins')
+    );
+    const chance = tail < .0001 ? 'less than 0.01%' : (tail * 100).toFixed(2) + '%';
+    document.getElementById('bd-probability').textContent =
+      'At ' + (rate * 100).toFixed(1) + '% expected wins per round, your chance of matching or beating Delft’s total is ' + chance + '.';
+  }
+
+  document.getElementById('bd-delft').addEventListener('toggle', paint);
+  document.addEventListener('bell-strategy', event => {
+    rate = event.detail.probability;
+    paint();
+  });
+})();
+</script>
+<script>'use strict';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const app = document.querySelector('.bg-app');
+  if (!app) return;
+  const get = (id) => app.querySelector('#bg-' + id);
+  const text = (id, value) => { get(id).textContent = value; };
+  const percent = value => Number((value * 100).toFixed(1)) + '%';
+  const anglesText = value => String(value).replace('-', '−') + '°';
+  const players = ['Alice', 'Bob'];
+  let setup = BellGame.initial();
+  let selected = 3;
+  let measured = null;
+  const observations = new Map();
+
+  function countsKey() {
+    return setup.mode === 'classical' ? 'c' + setup.bits.join('') : 'e' + [...setup.angles, setup.visibility].join(',');
+  }
+
+  function record() {
+    return observations.get(countsKey()) || { rounds: 0, won: 0, counts: Array.from({ length: 4 }, () => ({ played: 0, won: 0 })) };
+  }
+
+  function buildControls() {
+    const classical = setup.mode === 'classical';
+    const desk = app.querySelector('.bg-workspace');
+    const stage = app.querySelector('.bg-stage');
+    const map = get('landscape');
+    desk.prepend(classical ? stage : map);
+    desk.after(classical ? map : stage);
+    get('visibility-setting').hidden = classical;
+    players.forEach((name, player) => {
+      const answerId = player ? 'b' : 'a';
+      const current = get(answerId);
+      const cell = document.createElement(classical ? 'button' : 'div');
+      cell.className = classical ? 'bg-signal bg-flip' : 'bg-signal';
+      if (classical) {
+        cell.type = 'button';
+        cell.addEventListener('click', () => {
+          const i = player ? 2 + (selected % 2) : selected >> 1;
+          setup.bits[i] = 1 - setup.bits[i];
+          changed();
+          text('status', name + ' flipped an answer. ' + get('verdict').textContent);
+        });
+      }
+      const label = document.createElement('span');
+      label.textContent = classical ? 'Flip answer ↻' : 'Answer';
+      const result = document.createElement('strong');
+      result.id = current.id;
+      cell.append(label, result);
+      current.parentElement.replaceWith(cell);
+    });
+    const panels = players.map((name, player) => {
+      const panel = document.createElement('div');
+      panel.className = 'bg-player-plan';
+      const heading = document.createElement('h4');
+      heading.textContent = name;
+      const fields = document.createElement('div');
+      fields.className = 'bg-settings';
+      for (let bit = 0; bit <= 1; bit++) {
+        const i = 2 * player + bit;
+        const field = document.createElement('div');
+        field.className = 'bg-setting';
+        const label = document.createElement(classical ? 'span' : 'label');
+        label.textContent = 'Switch ' + bit + ' ';
+        const id = 'bg-control-' + i;
+        if (classical) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'bg-bit';
+          button.id = id;
+          button.addEventListener('click', () => {
+            setup.bits[i] = 1 - setup.bits[i];
+            changed();
+          });
+          field.append(label, button);
+        } else {
+          const output = document.createElement('output');
+          output.id = 'bg-degrees-' + i;
+          output.setAttribute('for', id);
+          label.htmlFor = id;
+          label.append(output);
+          const slider = document.createElement('input');
+          Object.assign(slider, { type: 'range', min: '-90', max: '90', step: '0.5', id });
+          slider.setAttribute('aria-label', name + ', switch ' + bit + ', analyzer angle');
+          slider.addEventListener('input', () => {
+            setup.angles[i] = Number(slider.value);
+            changed();
+          });
+          field.append(label, slider);
+        }
+        fields.append(field);
+      }
+      panel.append(heading, fields);
+      return panel;
+    });
+    get('strategy').replaceChildren(...panels);
+    app.querySelectorAll('[data-bg-mode]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.bgMode === setup.mode));
+    });
+    text('instruction', classical
+      ? 'Set each ghost’s answers before the switches arrive. Can you make all four switch pairs win?'
+      : 'Each switch chooses an analyzer angle. Turn the analyzers until the pair beats the 75% classical limit.');
+    if (!classical) {
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'bg-map-jump';
+      jump.textContent = 'Explore the strategy map ↓';
+      jump.addEventListener('click', () => {
+        get('map').scrollIntoView({ block: 'center' });
+        get('map').querySelector('svg')?.focus({ preventScroll: true });
+      });
+      get('instruction').append(' ', jump);
+    }
+    get('example').hidden = classical;
+    map.hidden = classical;
+  }
+
+  function refreshControls() {
+    const classical = setup.mode === 'classical';
+    for (let i = 0; i < 4; i++) {
+      const control = get('control-' + i);
+      if (classical) {
+        control.textContent = 'Answer ' + setup.bits[i];
+        control.setAttribute('aria-pressed', String(Boolean(setup.bits[i])));
+        control.setAttribute('aria-label', 'Answer ' + setup.bits[i] + ' for ' + players[Math.floor(i / 2)] + ' on switch ' + (i % 2));
+      } else {
+        control.value = setup.angles[i];
+        control.setAttribute('aria-valuetext', anglesText(setup.angles[i]));
+        text('degrees-' + i, anglesText(setup.angles[i]));
+      }
+    }
+    if (classical) return;
+    get('visibility').value = Math.round(setup.visibility * 100);
+    text('visibility-value', percent(setup.visibility));
+    get('visibility').setAttribute('aria-valuetext', percent(setup.visibility));
+    BellMap.draw(get('map'), {
+      angles: setup.angles.slice(), visibility: setup.visibility,
+      onPick(a1, b1) {
+        setup.angles[1] = a1;
+        setup.angles[3] = b1;
+        changed();
+      },
+    });
+  }
+
+  function createCases() {
+    for (let i = 0; i < 4; i++) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'bg-case';
+      button.append(document.createElement('span'), document.createElement('strong'), document.createElement('small'));
+      button.addEventListener('click', () => {
+        selected = i;
+        measured = null;
+        showScore();
+        text('status', 'Preview. ' + get('verdict').textContent);
+      });
+      get('cases').append(button);
+    }
+  }
+
+  function showScore() {
+    const classical = setup.mode === 'classical';
+    const prediction = BellGame.model(setup);
+    const evidence = record();
+    document.dispatchEvent(new CustomEvent('bell-strategy', { detail: { probability: prediction.win } }));
+    text('expected', percent(prediction.win));
+    get('meter-fill').style.width = (100 * prediction.win) + '%';
+    text('observed', evidence.rounds ? percent(evidence.won / evidence.rounds) : '—');
+    text('count', evidence.rounds ? evidence.won.toLocaleString() + (evidence.won === 1 ? ' win / ' : ' wins / ') + evidence.rounds.toLocaleString() + (evidence.rounds === 1 ? ' round' : ' rounds') : '0 rounds played');
+    text('other-label', classical ? 'Your entangled pair' : 'Your answer cards');
+    text('other', percent(BellGame.model({ ...setup, mode: classical ? 'entangled' : 'classical' }).win));
+    prediction.cases.forEach(({ x, y, win }, i) => {
+      const button = get('cases').children[i];
+      const [label, result, info] = button.children;
+      const bin = evidence.counts[i];
+      label.textContent = 'Switches ' + x + ' · ' + y;
+      result.textContent = classical ? (win ? 'Win' : 'Lose') : percent(win) + ' win';
+      info.textContent = bin.played ? bin.won + '/' + bin.played + ' observed wins' : (x && y ? 'Need opposite' : 'Need matching');
+      button.dataset.result = win === 1 ? 'win' : win === 0 ? 'loss' : 'mixed';
+      button.setAttribute('aria-pressed', String(i === selected && !measured));
+    });
+    const pair = prediction.cases[selected];
+    text('x', pair.x);
+    text('y', pair.y);
+    text('a', measured ? measured.a : classical ? setup.bits[pair.x] : '?');
+    text('b', measured ? measured.b : classical ? setup.bits[2 + pair.y] : '?');
+    if (classical) {
+      for (const [id, name, setting] of [['a', 'Alice', pair.x], ['b', 'Bob', pair.y]]) {
+        const value = get(id).textContent;
+        get(id).parentElement.setAttribute('aria-label', 'Flip answer ' + value + ' for ' + name + ' on switch ' + setting);
+      }
+    }
+    text('round-label', measured ? 'Round ' + evidence.rounds.toLocaleString() : 'Strategy preview');
+    const verdict = get('verdict');
+    const requirement = pair.x && pair.y ? 'opposite' : 'matching';
+    if (measured || classical) {
+      const win = measured ? measured.win : Boolean(pair.win);
+      const prefix = measured ? (win ? 'You won! ' : 'Round lost. ') : (win ? 'This pair wins. ' : 'This pair loses. ');
+      verdict.dataset.outcome = win ? 'win' : 'loss';
+      verdict.textContent = prefix + 'Switches ' + pair.x + ' and ' + pair.y + ' need ' + requirement + ' answers.';
+      if (!measured && selected === 3 && !win) {
+        verdict.textContent = 'Both switches are 1. These answers need to be opposite. Flip either ghost’s answer. Which switch pair loses now?';
+      }
+    } else {
+      verdict.dataset.outcome = 'ready';
+      verdict.textContent = 'Need ' + requirement + ' answers. Your angles give this pair a ' + percent(pair.win) + ' chance to win.';
+    }
+  }
+
+  function changed() {
+    measured = null;
+    get('link-label').hidden = true;
+    text('status', '');
+    refreshControls();
+    showScore();
+    if (location.hash.startsWith('#bell=')) history.replaceState(null, '', '#bell=' + BellGame.encode(setup));
+  }
+
+  function play(rounds) {
+    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    const sample = BellGame.sample(setup, rounds, seed);
+    const evidence = record();
+    evidence.won += sample.won;
+    evidence.rounds += rounds;
+    sample.counts.forEach((bin, i) => {
+      evidence.counts[i].played += bin.played;
+      evidence.counts[i].won += bin.won;
+    });
+    observations.set(countsKey(), evidence);
+    measured = sample.last;
+    selected = measured.x * 2 + measured.y;
+    showScore();
+    text('status', rounds === 1
+      ? 'Alice drew ' + measured.x + ' and answered ' + measured.a + '. Bob drew ' + measured.y + ' and answered ' + measured.b + '. ' + get('verdict').textContent
+      : sample.won + ' wins in this batch of ' + rounds + '. The stage shows round ' + evidence.rounds.toLocaleString() + '.');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      app.querySelectorAll('.bg-ghost').forEach(ghost => {
+        ghost.animate?.([{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }], { duration: 260 });
+      });
+    }
+  }
+
+  function loadHash() {
+    let shared;
+    if (location.hash === '#map') {
+      shared = { ...BellGame.initial(), mode: 'entangled', angles: [0, 0, 22.5, 0] };
+    } else if (location.hash.startsWith('#bell=')) {
+      shared = BellGame.decode(location.hash.slice(6));
+    }
+    if (!shared) return false;
+    setup = shared;
+    measured = null;
+    selected = 3;
+    return true;
+  }
+
+  app.querySelectorAll('[data-bg-mode]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (setup.mode === button.dataset.bgMode) return;
+      setup.mode = button.dataset.bgMode;
+      buildControls();
+      changed();
+      const primary = app.querySelector('.bg-workspace').firstElementChild;
+      if (primary.getBoundingClientRect().top < -24) primary.scrollIntoView({ block: 'start' });
+    });
+  });
+  get('one').addEventListener('click', () => play(1));
+  get('batch').addEventListener('click', () => play(100));
+  get('visibility').addEventListener('input', event => {
+    setup.visibility = Number(event.target.value) / 100;
+    changed();
+  });
+  get('preset').addEventListener('click', () => {
+    setup.angles = [0, 45, 22.5, -22.5];
+    changed();
+    text('status', 'Applied the suggested angles. Expected wins ' + get('expected').textContent + '.');
+  });
+  get('share').addEventListener('click', async () => {
+    const url = new URL(location.protocol === 'file:' ? 'https://spookyqubits.com/quantum-explorer/' : location.href);
+    url.hash = 'bell=' + BellGame.encode(setup);
+    get('link').value = url.href;
+    get('link-label').hidden = false;
+    if (location.protocol !== 'file:') history.replaceState(null, '', url.hash);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      text('status', 'Setup link copied.');
+    } catch {
+      get('link').focus();
+      get('link').select();
+      text('status', 'Copy the selected setup link.');
+    }
+  });
+  window.addEventListener('hashchange', () => {
+    if (loadHash()) {
+      buildControls();
+      changed();
+      text('status', 'Shared Bell setup opened.');
+    }
+  });
+  loadHash();
+  createCases();
+  buildControls();
+  refreshControls();
+  showScore();
+});
+</script>
+<script>'use strict';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = Array.from(document.querySelectorAll('.fb-tab'));
+  const intro = document.querySelector('main > header > p:last-child');
+  const descriptions = {
+    bell: intro.textContent,
+    filters: 'Can you get more light through a path by adding something that absorbs it?',
+    sources: 'Can you find a measurement that tells these photon sources apart?',
+  };
+  const fragments = {};
+  let current = '';
+
+  function fromAddress() {
+    if (/^#(?:qe=|sources$)/.test(location.hash)) return 'sources';
+    if (/^#filters(?:=|$)/.test(location.hash)) return 'filters';
+    if (!location.hash && document.querySelector('meta[name="qe-comparison"]')) return 'sources';
+    return 'bell';
+  }
+
+  function activate(key) {
+    current = key;
+    for (const button of buttons) {
+      const active = button.id === 'tab-' + key;
+      button.tabIndex = active ? 0 : -1;
+      button.setAttribute('aria-selected', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
+    intro.textContent = descriptions[key];
+    window.dispatchEvent(new CustomEvent('explorer-panel', { detail: key }));
+  }
+
+  function select(button) {
+    const key = button.id.slice(4);
+    if (key === current) return;
+    fragments[current] = location.hash;
+    try { history.replaceState(null, '', fragments[key] || '#' + key); } catch {}
+    activate(key);
+  }
+
+  for (const [index, button] of buttons.entries()) {
+    button.addEventListener('click', () => select(button));
+    button.addEventListener('keydown', event => {
+      const dest = { ArrowRight: (index + 1) % buttons.length, ArrowLeft: (index + buttons.length - 1) % buttons.length, Home: 0, End: buttons.length - 1 }[event.key];
+      if (dest === undefined) return;
+      event.preventDefault();
+      buttons[dest].focus();
+      select(buttons[dest]);
+    });
+  }
+  activate(fromAddress());
+  window.addEventListener('hashchange', () => activate(fromAddress()));
+});
+</script>
+</main></body></html>
