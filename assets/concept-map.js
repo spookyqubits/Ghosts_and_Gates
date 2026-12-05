@@ -4,11 +4,11 @@
   const buttons = [...controls.querySelectorAll('[data-concept-filter]')];
   const search = controls.querySelector('#concept-search');
   const status = controls.querySelector('#concept-status');
-  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replaceAll('’', "'");
   const groups = [...map.querySelectorAll('[data-concept-group]')].map(element => ({
     element,
     id: element.dataset.conceptGroup,
-    title: normalize(element.querySelector('h2').textContent),
+    text: normalize(element.querySelector('h2').textContent + ' ' + (element.dataset.searchTerms || '')),
     rows: [...element.querySelectorAll('.concept-row')].map(row => ({
       element: row,
       text: normalize(row.querySelector('.concept-node').textContent),
@@ -30,7 +30,7 @@
       const selected = active === 'all' || group.id === active;
       let groupCount = 0;
       for (const row of group.rows) {
-        const topic = group.title + ' ' + row.text;
+        const topic = group.text + ' ' + row.text;
         let hasMatch = false;
         for (const game of row.games) {
           const visible = selected && includesTerms(topic + ' ' + game.text);
