@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // notebook can reopen itself on another computer without its original file path.
   const original = document.documentElement.cloneNode(true);
   original.querySelector('meta[name="qe-comparison"]')?.remove();
-  original.querySelector('main > nav a, .sq-game-back')?.setAttribute('href', 'https://spookyqubits.com/labs/');
+  original.querySelector('main > nav a, .sq-game-back')?.setAttribute('href', 'https://spookyqubits.com/#collections');
   original.querySelector('.sq-game-brand')?.setAttribute('href', 'https://spookyqubits.com/');
   const template = '<!doctype html>\n' + original.outerHTML;
   const embedded = document.querySelector('meta[name="qe-comparison"]')?.content;

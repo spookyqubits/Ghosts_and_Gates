@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   el('pin').addEventListener('click', () => { pinned = FilterBench.model(angles()); render(); });
   el('share').addEventListener('click', () => {
     const fragment = '#filters=' + signature();
-    const url = new URL(location.protocol === 'file:' ? 'https://spookyqubits.com/labs/quantum-explorer/' : location.href);
+    const url = new URL(location.protocol === 'file:' ? 'https://spookyqubits.com/quantum-explorer/' : location.href);
     url.hash = fragment;
     try { history.replaceState(null, '', fragment); } catch {}
     el('url').value = url.href;
